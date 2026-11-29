@@ -1,0 +1,34 @@
+{
+ "fn": "/tmp/pushfn/prueba",
+ "deno": [
+  "Listening on http://0.0.0.0:8000/ (http://localhost:8000/)"
+ ],
+ "ticks": [
+  {
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba"
+   },
+   "recibidos": []
+  },
+  {
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba"
+   },
+   "recibidos": []
+  },
+  {
+   "status": 401,
+   "resp": {
+    "error": "unauthorized"
+   },
+   "recibidos": []
+  }
+ ],
+ "recv": [],
+ "escrituras": 0,
+ "rest": [
+  "GET /rest/v1/push_config"
+ ]
+}

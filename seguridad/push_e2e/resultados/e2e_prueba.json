@@ -1,0 +1,189 @@
+{
+ "fn": "/tmp/pushfn/prueba",
+ "deno": [
+  "Listening on http://0.0.0.0:8000/ (http://localhost:8000/)"
+ ],
+ "ticks": [
+  {
+   "status": 200,
+   "resp": {
+    "ok": true,
+    "tipo": "habito",
+    "cuentas": 2,
+    "dispositivos": 2,
+    "sent": 2,
+    "failed": 0
+   },
+   "recibidos": [
+    {
+     "to": "Paciente ficticia",
+     "payload": {
+      "title": "Ascenso",
+      "body": "Tienes un recordatorio de Ascenso",
+      "tag": "m-m-ficticia",
+      "mid": "m-ficticia",
+      "k": "m"
+     },
+     "err": null,
+     "headers": {
+      "auth": true,
+      "enc": "aes128gcm",
+      "ttl": "600",
+      "urgency": "high"
+     }
+    },
+    {
+     "to": "Kine ficticio",
+     "payload": {
+      "title": "Ascenso",
+      "body": "Tienes un recordatorio de Ascenso",
+      "tag": "m-prueba-b3",
+      "mid": "prueba-b3",
+      "k": "m"
+     },
+     "err": null,
+     "headers": {
+      "auth": true,
+      "enc": "aes128gcm",
+      "ttl": "600",
+      "urgency": "high"
+     }
+    }
+   ]
+  },
+  {
+   "status": 200,
+   "resp": {
+    "ok": true,
+    "tipo": "kine",
+    "cuentas": 2,
+    "dispositivos": 2,
+    "sent": 2,
+    "failed": 0
+   },
+   "recibidos": [
+    {
+     "to": "Paciente ficticia",
+     "payload": {
+      "title": "Ascenso",
+      "body": "Tienes un recordatorio de Ascenso",
+      "tag": "a-pro",
+      "mid": null,
+      "k": "pro"
+     },
+     "err": null,
+     "headers": {
+      "auth": true,
+      "enc": "aes128gcm",
+      "ttl": "600",
+      "urgency": "high"
+     }
+    },
+    {
+     "to": "Kine ficticio",
+     "payload": {
+      "title": "Ascenso",
+      "body": "Tienes un recordatorio de Ascenso",
+      "tag": "a-pro",
+      "mid": null,
+      "k": "pro"
+     },
+     "err": null,
+     "headers": {
+      "auth": true,
+      "enc": "aes128gcm",
+      "ttl": "600",
+      "urgency": "high"
+     }
+    }
+   ]
+  },
+  {
+   "status": 401,
+   "resp": {
+    "error": "unauthorized"
+   },
+   "recibidos": []
+  }
+ ],
+ "recv": [
+  {
+   "at": null,
+   "to": "Paciente ficticia",
+   "payload": {
+    "title": "Ascenso",
+    "body": "Tienes un recordatorio de Ascenso",
+    "tag": "m-m-ficticia",
+    "mid": "m-ficticia",
+    "k": "m"
+   },
+   "err": null,
+   "headers": {
+    "auth": true,
+    "enc": "aes128gcm",
+    "ttl": "600",
+    "urgency": "high"
+   }
+  },
+  {
+   "at": null,
+   "to": "Kine ficticio",
+   "payload": {
+    "title": "Ascenso",
+    "body": "Tienes un recordatorio de Ascenso",
+    "tag": "m-prueba-b3",
+    "mid": "prueba-b3",
+    "k": "m"
+   },
+   "err": null,
+   "headers": {
+    "auth": true,
+    "enc": "aes128gcm",
+    "ttl": "600",
+    "urgency": "high"
+   }
+  },
+  {
+   "at": null,
+   "to": "Paciente ficticia",
+   "payload": {
+    "title": "Ascenso",
+    "body": "Tienes un recordatorio de Ascenso",
+    "tag": "a-pro",
+    "mid": null,
+    "k": "pro"
+   },
+   "err": null,
+   "headers": {
+    "auth": true,
+    "enc": "aes128gcm",
+    "ttl": "600",
+    "urgency": "high"
+   }
+  },
+  {
+   "at": null,
+   "to": "Kine ficticio",
+   "payload": {
+    "title": "Ascenso",
+    "body": "Tienes un recordatorio de Ascenso",
+    "tag": "a-pro",
+    "mid": null,
+    "k": "pro"
+   },
+   "err": null,
+   "headers": {
+    "auth": true,
+    "enc": "aes128gcm",
+    "ttl": "600",
+    "urgency": "high"
+   }
+  }
+ ],
+ "escrituras": 0,
+ "rest": [
+  "GET /rest/v1/push_config",
+  "GET /rest/v1/push_subs",
+  "GET /rest/v1/app_state"
+ ]
+}

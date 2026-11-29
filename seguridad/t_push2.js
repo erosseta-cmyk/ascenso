@@ -45,6 +45,7 @@ const HOLD=(h)=>({hold:{at:'2026-11-27',kind:'sintomas',sid:'s1'},sessions:[{id:
  for(const [lbl,tr,exp] of [['vencido sin otra restricción',{parqAt:OLD,parqTs:String(Date.parse(OLD))},'ag,wk'],['vencido con pausa por síntomas activa',Object.assign({parqAt:OLD,parqTs:String(Date.parse(OLD))},HOLD('09:00')),'ag,wk']]){
   const db=await mk();const u=await user(db,base([mis('wk','Caminar 20 minutos','10:30'),mis('ag','Tomar agua','10:30')],tr));await db.query("insert into public.shares(patient_id,pro_email,rx) values($1,'kine@prueba.cl',$2)",[u,JSON.stringify(RX)]);
   const r=await due(db,T('10:30'));const x=(await due(db,T('19:00'))).filter(z=>z.kind==='rx').length;const pk=(await db.query("select app.push_paused_kinds($1,data,'2026-11-27') k from public.app_state",[u])).rows[0].k;
-  ok(`Cuestionario ${lbl}: el servidor replica la app (sin pausa: ${JSON.stringify(pk)}) → avisa caminata, agua y 19:00`,ids(r)===exp&&x===1,{r,x,pk});
+  if(/pausa/.test(lbl))ok(`Cuestionario ${lbl}: (cambio aprobado el 27-11) la pausa prevalece → solo agua; sin aviso de 19:00`,ids(r)==='ag'&&x===0&&pk.includes('caminata'),{r,x,pk});
+  else ok(`Cuestionario ${lbl}: el servidor replica la app (sin pausa) → avisa caminata, agua y 19:00`,ids(r)===exp&&x===1&&pk.length===0,{r,x,pk});
   tab(`Cuestionario ${lbl}`,'Lo que la app permite en ese instante',`Avisos: ${ids(r)} + 19:00`,'Servidor simulado (PGlite)')}
  const f=R.filter(x=>!x.ok).length;console.log(`\n${R.length-f}/${R.length} OK`);fs.writeFileSync('/tmp/t_push2_tabla.json',JSON.stringify(ROWS,null,1));process.exit(f?1:0)})().catch(e=>{console.error('ERR',e.message,e.position);process.exit(2)});
