@@ -51,7 +51,7 @@ const client={
   signUp:async({email})=>{localStorage.setItem("stub.email",email);cbs.forEach(f=>f("SIGNED_IN",sess()));return{data:{session:sess(),user:sess().user},error:null}},
   signOut:async()=>{localStorage.removeItem("stub.email");cbs.forEach(f=>f("SIGNED_OUT",null));return{error:null}},
   updateUser:async()=>({data:{},error:null}),resetPasswordForEmail:async()=>({data:{},error:null})},
- rpc:async(n,a)=>{try{const h=H[n];const d=h?h(a||{}):null;return{data:d,error:null}}catch(e){return{data:null,error:{message:String(e.message)}}}},
+ rpc:async(n,a)=>{if(localStorage.getItem('stub.off')==='1'&&n!=='ux_hit')return{data:null,error:{message:'Failed to fetch'}};try{const h=H[n];const d=h?h(a||{}):null;return{data:d,error:null}}catch(e){return{data:null,error:{message:String(e.message)}}}},
  functions:{invoke:async()=>({data:null,error:null})}
 };
 window.__fire=(e)=>cbs.forEach(f=>f(e,sess()));
