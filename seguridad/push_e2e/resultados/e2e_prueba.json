@@ -1,17 +1,89 @@
 {
- "fn": "/tmp/pushfn/prueba",
+ "fn": "/home/claude/ascenso/supabase/functions/push-prueba-b3",
  "deno": [
   "Listening on http://0.0.0.0:8000/ (http://localhost:8000/)"
  ],
  "ticks": [
   {
+   "nombre": "secreto del cron (no sirve)",
+   "status": 401,
+   "resp": {
+    "error": "unauthorized",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "secreto equivocado",
+   "status": 401,
+   "resp": {
+    "error": "unauthorized",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "cuenta no listada",
+   "status": 403,
+   "resp": {
+    "error": "cuenta_fuera_de_lista",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "sin cuenta",
+   "status": 403,
+   "resp": {
+    "error": "cuenta_fuera_de_lista",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "simulación paciente",
+   "status": 200,
+   "resp": {
+    "ok": true,
+    "simulado": true,
+    "tipo": "habito",
+    "cuenta": "…b5ab",
+    "dispositivos": 1,
+    "servicios": [
+     "localhost:8443"
+    ],
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "simulación kine",
+   "status": 200,
+   "resp": {
+    "ok": true,
+    "simulado": true,
+    "tipo": "kine",
+    "cuenta": "…3c91",
+    "dispositivos": 1,
+    "servicios": [
+     "localhost:8443"
+    ],
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "envío hábito a la paciente",
    "status": 200,
    "resp": {
     "ok": true,
     "tipo": "habito",
-    "cuentas": 2,
-    "dispositivos": 2,
-    "sent": 2,
+    "cuenta": "…b5ab",
+    "dispositivos": 1,
+    "servicios": [
+     "localhost:8443"
+    ],
+    "sent": 1,
     "failed": 0
    },
    "recibidos": [
@@ -31,54 +103,24 @@
       "ttl": "600",
       "urgency": "high"
      }
-    },
-    {
-     "to": "Kine ficticio",
-     "payload": {
-      "title": "Ascenso",
-      "body": "Tienes un recordatorio de Ascenso",
-      "tag": "m-prueba-b3",
-      "mid": "prueba-b3",
-      "k": "m"
-     },
-     "err": null,
-     "headers": {
-      "auth": true,
-      "enc": "aes128gcm",
-      "ttl": "600",
-      "urgency": "high"
-     }
     }
    ]
   },
   {
+   "nombre": "envío alerta al kine",
    "status": 200,
    "resp": {
     "ok": true,
     "tipo": "kine",
-    "cuentas": 2,
-    "dispositivos": 2,
-    "sent": 2,
+    "cuenta": "…3c91",
+    "dispositivos": 1,
+    "servicios": [
+     "localhost:8443"
+    ],
+    "sent": 1,
     "failed": 0
    },
    "recibidos": [
-    {
-     "to": "Paciente ficticia",
-     "payload": {
-      "title": "Ascenso",
-      "body": "Tienes un recordatorio de Ascenso",
-      "tag": "a-pro",
-      "mid": null,
-      "k": "pro"
-     },
-     "err": null,
-     "headers": {
-      "auth": true,
-      "enc": "aes128gcm",
-      "ttl": "600",
-      "urgency": "high"
-     }
-    },
     {
      "to": "Kine ficticio",
      "payload": {
@@ -97,13 +139,6 @@
      }
     }
    ]
-  },
-  {
-   "status": 401,
-   "resp": {
-    "error": "unauthorized"
-   },
-   "recibidos": []
   }
  ],
  "recv": [
@@ -116,42 +151,6 @@
     "tag": "m-m-ficticia",
     "mid": "m-ficticia",
     "k": "m"
-   },
-   "err": null,
-   "headers": {
-    "auth": true,
-    "enc": "aes128gcm",
-    "ttl": "600",
-    "urgency": "high"
-   }
-  },
-  {
-   "at": null,
-   "to": "Kine ficticio",
-   "payload": {
-    "title": "Ascenso",
-    "body": "Tienes un recordatorio de Ascenso",
-    "tag": "m-prueba-b3",
-    "mid": "prueba-b3",
-    "k": "m"
-   },
-   "err": null,
-   "headers": {
-    "auth": true,
-    "enc": "aes128gcm",
-    "ttl": "600",
-    "urgency": "high"
-   }
-  },
-  {
-   "at": null,
-   "to": "Paciente ficticia",
-   "payload": {
-    "title": "Ascenso",
-    "body": "Tienes un recordatorio de Ascenso",
-    "tag": "a-pro",
-    "mid": null,
-    "k": "pro"
    },
    "err": null,
    "headers": {

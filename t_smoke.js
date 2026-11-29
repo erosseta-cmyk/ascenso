@@ -5,7 +5,7 @@ for(const [k,email,st,mine] of [["A","a@x.cl",F.A],["B","b@x.cl",F.B],["C","c@x.
  const tabs=await p.evaluate(()=>tabsList().map(x=>x[0]));
  for(const t of tabs){await p.evaluate(t=>{view={};tab=t;render()},t);await p.waitForTimeout(150)}
  await p.evaluate(()=>{window.print=()=>{}});
- if(k==="C"){await p.evaluate(()=>{tab='dia';view={};render()});await p.click('#main [data-act=myReport]');await p.waitForTimeout(300);ok('C informe',(await p.evaluate(()=>document.getElementById('printArea').innerText)).includes('Informe kinésico'))}
+ if(k==="C"){await p.evaluate(()=>{tab='dia';view={};render()});await p.click('#main [data-act=myReport]');await p.waitForTimeout(300);ok('C informe',(await p.evaluate(()=>document.getElementById('printArea').innerText)).includes('Resumen de seguimiento domiciliario'))}
  ok(k+' recorre '+tabs.length+' pestañas sin errores',!errs.length,errs);await b.close()}
 // vista del kinesiólogo
 const pt={id:7,name:"Luis",email:"c@x.cl",rx:F.mineC[0].rx,rxDone:F.C.rxDone,loads:F.C.loads,sessions:F.B.train.sessions,done:{},stage:2,lvl:1,since:"2026-10-20"};

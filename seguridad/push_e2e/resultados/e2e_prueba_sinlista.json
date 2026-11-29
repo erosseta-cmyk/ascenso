@@ -1,27 +1,78 @@
 {
- "fn": "/tmp/pushfn/prueba",
+ "fn": "/home/claude/ascenso/supabase/functions/push-prueba-b3",
  "deno": [
   "Listening on http://0.0.0.0:8000/ (http://localhost:8000/)"
  ],
  "ticks": [
   {
-   "status": 400,
-   "resp": {
-    "error": "sin_cuentas_de_prueba"
-   },
-   "recibidos": []
-  },
-  {
-   "status": 400,
-   "resp": {
-    "error": "sin_cuentas_de_prueba"
-   },
-   "recibidos": []
-  },
-  {
+   "nombre": "secreto del cron (no sirve)",
    "status": 401,
    "resp": {
-    "error": "unauthorized"
+    "error": "unauthorized",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "secreto equivocado",
+   "status": 401,
+   "resp": {
+    "error": "unauthorized",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "cuenta no listada",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "sin cuenta",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "simulación paciente",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "simulación kine",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "envío hábito a la paciente",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
+   },
+   "recibidos": []
+  },
+  {
+   "nombre": "envío alerta al kine",
+   "status": 400,
+   "resp": {
+    "error": "sin_cuentas_de_prueba",
+    "sent": 0
    },
    "recibidos": []
   }
