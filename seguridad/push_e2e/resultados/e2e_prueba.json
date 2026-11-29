@@ -47,10 +47,14 @@
     "ok": true,
     "simulado": true,
     "tipo": "habito",
-    "cuenta": "…b5ab",
+    "cuenta": "…fd31",
     "dispositivos": 1,
-    "servicios": [
-     "localhost:8443"
+    "detalle": [
+     {
+      "servicio": "localhost:8443",
+      "fin": "d2cc1c",
+      "registrado": "2026-11-29T16:26:35.680Z"
+     }
     ],
     "sent": 0
    },
@@ -63,10 +67,14 @@
     "ok": true,
     "simulado": true,
     "tipo": "kine",
-    "cuenta": "…3c91",
+    "cuenta": "…39b9",
     "dispositivos": 1,
-    "servicios": [
-     "localhost:8443"
+    "detalle": [
+     {
+      "servicio": "localhost:8443",
+      "fin": "7f0b61",
+      "registrado": "2026-11-29T16:26:35.681Z"
+     }
     ],
     "sent": 0
    },
@@ -78,10 +86,14 @@
    "resp": {
     "ok": true,
     "tipo": "habito",
-    "cuenta": "…b5ab",
+    "cuenta": "…fd31",
     "dispositivos": 1,
-    "servicios": [
-     "localhost:8443"
+    "detalle": [
+     {
+      "servicio": "localhost:8443",
+      "fin": "d2cc1c",
+      "registrado": "2026-11-29T16:26:35.680Z"
+     }
     ],
     "sent": 1,
     "failed": 0
@@ -112,10 +124,14 @@
    "resp": {
     "ok": true,
     "tipo": "kine",
-    "cuenta": "…3c91",
+    "cuenta": "…39b9",
     "dispositivos": 1,
-    "servicios": [
-     "localhost:8443"
+    "detalle": [
+     {
+      "servicio": "localhost:8443",
+      "fin": "7f0b61",
+      "registrado": "2026-11-29T16:26:35.681Z"
+     }
     ],
     "sent": 1,
     "failed": 0

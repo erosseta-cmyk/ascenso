@@ -6,18 +6,18 @@
  "ticks": [
   {
    "nombre": "secreto del cron (no sirve)",
-   "status": 401,
+   "status": 400,
    "resp": {
-    "error": "unauthorized",
+    "error": "sin_cuentas_de_prueba",
     "sent": 0
    },
    "recibidos": []
   },
   {
    "nombre": "secreto equivocado",
-   "status": 401,
+   "status": 400,
    "resp": {
-    "error": "unauthorized",
+    "error": "sin_cuentas_de_prueba",
     "sent": 0
    },
    "recibidos": []
