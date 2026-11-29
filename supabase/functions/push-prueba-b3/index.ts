@@ -1,9 +1,11 @@
 // push-prueba-b3 (PREPARADA, NO DESPLEGADA). Función aparte, solo para la prueba física de B3 (cliente v78 + contenido de push-tick v4.1).
-// - No tiene cron: se llama a mano con el secreto del cron.
-// - Solo envía a las cuentas ficticias cuyo UUID está en el secreto PRUEBA_USER_IDS (lista separada por comas). Sin esa lista no envía nada.
+// - No tiene cron. Se invoca a mano con la cabecera x-prueba-secret, igual al secreto PRUEBA_SECRET (propio de esta función, de 32 caracteres
+//   o más). No usa ni revela el secreto del cron, así que quien la invoca no puede disparar el push-tick real.
+// - Envía a UNA cuenta por llamada: «cuenta» debe ser un UUID de la lista PRUEBA_USER_IDS. Sin lista, o con una cuenta fuera de ella, no envía nada.
+// - Con {"simular":true} no envía: devuelve cuántos dispositivos recibirían y de qué servicio (Google o Apple), para revisarlo antes del primer envío.
 // - No escribe en push_log ni en push_snooze: no altera los avisos reales.
 // - El contenido sale de core.mjs (el mismo de push-tick v4.1): título «Ascenso», cuerpo «Tienes un recordatorio de Ascenso».
-// Uso: POST con cabecera x-cron-secret y cuerpo {"tipo":"habito"} o {"tipo":"kine"}.
+// Uso: POST {"tipo":"habito"|"kine","cuenta":"<uuid>","simular":true|false}.
 import webpush from "npm:web-push@3.6.7";
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { payloadFor } from "./core.mjs";
@@ -15,20 +17,24 @@ const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { sta
 
 Deno.serve(async (req: Request) => {
   if (req.method !== "POST") return json({ error: "method" }, 405);
-  const { data: cfgRows, error: cfgErr } = await sb.from("push_config").select("key,value");
+  const { data: cfgRows, error: cfgErr } = await sb.from("push_config").select("key,value").in("key", ["vapid_public", "vapid_private"]);
   if (cfgErr) return json({ error: "config" }, 500);
   const c: Record<string, string> = {};
   for (const r of cfgRows ?? []) c[r.key] = r.value;
-  if (!c.cron_secret || req.headers.get("x-cron-secret") !== c.cron_secret) return json({ error: "unauthorized" }, 401);
+  const secret = String(Deno.env.get("PRUEBA_SECRET") ?? "");
+  if (secret.length < 32 || req.headers.get("x-prueba-secret") !== secret) return json({ error: "unauthorized", sent: 0 }, 401);
   if (!c.vapid_public || !c.vapid_private) return json({ error: "no_keys" }, 500);
   const ids = String(Deno.env.get("PRUEBA_USER_IDS") ?? "").split(",").map((x) => x.trim()).filter((x) => UUID.test(x));
-  if (!ids.length) return json({ error: "sin_cuentas_de_prueba" }, 400);
+  if (!ids.length) return json({ error: "sin_cuentas_de_prueba", sent: 0 }, 400);
   let body: Record<string, unknown> = {};
   try { body = await req.json(); } catch (_e) { body = {}; }
-  const tipo = body.tipo === "kine" ? "kine" : "habito";
+  const tipo = body.tipo === "kine" ? "kine" : "habito", cuenta = String(body.cuenta ?? "");
+  if (!ids.includes(cuenta)) return json({ error: "cuenta_fuera_de_lista", sent: 0 }, 403);
+  const { data: subs, error } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id").eq("user_id", cuenta).eq("enabled", true);
+  if (error) return json({ error: "subs", sent: 0 }, 500);
+  const destino = (subs ?? []).map((s) => { try { return new URL(s.endpoint).host; } catch (_e) { return "?"; } });
+  if (body.simular === true) return json({ ok: true, simulado: true, tipo, cuenta: "…" + cuenta.slice(-4), dispositivos: destino.length, servicios: destino, sent: 0 });
   webpush.setVapidDetails(SUBJECT, c.vapid_public, c.vapid_private);
-  const { data: subs, error } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id").in("user_id", ids).eq("enabled", true);
-  if (error) return json({ error: "subs" }, 500);
   let sent = 0, failed = 0;
   for (const s of subs ?? []) {
     // Hábito: usa un id de misión de esa cuenta ficticia, para que «Posponer» y «Abrir» se comporten como en un aviso real.
@@ -47,5 +53,5 @@ Deno.serve(async (req: Request) => {
       sent++;
     } catch (_e) { failed++; }
   }
-  return json({ ok: true, tipo, cuentas: ids.length, dispositivos: (subs ?? []).length, sent, failed });
+  return json({ ok: true, tipo, cuenta: "…" + cuenta.slice(-4), dispositivos: destino.length, servicios: destino, sent, failed });
 });
