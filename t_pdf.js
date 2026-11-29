@@ -21,7 +21,7 @@ const E=base(2,{name:'Ficticio Bordes',sessions:[{id:'e1',date:'2026-11-27',type
 (async()=>{const srv=await serve(8981);
 let {b,p,errs}=await open(8981,{email:'kine@x.cl',state:J(F.B),pro:[T,E],clock:CLOCK});
 await p.evaluate(()=>{window.print=()=>{};view.evo=null;S.seenStage=99;tab='pacientes';render()});await p.waitForTimeout(400);
-await p.evaluate(()=>{A.ptPrint({dataset:{id:'1'}})});await p.waitForTimeout(300);
+if(process.env.COPIA==='paciente')await p.evaluate(()=>{const q=SH.pro[0];printReport('',q.sessions,q.done,[],ptKineReport(q,1))});else await p.evaluate(()=>{A.ptPrint({dataset:{id:'1'}})});await p.waitForTimeout(300);
 const txt=await p.evaluate(()=>document.getElementById('printArea').innerText);
 fs.writeFileSync(OUT.replace(/\.pdf$/,'.txt'),txt);
 await p.emulateMedia({media:'print'});await p.pdf({path:OUT,format:'Letter',printBackground:true,margin:{top:'14mm',bottom:'14mm',left:'14mm',right:'14mm'}});

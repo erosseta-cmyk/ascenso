@@ -41,6 +41,7 @@ let FAKE_NOW=null;const RECV=[];const LOG=[];
  // --- push-tick en Deno ---
  const env=Object.assign({},process.env,{PRUEBA_USER_IDS:process.env.PRUEBA_USER_IDS,PRUEBA_SECRET:'secreto-propio-de-la-prueba-0123456789',SUPABASE_URL:'http://localhost:54321',SUPABASE_SERVICE_ROLE_KEY:'clave-ficticia',DENO_CERT:__dirname+'/cas.pem',DENO_DIR:'/tmp/denocache',NO_PROXY:'localhost,127.0.0.1',no_proxy:'localhost,127.0.0.1',NODE_EXTRA_CA_CERTS:__dirname+'/fake.crt'});
  if(process.env.LISTA==='__AUSENTE__')delete env.PRUEBA_USER_IDS;
+ if(process.env.SIN_SECRETO)delete env.PRUEBA_SECRET;
  const dn=spawn(DENO,['run','--allow-net','--allow-env','--allow-read','--allow-sys',FN+'/index.ts'],{cwd:FN,env});let dout='';dn.stdout.on('data',c=>dout+=c);dn.stderr.on('data',c=>dout+=c);
  for(let i=0;i<60&&!/Listening/.test(dout);i++)await new Promise(r=>setTimeout(r,500));
  const call=async(nombre,body,h={'x-prueba-secret':'secreto-propio-de-la-prueba-0123456789'})=>{const before=RECV.length;const r=await fetch('http://localhost:8000/',{method:'POST',headers:Object.assign({'content-type':'application/json'},h),body:JSON.stringify(body)});const j=await r.json();await new Promise(z=>setTimeout(z,300));return{nombre,status:r.status,resp:j,recibidos:RECV.slice(before).map(x=>({to:x.to,payload:x.payload,err:x.err,headers:x.headers}))}};
