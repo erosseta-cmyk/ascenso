@@ -1,0 +1,526 @@
+{
+ "generado": "2026-11-27",
+ "nota": "Fechas = fecha del commit en main (aproximación a la publicación en GitHub Pages). «vigente_hasta» vacío = sigue publicada en ese canal. aviso_salud es el «Aviso de salud» (no es el texto del consentimiento de datos de salud). Las casillas se guardan sin el marcado HTML.",
+ "entradas": [
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "6e6bfcb018f9f52a49d1cda8b6e89813e687f92367b23af2d2cf0aa24a715e36",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-10-06T15:51:52-03:00",
+   "texto": "textos/6e6bfcb018f9f52a49d1cda8b6e89813e687f92367b23af2d2cf0aa24a715e36.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "187a947c69844bcc139b8b33441feb6681cc4898563825cd527f15e57eeb48a7",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-10-06T18:33:43-03:00",
+   "texto": "textos/187a947c69844bcc139b8b33441feb6681cc4898563825cd527f15e57eeb48a7.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "f42c25f",
+   "vigente_desde": "2026-10-06T15:11:31-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "6ee78487777b84da2c85c6584de49aa89bd80499e4cd6441a20ba0507d12b62f",
+   "revision": "4076c4a",
+   "vigente_desde": "2026-10-06T15:51:52-03:00",
+   "vigente_hasta": "2026-10-25T13:58:17-03:00",
+   "texto": "textos/6ee78487777b84da2c85c6584de49aa89bd80499e4cd6441a20ba0507d12b62f.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "8152de67b3a33741d8120e357490240db4d958cbe2feaa4899df7f3a4b580b49",
+   "revision": "59fe434",
+   "vigente_desde": "2026-10-06T18:33:43-03:00",
+   "vigente_hasta": "2026-10-25T13:58:17-03:00",
+   "texto": "textos/8152de67b3a33741d8120e357490240db4d958cbe2feaa4899df7f3a4b580b49.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "2ece8963e33cd67bfdb33af47d21d3b2ddc3c6760d966bba8c1dfe4c43e3d265",
+   "revision": "d91bf46",
+   "vigente_desde": "2026-10-25T13:58:17-03:00",
+   "vigente_hasta": "2026-10-25T23:22:03-03:00",
+   "texto": "textos/2ece8963e33cd67bfdb33af47d21d3b2ddc3c6760d966bba8c1dfe4c43e3d265.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "bdfa02847d46c8d0c0801679b1010e309e579ccb0dd4fac7993b407b350e646c",
+   "revision": "d91bf46",
+   "vigente_desde": "2026-10-25T13:58:17-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/bdfa02847d46c8d0c0801679b1010e309e579ccb0dd4fac7993b407b350e646c.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "7b49b72748b0ec9f6a49382386b3df018a4ee2d08799aa819a7a5ead95acfa74",
+   "revision": "c9e21ef",
+   "vigente_desde": "2026-10-25T23:22:03-03:00",
+   "vigente_hasta": "2026-11-02T11:08:51-03:00",
+   "texto": "textos/7b49b72748b0ec9f6a49382386b3df018a4ee2d08799aa819a7a5ead95acfa74.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "27cf36aae6aa5eeda7ce91a2ae426be2f75457b7730b5f700e530a9232d52e64",
+   "revision": "e6aa6c3",
+   "vigente_desde": "2026-11-02T11:08:51-03:00",
+   "vigente_hasta": "2026-11-03T08:46:37-03:00",
+   "texto": "textos/27cf36aae6aa5eeda7ce91a2ae426be2f75457b7730b5f700e530a9232d52e64.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-10-05-v1",
+   "sha256": "0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0",
+   "revision": "90f0c2b",
+   "vigente_desde": "2026-11-03T08:46:37-03:00",
+   "vigente_hasta": "2026-11-08T18:24:24-03:00",
+   "texto": "textos/0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "22f90d346f1fbe034e935d9cc4fe47aed34f645776d5469cf2547d3a5e30fccd",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/22f90d346f1fbe034e935d9cc4fe47aed34f645776d5469cf2547d3a5e30fccd.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v2",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "caa0af4",
+   "vigente_desde": "2026-11-08T18:24:24-03:00",
+   "vigente_hasta": "2026-11-08T18:30:21-03:00",
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "6d561faf657dd6c8a4fc4dce78413890627ac2540cf21efa1b231704e13e822c",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/6d561faf657dd6c8a4fc4dce78413890627ac2540cf21efa1b231704e13e822c.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-08-v3",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "c05a6b5",
+   "vigente_desde": "2026-11-08T18:30:21-03:00",
+   "vigente_hasta": "2026-11-09T19:26:30-03:00",
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": "2026-11-10T01:00:18-03:00",
+   "texto": "textos/0875553776807829f664d1f28ccb9b3ba551308ecef175c02542e8ccc010bfc0.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "3bd1a685f7c1d42e632221b9e6e63b94d5c98ef72aeeb746dc2ef6ddc54939be",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": "2026-11-10T01:24:01-03:00",
+   "texto": "textos/3bd1a685f7c1d42e632221b9e6e63b94d5c98ef72aeeb746dc2ef6ddc54939be.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": "2026-11-22T21:27:50-03:00",
+   "texto": "textos/05da5be0f6f18f2aefd27a6d2df991b21ec534db358f13eb146f880eb584c28f.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "240f45d",
+   "vigente_desde": "2026-11-09T19:26:30-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "940045782694b9a5a348c566dccafe4026cdaa2f0c222d57f834017059274836",
+   "revision": "a95c23f",
+   "vigente_desde": "2026-11-10T01:00:18-03:00",
+   "vigente_hasta": "2026-11-10T01:24:01-03:00",
+   "texto": "textos/940045782694b9a5a348c566dccafe4026cdaa2f0c222d57f834017059274836.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a",
+   "revision": "fd185c0",
+   "vigente_desde": "2026-11-10T01:24:01-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "e745fe6a2eaf2a57fe800774fb1c6c4f0b33e75d0f31f686baa6eed78cda5dee",
+   "revision": "fd185c0",
+   "vigente_desde": "2026-11-10T01:24:01-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/e745fe6a2eaf2a57fe800774fb1c6c4f0b33e75d0f31f686baa6eed78cda5dee.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "produccion (main, raíz del sitio)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860",
+   "revision": "823bad0",
+   "vigente_desde": "2026-11-22T21:27:50-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "e745fe6a2eaf2a57fe800774fb1c6c4f0b33e75d0f31f686baa6eed78cda5dee",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": "2026-11-26T01:16:04-03:00",
+   "texto": "textos/e745fe6a2eaf2a57fe800774fb1c6c4f0b33e75d0f31f686baa6eed78cda5dee.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "541e72f",
+   "vigente_desde": "2026-11-22T23:41:20-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "e86f22035b160b9d6f506412da007f7cd2613ecaf52acee4db1cfe66981037ff",
+   "revision": "b4a47cd",
+   "vigente_desde": "2026-11-26T01:16:04-03:00",
+   "vigente_hasta": "2026-11-26T01:38:50-03:00",
+   "texto": "textos/e86f22035b160b9d6f506412da007f7cd2613ecaf52acee4db1cfe66981037ff.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "aee0a2a8c0a42e19a1c3c36aff3ee29d9d6340e8be990658a4189b41760c68ea",
+   "revision": "0985f0f",
+   "vigente_desde": "2026-11-26T01:38:50-03:00",
+   "vigente_hasta": "2026-11-26T01:48:54-03:00",
+   "texto": "textos/aee0a2a8c0a42e19a1c3c36aff3ee29d9d6340e8be990658a4189b41760c68ea.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "beta pública (main, carpeta beta/)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "35683a0b09221142d65805edb64c03ba6d9a454af1badc84b89039e817851665",
+   "revision": "2f24547",
+   "vigente_desde": "2026-11-26T01:48:54-03:00",
+   "vigente_hasta": null,
+   "texto": "textos/35683a0b09221142d65805edb64c03ba6d9a454af1badc84b89039e817851665.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/8faa4f684f6a31a62f061559762a99322338d13459d9bcb990a7a3827d39b89a.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "d406511821d9739ef159ef88b32a07abca9568a2d021f66f7aebe371c19354c8",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/d406511821d9739ef159ef88b32a07abca9568a2d021f66f7aebe371c19354c8.txt"
+  },
+  {
+   "tipo": "aviso_salud",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/b025b3e10f32d80fd209056c3e2919a78dbd45dd19ee6630d79a0b90df9c3860.txt"
+  },
+  {
+   "tipo": "casilla_terminos_bienvenida",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/a55babecec2898ffaf7fbcb07b53c9dca570f91003a89b7b3a2310c4966244d0.txt"
+  },
+  {
+   "tipo": "casilla_salud_bienvenida",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/b252031f9a1513bc6c2a5adf8a1cc23c44e1d5e34449914b587cd7f809d08c4d.txt"
+  },
+  {
+   "tipo": "tarjeta_salud_entreno",
+   "canal": "ensayo (rama beta-20261123, no publicada)",
+   "version_declarada": "2026-11-09-v4",
+   "sha256": "da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15",
+   "revision": "bb9f7e8",
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "textos/da023bf28e6cb75e4667078bc34c3de8c250e3b5b8acd0d71a445afdcc027f15.txt"
+  },
+  {
+   "tipo": "terminos",
+   "canal": "borrador v5 (no publicado, pendiente de aprobación)",
+   "version_declarada": null,
+   "sha256": "69ccd9242e801a7a025bac45a29577e1d79fcab23c5583c23bdf8e2f722c7521",
+   "revision": null,
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "borrador_v5/terminos.txt"
+  },
+  {
+   "tipo": "privacidad",
+   "canal": "borrador v5 (no publicado, pendiente de aprobación)",
+   "version_declarada": null,
+   "sha256": "0bb6b9aea33a2da0d471a272d44505d8ee6aab14df4acc4a70347ff850a1449b",
+   "revision": null,
+   "vigente_desde": null,
+   "vigente_hasta": null,
+   "texto": "borrador_v5/privacidad.txt"
+  }
+ ]
+}

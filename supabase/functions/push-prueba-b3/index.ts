@@ -1,0 +1,51 @@
+// push-prueba-b3 (PREPARADA, NO DESPLEGADA). Función aparte, solo para la prueba física de B3 (cliente v78 + contenido de push-tick v4.1).
+// - No tiene cron: se llama a mano con el secreto del cron.
+// - Solo envía a las cuentas ficticias cuyo UUID está en el secreto PRUEBA_USER_IDS (lista separada por comas). Sin esa lista no envía nada.
+// - No escribe en push_log ni en push_snooze: no altera los avisos reales.
+// - El contenido sale de core.mjs (el mismo de push-tick v4.1): título «Ascenso», cuerpo «Tienes un recordatorio de Ascenso».
+// Uso: POST con cabecera x-cron-secret y cuerpo {"tipo":"habito"} o {"tipo":"kine"}.
+import webpush from "npm:web-push@3.6.7";
+import { createClient } from "npm:@supabase/supabase-js@2";
+import { payloadFor } from "./core.mjs";
+
+const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+const SUBJECT = "https://erosseta-cmyk.github.io/ascenso/";
+const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const json = (o: unknown, status = 200) => new Response(JSON.stringify(o), { status, headers: { "Content-Type": "application/json" } });
+
+Deno.serve(async (req: Request) => {
+  if (req.method !== "POST") return json({ error: "method" }, 405);
+  const { data: cfgRows, error: cfgErr } = await sb.from("push_config").select("key,value");
+  if (cfgErr) return json({ error: "config" }, 500);
+  const c: Record<string, string> = {};
+  for (const r of cfgRows ?? []) c[r.key] = r.value;
+  if (!c.cron_secret || req.headers.get("x-cron-secret") !== c.cron_secret) return json({ error: "unauthorized" }, 401);
+  if (!c.vapid_public || !c.vapid_private) return json({ error: "no_keys" }, 500);
+  const ids = String(Deno.env.get("PRUEBA_USER_IDS") ?? "").split(",").map((x) => x.trim()).filter((x) => UUID.test(x));
+  if (!ids.length) return json({ error: "sin_cuentas_de_prueba" }, 400);
+  let body: Record<string, unknown> = {};
+  try { body = await req.json(); } catch (_e) { body = {}; }
+  const tipo = body.tipo === "kine" ? "kine" : "habito";
+  webpush.setVapidDetails(SUBJECT, c.vapid_public, c.vapid_private);
+  const { data: subs, error } = await sb.from("push_subs").select("endpoint,p256dh,auth,user_id").in("user_id", ids).eq("enabled", true);
+  if (error) return json({ error: "subs" }, 500);
+  let sent = 0, failed = 0;
+  for (const s of subs ?? []) {
+    // Hábito: usa un id de misión de esa cuenta ficticia, para que «Posponer» y «Abrir» se comporten como en un aviso real.
+    let mid = "prueba-b3";
+    if (tipo === "habito") {
+      const { data: st } = await sb.from("app_state").select("data").eq("user_id", s.user_id).maybeSingle();
+      const ms = Array.isArray(st?.data?.missions) ? st.data.missions : [];
+      const m = ms.find((x: { id?: string; time?: string }) => x && x.id && x.time) ?? ms.find((x: { id?: string }) => x && x.id);
+      if (m) mid = String(m.id);
+    }
+    const p = tipo === "kine"
+      ? payloadFor({ mission_id: null, title: "Ascenso · revisa a un paciente", body: "(texto anterior, no se envía)" })
+      : payloadFor({ mission_id: mid, title: "Ascenso · es la hora", body: "(nombre del hábito, no se envía)" });
+    try {
+      await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(p), { TTL: 600, urgency: "high" });
+      sent++;
+    } catch (_e) { failed++; }
+  }
+  return json({ ok: true, tipo, cuentas: ids.length, dispositivos: (subs ?? []).length, sent, failed });
+});

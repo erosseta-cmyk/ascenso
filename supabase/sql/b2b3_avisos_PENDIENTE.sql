@@ -46,8 +46,9 @@ language sql stable security definer set search_path to '' as $$
                and not coalesce(case when jsonb_typeof(x->'pain') = 'number' then (x->>'pain')::numeric >= 6 end, false)) as auto_lift
     from v
   )
-  select case when base and parq_ok and (
-      (flags and not (clr_parq is not null and clr_parq = pkey))
+  -- Una pausa activa (síntomas o dolor) prevalece sobre un cuestionario vencido; las alertas del cuestionario solo cuentan si está vigente.
+  select case when base and (
+      (parq_ok and flags and not (clr_parq is not null and clr_parq = pkey))
       or (hold is not null
           and not (hold->>'kind' = 'dolor' and auto_lift)
           and not (clr_hold is not null and clr_hold = hold->>'sid'))
