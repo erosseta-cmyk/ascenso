@@ -117,8 +117,9 @@ language sql stable security definer set search_path to '' as $$
          then (select count(*)::int
                from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
                where s.patient_id = p_uid and s.revoked_at is null
-                 and (not coalesce(jsonb_typeof(x.value->'days') = 'array' and jsonb_array_length(x.value->'days') between 1 and 6, false)
-                      or (x.value->'days') @> to_jsonb(d.dow))
+                 -- Solo cuenta lo que tiene días asignados que incluyen hoy (7 días = todos los días). Sin días asignados no cuenta, igual que en la app.
+                 and jsonb_typeof(x.value->'days') = 'array' and jsonb_array_length(x.value->'days') >= 1
+                 and (x.value->'days') @> to_jsonb(d.dow)
                  and not coalesce((p_data->'rxDone'->d.day) ? coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60)), false))
          else 0 end
   from d
