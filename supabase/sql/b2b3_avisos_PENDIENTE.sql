@@ -121,7 +121,7 @@ declare
   t text; m text[]; pd int[] := '{}'; wk jsonb := '[]'; ev int[] := '{}'; ds int[]; hasd boolean := false; hasalt boolean := false; hasx boolean := false;
   dn text[] := array['domingo','lunes','martes','miercoles','jueves','viernes','sabado']; dowo int[] := array[1,2,3,4,5,6,0];
   nre text := '(\d+|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)';
-  a int; b int; h int; n int; e int; w jsonb; amb jsonb := '{"k":"pend","why":"ambigua"}';
+  a int; b int; h int; n int; e int; w jsonb; hh int; amb jsonb := '{"k":"pend","why":"ambigua"}';
 begin
   t := btrim(regexp_replace(translate(lower(coalesce(p_dose, '')), 'áéíóúüñ×*', 'aeiouunxx'), '\s+', ' ', 'g'));
   if t = '' then return '{"k":"pend","why":"sin texto"}'; end if;
@@ -140,7 +140,7 @@ begin
     if h = 48 then continue;
     elsif h >= 72 and h % 24 = 0 then ev := ev || (h / 24);
     elsif h = 24 then hasd := true;
-    elsif h > 0 and h < 24 and 24 % h = 0 then pd := pd || (24 / h);
+    elsif h > 0 and h < 24 and 24 % h = 0 then pd := pd || (24 / h); hh := coalesce(hh, h);
     else hasx := true; end if;
   end loop;
   if t ~ '\yfin(es)? de semana\y' then ds := array[6, 0]; end if;
@@ -165,8 +165,8 @@ begin
     if jsonb_array_length(wk) > 0 then w := wk->0;
       if not ((w->>'n')::int <= cardinality(ds) and cardinality(ds) <= greatest((w->>'max')::int, (w->>'n')::int)) then return amb; end if; end if;
     if hasd and cardinality(ds) < 7 then return amb; end if;
-    if cardinality(ds) = 7 then return jsonb_build_object('k', 'daily', 'n', n); end if;
-    return jsonb_build_object('k', 'days', 'd', to_jsonb(ds), 'n', n);
+    if cardinality(ds) = 7 then return jsonb_build_object('k', 'daily', 'n', n) || case when hh is not null then jsonb_build_object('h', hh) else '{}' end; end if;
+    return jsonb_build_object('k', 'days', 'd', to_jsonb(ds), 'n', n) || case when hh is not null then jsonb_build_object('h', hh) else '{}' end;
   end if;
   if jsonb_array_length(wk) > 0 then
     if hasd or hasalt or cardinality(ev) > 0 or cardinality(pd) > 0 then return amb; end if;
@@ -176,27 +176,30 @@ begin
   end if;
   if hasalt then if hasd or cardinality(ev) > 0 or cardinality(pd) > 0 then return amb; end if; return '{"k":"alt"}'; end if;
   if cardinality(ev) > 0 then if hasd or cardinality(pd) > 0 then return amb; end if; return jsonb_build_object('k', 'every', 'e', ev[1]); end if;
-  return jsonb_build_object('k', 'daily', 'n', n);
+  return jsonb_build_object('k', 'daily', 'n', n) || case when hh is not null then jsonb_build_object('h', hh) else '{}' end;
 end $$;
 
 -- Frecuencia efectiva de un ejercicio de la pauta (freq del editor de v79; si no hay, dosis + calendario guardado).
 create or replace function app.rx_freq(p_item jsonb) returns jsonb
 language plpgsql immutable set search_path to '' as $$
-declare f jsonb := p_item->'freq'; k text; n int; d int[]; r jsonb; cal jsonb; ds int[]; mx int; e int;
+declare f jsonb := p_item->'freq'; k text; n int; d int[]; r jsonb; cal jsonb; ds int[]; mx int; e int; h int; hx jsonb := '{}'; st text; sx jsonb := '{}';
 begin
   if jsonb_typeof(f) = 'object' then
-    k := f->>'k'; n := coalesce(round((f->>'n')::numeric)::int, 1);
-    if k = 'daily' and n between 1 and 12 then return jsonb_build_object('k', 'daily', 'n', n); end if;
+    k := f->>'k'; n := coalesce(round((f->>'n')::numeric)::int, 1); h := coalesce(round((f->>'h')::numeric)::int, 0);
+    if h between 1 and 23 and 24 % h = 0 and 24 / h = n then hx := jsonb_build_object('h', h); end if;
+    st := f->>'start'; if st ~ '^\d{4}-\d{2}-\d{2}$' then sx := jsonb_build_object('start', st); end if;
+    if k = 'daily' and n between 1 and 12 then return jsonb_build_object('k', 'daily', 'n', n) || hx; end if;
     if k = 'days' and jsonb_typeof(f->'d') = 'array' then
       select array_agg(distinct (x)::int order by (x)::int) into d from jsonb_array_elements_text(f->'d') x where x ~ '^[0-6]$';
       if cardinality(d) >= 1 and n between 1 and 12 then
-        return case when cardinality(d) = 7 then jsonb_build_object('k', 'daily', 'n', n) else jsonb_build_object('k', 'days', 'd', to_jsonb(d), 'n', n) end; end if;
+        return case when cardinality(d) = 7 then jsonb_build_object('k', 'daily', 'n', n) || hx else jsonb_build_object('k', 'days', 'd', to_jsonb(d), 'n', n) || hx end; end if;
     end if;
     if k = 'week' then n := round((f->>'n')::numeric)::int; mx := coalesce(round((f->>'max')::numeric)::int, 0);
       if n between 1 and 50 and (mx = 0 or (mx > n and mx <= 50)) then return jsonb_build_object('k', 'week', 'n', n, 'max', mx); end if; end if;
-    if k in ('alt', 'susp') then return jsonb_build_object('k', k); end if;
+    if k = 'susp' then return '{"k":"susp"}'::jsonb; end if;
+    if k = 'alt' then return '{"k":"alt"}'::jsonb || sx; end if;
     if k = 'every' then e := round((f->>'e')::numeric)::int;
-      if e = 2 then return '{"k":"alt"}'; elsif e between 3 and 60 then return jsonb_build_object('k', 'every', 'e', e); end if; end if;
+      if e = 2 then return '{"k":"alt"}'::jsonb || sx; elsif e between 3 and 60 then return jsonb_build_object('k', 'every', 'e', e) || sx; end if; end if;
     if k = 'custom' then return '{"k":"custom"}'; end if;
   end if;
   r := app.rx_read(p_item->>'dose');
@@ -208,8 +211,8 @@ begin
     k := r->>'k';
     if k = 'pend' then return case when r->>'why' in ('no indica frecuencia', 'sin texto') then cal else '{"k":"contra"}'::jsonb end; end if;
     if k = 'custom' then return cal; end if;
-    if k = 'daily' then return case when cal->>'k' = 'daily' then jsonb_build_object('k', 'daily', 'n', (r->>'n')::int) else '{"k":"contra"}'::jsonb end; end if;
-    if k = 'days' then return case when cal->>'k' = 'days' and cal->'d' = r->'d' then jsonb_build_object('k', 'days', 'd', cal->'d', 'n', (r->>'n')::int) else '{"k":"contra"}'::jsonb end; end if;
+    if k = 'daily' then return case when cal->>'k' = 'daily' then jsonb_build_object('k', 'daily', 'n', (r->>'n')::int) || case when r ? 'h' then jsonb_build_object('h', r->'h') else '{}' end else '{"k":"contra"}'::jsonb end; end if;
+    if k = 'days' then return case when cal->>'k' = 'days' and cal->'d' = r->'d' then jsonb_build_object('k', 'days', 'd', cal->'d', 'n', (r->>'n')::int) || case when r ? 'h' then jsonb_build_object('h', r->'h') else '{}' end else '{"k":"contra"}'::jsonb end; end if;
     if k = 'week' then return case when cal->>'k' = 'days' and (r->>'n')::int <= cardinality(ds) and cardinality(ds) <= greatest((r->>'max')::int, (r->>'n')::int) then cal else '{"k":"contra"}'::jsonb end; end if;
     return case when cal->>'k' = 'days' then cal else '{"k":"contra"}'::jsonb end;
   end if;
@@ -219,6 +222,27 @@ end $$;
 create or replace function app.rx_due(p_item jsonb, p_dow int) returns boolean
 language sql immutable set search_path to '' as $$
   select f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(p_dow)) from (select app.rx_freq(p_item) as f) q
+$$;
+
+-- Con fecha: también día por medio / cada N días con fecha de inicio confirmada (igual que rxDue(it,d) de la app).
+create or replace function app.rx_due_on(p_item jsonb, p_day date) returns boolean
+language sql immutable set search_path to '' as $$
+  select f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(extract(dow from p_day)::int))
+      or (f->>'k' in ('alt', 'every') and f ? 'start' and p_day >= (f->>'start')::date
+          and (p_day - (f->>'start')::date) % (case when f->>'k' = 'alt' then 2 else (f->>'e')::int end) = 0)
+  from (select app.rx_freq(p_item) as f) q
+$$;
+
+-- Veces que se indica por día (varias ejecuciones) y veces registradas hoy (S.rxRun, o 1 si solo existe la marca de rxDone).
+create or replace function app.rx_need(p_item jsonb) returns int
+language sql immutable set search_path to '' as $$
+  select case when f->>'k' in ('daily', 'days') then coalesce((f->>'n')::int, 1) else 1 end from (select app.rx_freq(p_item) as f) q
+$$;
+create or replace function app.rx_count(p_data jsonb, p_day text, p_key text) returns int
+language sql immutable set search_path to '' as $$
+  select case when jsonb_typeof(p_data->'rxRun'->p_day->p_key) = 'array' then jsonb_array_length(p_data->'rxRun'->p_day->p_key)
+              when exists(select 1 from jsonb_array_elements_text(case when jsonb_typeof(p_data->'rxRunDel'->p_day) = 'array' then p_data->'rxRunDel'->p_day else '[]' end) x where x like p_key || '|%') then 0
+              when coalesce((p_data->'rxDone'->p_day) ? p_key, false) then 1 else 0 end
 $$;
 
 -- Ejercicios de la pauta pendientes hoy, contados como en «Mi día»: solo con consentimiento de salud, solo los que tocan hoy
@@ -233,9 +257,9 @@ language sql stable security definer set search_path to '' as $$
          then (select count(*)::int
                from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
                where s.patient_id = p_uid and s.revoked_at is null
-                 -- Igual que rxDue() de la app: solo «todos los días» o días fijos que incluyen hoy.
-                 and app.rx_due(x.value, d.dow)
-                 and not coalesce((p_data->'rxDone'->d.day) ? coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60)), false))
+                 -- Igual que rxDue()/rxDoneAll() de la app: le toca hoy y todavía faltan ejecuciones.
+                 and app.rx_due_on(x.value, d.day::date)
+                 and app.rx_count(p_data, d.day, coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60))) < app.rx_need(x.value))
          else 0 end
   from d
 $$;
