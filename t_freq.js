@@ -17,7 +17,8 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  ok('Mi día: cuenta solo lo diario y los días fijos de hoy («0 de 2»: rodilla y tobillo)',/0 de 2 ejercicios de hoy hechos/.test(t),t.slice(0,300));
  ok('Mi día: el de días fijos que no toca hoy (lun-mié-vie, hoy martes) no aparece',!/Puente en cama/.test(t));
  ok('Semanal sin días fijos: dosis original y «esta semana: 0 de 3»',/3×8-12, 3 veces por semana/.test(t)&&/Sin días fijos · esta semana: 0 de 3/.test(t));
- ok('Por confirmar: etiqueta y el mensaje textual aprobado',/Elongar isquiotibiales[\s\S]{0,40}Frecuencia por confirmar/.test(t)&&t.includes(MSG),t.slice(0,900));
+ /* Ajuste 30-11: «Frecuencia por confirmar» salía 3 veces seguidas (título, etiqueta, recuadro); queda el título del grupo y el mensaje aprobado. */
+ ok('Por confirmar: bajo el título «Frecuencia por confirmar», con el mensaje textual aprobado y sin repetir el rótulo',/Frecuencia por confirmar\n[\s\S]{0,30}Elongar isquiotibiales/.test(t)&&t.includes(MSG)&&(t.match(/Frecuencia por confirmar/g)||[]).length===1,t.slice(0,900));
  ok('Varias veces al día: «3 veces al día»',/Movilidad de tobillo[\s\S]{0,40}3 veces al día/.test(t));
  ok('Día por medio hecho ayer: «lo hiciste ayer: hoy descansa»',/Día por medio · lo hiciste ayer: hoy descansa/.test(t));
  ok('Personalizada: muestra el texto del kinesiólogo',/Según indicación de tu kinesiólogo: cuando tengas rigidez/.test(t));
@@ -84,7 +85,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
   const D=krData({rx:pv,rxDone:hd}),m1=D.weeks.filter(w=>w.start<RXV2&&w.adh!=null&&w.start>=Object.keys(hd).sort()[0]).map(w=>{const days=7;let dn=0,ex=0;for(const x of pv){dn+=krCnt({rxDone:hd},rxKey(x),w.start,days);ex+=Math.max(1,Math.min(days,Math.round(rxPerWeek(x.dose)*days/7)))}return[w.start,w.adh,Math.min(100,Math.round(dn/ex*100))]});
   return{leg:ptWeek(leg),hoy:ptWeek(hoy),m1}});
  ok('Adherencia: pauta antigua sin frecuencia confirmada → % «por confirmar» (no se penaliza), y los registros reales se informan',r.leg.pct===null&&r.leg.tot===0&&r.leg.real===2&&r.leg.cats.desconocida===2&&r.leg.cats.identificada===1,r.leg);
- ok('Adherencia: confirmada HOY → solo se espera desde hoy (2 ejecuciones de la diaria), el semanal espera una semana completa',r.hoy.tot===2&&r.hoy.done===1&&r.hoy.wait===1,r.hoy);
+ ok('Adherencia: confirmada HOY → hoy, día en curso, solo suma lo hecho (1 de 1, no «1 de 2»); el semanal espera una semana completa',r.hoy.tot===1&&r.hoy.done===1&&r.hoy.wait===1,r.hoy);
  ok('Adherencia histórica: semanas anteriores al 30-11 en el informe usan exactamente el método 1 (semanas completas; la primera se recorta desde el primer registro, igual que antes)',r.m1.length>=3&&r.m1.every(([,a,b])=>a===b),r.m1);
  await x.b.close();
  // Semana completa después de confirmar (reloj 08-12): semanal 3 + diaria 2×7 = 17; suspendido no cuenta; cambio a mitad de semana; fuera de calendario
@@ -95,6 +96,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
   const fuera=ptWeek({rx:[{ex:'e',dose:'10',freq:{k:'days',d:[1],n:1,since:'2026-11-30'}}],rxDone:{[d]:{e:1},[addDays(d,-1)]:{e:1}}});
   return{full,mid,fuera,dow:pdate(d).getDay()}});
  ok('Adherencia: semana completa con «2 veces al día» cuenta ejecuciones (14) + semanal 3 = 17; suspendido fuera; 15 de 17',q.full.tot===17&&q.full.done===15&&q.full.cats.suspendido===1,q.full);
- ok('Adherencia: cambio de pauta a mitad de semana (de 2 a 3 veces al día hace 2 días) → solo se esperan 3×3 = 9 desde el cambio',q.mid.tot===9&&q.mid.done===6,q.mid);
+ ok('Adherencia: cambio de pauta a mitad de semana (de 2 a 3 veces al día hace 2 días) → desde el cambio: 2 días cerrados × 3 + lo hecho hoy (2) = 8; hechas 6',q.mid.tot===8&&q.mid.done===6,q.mid);
+ ok('Adherencia: el día en curso no cuenta como incumplido (pauta diaria sin nada hecho hoy → 0 esperadas hoy)',(await x.p.evaluate(()=>ptWeek({rx:[{ex:'z',dose:'10',freq:{k:'daily',n:2,since:today()}}]}))).tot===0);
  ok('Adherencia: registro fuera de calendario (días fijos lunes; hecho el lunes y el domingo) → 1 de 1 y 1 fuera de calendario',q.fuera.tot===1&&q.fuera.done===1&&q.fuera.out===1,q);
  await x.b.close();srv.close()})();
