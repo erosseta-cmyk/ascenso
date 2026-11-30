@@ -106,8 +106,17 @@ language sql stable security definer set search_path to '' as $$
   from c
 $$;
 
+-- Copia de rxPerWeek() de la app: veces por semana escritas en la dosis (7 si no dice).
+create or replace function app.rx_per_week(p_dose text) returns int
+language sql immutable set search_path to '' as $$
+  select case when lower(coalesce(p_dose, '')) ~ 'd[ií]a por medio' then 3
+              else coalesce(greatest(1, least(7, ((regexp_match(lower(coalesce(p_dose, '')),
+                     '(\d)\s*(?:(?:o|a|-|–)\s*\d\s*)?veces?\s*(?:por|a la|/)\s*semana'))[1])::int)), 7) end
+$$;
+
 -- Ejercicios de la pauta pendientes hoy, contados como en «Mi día»: solo con consentimiento de salud, solo los que tocan hoy
--- (sin lista de días, lista vacía o los 7 días = todos los días), sin marcar y con la pauta no en pausa.
+-- (lista con días que incluyen hoy; sin lista, como en v78, todos los días salvo que la dosis diga menos de 7 veces por semana),
+-- sin marcar y con la pauta no en pausa. Lista vacía = «Sin días asignados»: no cuenta.
 create or replace function app.push_rx_pending(p_uid uuid, p_data jsonb, p_now timestamptz) returns int
 language sql stable security definer set search_path to '' as $$
   with d as (select to_char(p_now at time zone 'America/Santiago', 'YYYY-MM-DD') as day,
@@ -117,9 +126,10 @@ language sql stable security definer set search_path to '' as $$
          then (select count(*)::int
                from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
                where s.patient_id = p_uid and s.revoked_at is null
-                 -- Solo cuenta lo que tiene días asignados que incluyen hoy (7 días = todos los días). Sin días asignados no cuenta, igual que en la app.
-                 and jsonb_typeof(x.value->'days') = 'array' and jsonb_array_length(x.value->'days') >= 1
-                 and (x.value->'days') @> to_jsonb(d.dow)
+                 -- Igual que rxHasDays()/rxOn() de la app: los ejercicios «Sin días asignados» no cuentan.
+                 and case when jsonb_typeof(x.value->'days') = 'array'
+                          then jsonb_array_length(x.value->'days') >= 1 and (x.value->'days') @> to_jsonb(d.dow)
+                          else app.rx_per_week(x.value->>'dose') >= 7 end
                  and not coalesce((p_data->'rxDone'->d.day) ? coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60)), false))
          else 0 end
   from d
