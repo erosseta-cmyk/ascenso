@@ -102,6 +102,7 @@ Avisa solo si toca hoy: diario, días fijos, o día por medio / cada N con fecha
 | t_freq | Guardar «todos los días» con Lun·Mié pasaba | Verifica el bloqueo y lo resuelve corrigiendo la dosis | Contradicción dosis/frecuencia (requisito 7) |
 | t_freq | Pauta sin frecuencia = misma cifra que método 1 | «por confirmar», sin % | Requisito 4 (23:37) contradice D1 (22:29) para el cálculo vigente. Lo histórico se sigue comprobando igual. |
 | t_freq | Etiqueta «Frecuencia por confirmar» junto al ejercicio | Bajo el título del grupo, una sola vez | El rótulo salía 3 veces seguidas (título, etiqueta, recuadro): exceso de texto para personas mayores |
+| (app) modo simple | Nota «Los que no son para un día fijo…» y recuadro por confirmar antes del botón | Contador → «Empezar mis ejercicios» → secciones; recuadro dentro de «Frecuencia por confirmar» | Requisito 6: menos texto antes de la acción principal |
 | t_hoy | Nota «1 ejercicio no es para un día fijo» | Sección «Ejercicios de esta semana» | Requisito 6 |
 | lib.js | Salida 0 aunque fallara una comprobación | Salida 1 | Para que el código de salida sea evidencia |
 
