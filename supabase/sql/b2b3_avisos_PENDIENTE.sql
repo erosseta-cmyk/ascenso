@@ -219,17 +219,50 @@ begin
   return r;
 end $$;
 
+-- Validación de la forma de «freq» (la usan el aviso de las 19:00 y pro_assign).
+create or replace function app.rx_freq_ok(f jsonb) returns boolean
+language plpgsql immutable set search_path to '' as $$
+declare k text := f->>'k'; n int; h int; mx int; e int;
+begin
+  if jsonb_typeof(f) is distinct from 'object' then return false; end if;
+  if f ? 'start' and coalesce(f->>'start', '') !~ '^\d{4}-\d{2}-\d{2}$' then return false; end if;
+  -- «since»: desde qué día rige la frecuencia (la pone el editor v79 al confirmarla o cambiarla; solo la usa la adherencia).
+  if f ? 'since' and coalesce(f->>'since', '') !~ '^\d{4}-\d{2}-\d{2}$' then return false; end if;
+  if k = 'daily' or k = 'days' then
+    if coalesce(f->>'n', '1') !~ '^\d{1,2}$' then return false; end if; n := coalesce((f->>'n')::int, 1);
+    if n not between 1 and 12 then return false; end if;
+    if f ? 'h' then if coalesce(f->>'h', '') !~ '^\d{1,2}$' then return false; end if; h := (f->>'h')::int;
+      if h not between 1 and 23 or 24 % h <> 0 or 24 / h <> n then return false; end if; end if;
+    if k = 'days' then
+      return jsonb_typeof(f->'d') = 'array' and jsonb_array_length(f->'d') between 1 and 7
+         and not exists(select 1 from jsonb_array_elements(f->'d') x where x::text !~ '^[0-6]$');
+    end if;
+    return true;
+  elsif k = 'week' then
+    if coalesce(f->>'n', '') !~ '^\d{1,2}$' or coalesce(f->>'max', '0') !~ '^\d{1,2}$' then return false; end if;
+    n := (f->>'n')::int; mx := coalesce((f->>'max')::int, 0);
+    return n between 1 and 50 and (mx = 0 or (mx > n and mx <= 50));
+  elsif k = 'alt' or k = 'susp' then return true;
+  elsif k = 'every' then
+    if coalesce(f->>'e', '') !~ '^\d{1,2}$' then return false; end if; e := (f->>'e')::int; return e between 2 and 60;
+  elsif k = 'custom' then return length(coalesce(f->>'t', '')) between 3 and 80;
+  end if;
+  return false;
+end $$;
+
 create or replace function app.rx_due(p_item jsonb, p_dow int) returns boolean
 language sql immutable set search_path to '' as $$
-  select f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(p_dow)) from (select app.rx_freq(p_item) as f) q
+  -- Decisión 30-11: solo lo confirmado por el kinesiólogo (freq válida) toca un día; lo leído de la dosis no genera obligación.
+  select jsonb_typeof(p_item->'freq') = 'object' and app.rx_freq_ok(p_item->'freq')
+     and (f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(p_dow))) from (select app.rx_freq(p_item) as f) q
 $$;
 
 -- Con fecha: también día por medio / cada N días con fecha de inicio confirmada (igual que rxDue(it,d) de la app).
 create or replace function app.rx_due_on(p_item jsonb, p_day date) returns boolean
 language sql immutable set search_path to '' as $$
-  select f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(extract(dow from p_day)::int))
+  select jsonb_typeof(p_item->'freq') = 'object' and app.rx_freq_ok(p_item->'freq') and (f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(extract(dow from p_day)::int))
       or (f->>'k' in ('alt', 'every') and f ? 'start' and p_day >= (f->>'start')::date
-          and (p_day - (f->>'start')::date) % (case when f->>'k' = 'alt' then 2 else (f->>'e')::int end) = 0)
+          and (p_day - (f->>'start')::date) % (case when f->>'k' = 'alt' then 2 else (f->>'e')::int end) = 0))
   from (select app.rx_freq(p_item) as f) q
 $$;
 
@@ -248,6 +281,16 @@ $$;
 -- Ejercicios de la pauta pendientes hoy, contados como en «Mi día»: solo con consentimiento de salud, solo los que tocan hoy
 -- (frecuencia diaria o días fijos que incluyen hoy, según app.rx_freq), sin marcar y con la pauta no en pausa.
 -- Semanal flexible, día por medio, cada N días, personalizada, suspendida y por confirmar no cuentan.
+
+
+-- Hora (ms) de la última ejecución registrada hoy de un ejercicio (S.rxRun), o null.
+create or replace function app.rx_last_at(p_data jsonb, p_day text, p_key text) returns bigint
+language sql immutable set search_path to '' as $$
+  select max((e.value->>'at')::bigint) from jsonb_array_elements(case when jsonb_typeof(p_data->'rxRun'->p_day->p_key) = 'array' then p_data->'rxRun'->p_day->p_key else '[]'::jsonb end) e
+  where (e.value->>'at') ~ '^\d{10,16}$'
+    and not exists(select 1 from jsonb_array_elements_text(case when jsonb_typeof(p_data->'rxRunDel'->p_day) = 'array' then p_data->'rxRunDel'->p_day else '[]'::jsonb end) t where t = p_key || '|' || (e.value->>'id'))
+$$;
+
 create or replace function app.push_rx_pending(p_uid uuid, p_data jsonb, p_now timestamptz) returns int
 language sql stable security definer set search_path to '' as $$
   with d as (select to_char(p_now at time zone 'America/Santiago', 'YYYY-MM-DD') as day,
@@ -257,11 +300,38 @@ language sql stable security definer set search_path to '' as $$
          then (select count(*)::int
                from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
                where s.patient_id = p_uid and s.revoked_at is null
+                 -- Decisión 30-11: solo frecuencias confirmadas por el kinesiólogo (nunca lo leído de la dosis ni lo por confirmar).
+                 and jsonb_typeof(x.value->'freq') = 'object' and app.rx_freq_ok(x.value->'freq')
                  -- Igual que rxDue()/rxDoneAll() de la app: le toca hoy y todavía faltan ejecuciones.
                  and app.rx_due_on(x.value, d.day::date)
+                 -- Intervalo obligatorio («cada 8 horas»): si la próxima ya no cabe hoy respetando el descanso, no se avisa
+                 -- (no se invita a recuperar ni a juntar ejecuciones al final del día).
+                 and not (coalesce((app.rx_freq(x.value)->>'h')::int, 0) > 0
+                          and app.rx_last_at(p_data, d.day, coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60))) is not null
+                          and to_timestamp(app.rx_last_at(p_data, d.day, coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60))) / 1000.0)
+                              + make_interval(hours => (app.rx_freq(x.value)->>'h')::int)
+                              > ((d.day::date + 1)::timestamp at time zone 'America/Santiago'))
                  and app.rx_count(p_data, d.day, coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60))) < app.rx_need(x.value))
          else 0 end
   from d
+$$;
+
+-- Etapa 2: un hábito queda sin aviso si el kinesiólogo lo restringe o lo sustituye ese día (igual que mRel() de la app).
+--   restringe «habito» (vigente ese día) o sustituye «habito» (el día que toca ese ejercicio confirmado) → hábitos físicos personales;
+--   restringe «fuerza» → además el hábito «Hacer mi rutina de Ascenso».
+create or replace function app.push_rel_block(p_uid uuid, p_name text, p_day text) returns boolean
+language sql stable security definer set search_path to '' as $$
+  select exists(
+    select 1 from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
+    where s.patient_id = p_uid and s.revoked_at is null and jsonb_typeof(x.value->'rel') = 'object'
+      and (
+        ( app.push_kind(p_name) <> 'otro' and lower(btrim(coalesce(p_name,''))) <> 'hacer mi rutina de ascenso'
+          and coalesce(x.value->'rel'->'a', '[]'::jsonb) @> '["habito"]'::jsonb
+          and ( (x.value->'rel'->>'t' = 'restr' and coalesce(x.value->'rel'->>'desde', '0000-00-00') <= p_day and coalesce(x.value->'rel'->>'hasta', '9999-12-31') >= p_day)
+             or (x.value->'rel'->>'t' = 'sust' and app.rx_due_on(x.value, p_day::date)) ) )
+        or ( lower(btrim(coalesce(p_name,''))) = 'hacer mi rutina de ascenso'
+          and x.value->'rel'->>'t' = 'restr' and coalesce(x.value->'rel'->'a', '[]'::jsonb) @> '["fuerza"]'::jsonb
+          and coalesce(x.value->'rel'->>'desde', '0000-00-00') <= p_day and coalesce(x.value->'rel'->>'hasta', '9999-12-31') >= p_day ) ))
 $$;
 
 create or replace function public.push_due_v3(p_now timestamptz default now())
@@ -281,6 +351,7 @@ with utz as (
   select m.user_id, m.mj->>'id' as mission_id, m.day,
          -- B2: en pausa ahora, o en pausa a la hora programada (no se recupera al levantarse la pausa)
          (app.push_kind(m.mj->>'name') = any(m.pk)
+          or app.push_rel_block(m.user_id, m.mj->>'name', m.day)
           or (app.push_kind(m.mj->>'name') <> 'otro'
               and app.push_paused_at(m.user_id, m.data, m.day, ((m.day || ' ' || (m.mj->>'time'))::timestamp at time zone m.tz)))) as blocked
   from m
@@ -389,11 +460,13 @@ revoke all on function public.push_due_v3(timestamptz) from public;
 revoke all on function app.push_paused_kinds(uuid, jsonb, text) from public;
 revoke all on function app.push_paused_at(uuid, jsonb, text, timestamptz) from public;
 revoke all on function app.push_rx_pending(uuid, jsonb, timestamptz) from public;
+revoke all on function app.push_rel_block(uuid, text, text) from public;
 do $$ begin
   if exists (select 1 from pg_roles where rolname = 'anon') then
     execute 'revoke all on function public.push_due_v3(timestamptz) from anon, authenticated';
     execute 'revoke all on function app.push_paused_kinds(uuid, jsonb, text) from anon, authenticated';
     execute 'revoke all on function app.push_paused_at(uuid, jsonb, text, timestamptz) from anon, authenticated';
     execute 'revoke all on function app.push_rx_pending(uuid, jsonb, timestamptz) from anon, authenticated';
+    execute 'revoke all on function app.push_rel_block(uuid, text, text) from anon, authenticated';
   end if;
 end $$;
