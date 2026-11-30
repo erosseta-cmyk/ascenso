@@ -18,6 +18,9 @@ const ir=async(p,k)=>{await p.evaluate(k=>{view.evo=null;S.seenStage=99;view.sOu
  ok('1 · pendiente no toca los hábitos personales (no se borran ni se pausan)',await x.p.evaluate(()=>!mPaused(S.missions.find(m=>m.id==='mc'),today())));
  t=await ir(x.p,'entreno');ok('1 · Entreno: mismo aviso y solo «Registrar una sesión que ya hiciste» (secundario, no invitación)',/aún no confirma si puedes hacer la caminata del Plan Ascenso/.test(t)&&await x.p.evaluate(()=>{const b=document.querySelector('[data-act=openLog]');return!!b&&/Registrar una sesión que ya hiciste/.test(b.textContent)&&!b.classList.contains('pri')}),t.slice(0,500));
  await x.b.close();
+ // 2b · Grupos por condición (muletas, sin carga, postoperatorio) no implican superposición: «Extensión de rodilla sentado» → solo fuerza
+ x=await open(9064,caso([{ex:'mmii_ext_rodilla',dose:'2×10',freq:{k:'daily',n:1,since:'2026-11-20'},days:[0,1,2,3,4,5,6]}]));t=await ir(x.p);
+ r=await x.p.evaluate(()=>rxRelAreas(rxAll()[0]));ok('2b · la extensión de rodilla (también listada en «muletas») solo puede superponerse con la fuerza, no con la caminata: el martes el plan de caminata sigue igual',JSON.stringify(r)==='["fuerza"]'&&!/aún no confirma/.test(t),{r,t:t.slice(0,300)});await x.b.close();
  // 2 · Sin deducción por nombre: un ejercicio vestibular «caminando» de la biblioteca (grupo vestibular) es independiente
  x=await open(9064,caso([{ex:'ves_giros_caminando',dose:'2×1 min',freq:{k:'daily',n:1,since:'2026-11-20'},days:[0,1,2,3,4,5,6]}]));t=await ir(x.p);
  ok('2 · «Giros caminando» (vestibular) no se toma como caminata: el plan sigue igual y no se pide nada',/Caminata de 15|caminar 15 minutos/i.test(t)&&!/aún no confirma/.test(t)&&!/Hoy tu kinesiólogo te indicó/.test(t),t.slice(0,600));
