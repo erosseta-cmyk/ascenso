@@ -1,3 +1,5 @@
+// Ajuste 30-11 (decisión 30-11, punto 1): esta prueba usa pautas de la época v78 para estudiar otra cosa; con {confirm:true} el arnés
+// las deja confirmadas, igual que la confirmación en bloque del editor. La decisión misma (antiguas = por confirmar) se prueba en t_etapa1c.js.
 // Ola 1 (A1–A7, B1) en la copia de ensayo: casos de aceptación con perfiles ficticios y servidor simulado.
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');const J=o=>JSON.parse(JSON.stringify(o));const fs=require('fs');
 const R=[],PRE=[];const ok2=(n,c,x)=>{R.push({n,ok:!!c});ok(n,c,x)};
@@ -15,7 +17,7 @@ const prep=(c)=>{view.evo=null;S.seenStage=99;S.ui=S.ui||{};S.ui.big=!!c.big;S.u
  tab='dia';render();scrollTo(0,0)};
 const first=()=>{const m=document.querySelector('#main');const e=m.firstElementChild;return e?{id:e.id,cls:e.className,tag:e.tagName,txt:e.textContent.slice(0,140),top:e.getBoundingClientRect().top}:null};
 (async()=>{const srv=await serve(8990);
- async function run(name,base,c,mine,fn){for(const w of [360,390])for(const big of [false,true]){const {b,p,errs}=await open(8990,{email:'rosa@prueba.cl',state:J(F[base]),mine:mine||[]});await p.setViewportSize({width:w,height:800});
+ async function run(name,base,c,mine,fn){for(const w of [360,390])for(const big of [false,true]){const {b,p,errs}=await open(8990,{confirm:true,email:'rosa@prueba.cl',state:J(F[base]),mine:mine||[]});await p.setViewportSize({width:w,height:800});
    const s0=await p.evaluate(()=>JSON.stringify(S));
    await p.evaluate(prep,Object.assign({},c,{big}));await p.waitForTimeout(200);
    await fn(p,`${name} [${w}${big?' grande':''}]`,w,big);
@@ -86,10 +88,10 @@ const first=()=>{const m=document.querySelector('#main');const e=m.firstElementC
   const r=await p.evaluate(()=>{S.profile.birthY=1890;S.profile.birthM=1;delete S.profile.ageR;delete S.profile.age60;render();return{t:(document.querySelector('#pendientes')||{textContent:''}).textContent,k:ageKnown()}});
   ok2(`${n} B1 con un año no válido se conserva la opción de elegir la edad`,r.k===null&&/rango de edad/.test(r.t),r);});
  // B1: preferencia expresa respetada
- {const {b,p}=await open(8990,{email:'rosa@prueba.cl',state:J(F.B)});const r=await p.evaluate(()=>{const a=libYoung();S.profile.age60=false;const b2=libYoung();delete S.profile.age60;delete S.profile.ageR;const c=libYoung();return{a,b2,c,edad:ageKnown()}});
+ {const {b,p}=await open(8990,{confirm:true,email:'rosa@prueba.cl',state:J(F.B)});const r=await p.evaluate(()=>{const a=libYoung();S.profile.age60=false;const b2=libYoung();delete S.profile.age60;delete S.profile.ageR;const c=libYoung();return{a,b2,c,edad:ageKnown()}});
   ok2('B1 Rosa (68): mayor por defecto; si eligió otra imagen, se respeta',r.a===false&&r.b2===true&&r.c===false,r);await b.close()}
  // A5 historial, A6 aviso flotante, A7 alarma
- for(const w of [360,390])for(const big of [false,true]){const {b,p}=await open(8990,{email:'rosa@prueba.cl',state:J(F.B)});await p.setViewportSize({width:w,height:800});
+ for(const w of [360,390])for(const big of [false,true]){const {b,p}=await open(8990,{confirm:true,email:'rosa@prueba.cl',state:J(F.B)});await p.setViewportSize({width:w,height:800});
   const r=await p.evaluate(big=>{S.ui.big=big;view.evo=null;S.seenStage=99;tab='entreno';render();const hc=document.querySelector('.hcards'),ht=document.querySelector('.htable');const card=hc&&hc.querySelector('.hcard');
    const out={cards:hc&&getComputedStyle(hc).display!=='none',table:ht&&getComputedStyle(ht).display!=='none',campos:card?card.innerText:''};
    tab='dia';render();const btn=document.querySelector('#main .check')||document.querySelector('#main button');btn.scrollIntoView({block:'end'});toast('PIN guardado');const t=document.querySelector('#toast').getBoundingClientRect(),bb=btn.getBoundingClientRect(),tabs=document.querySelector('#tabs').getBoundingClientRect();
@@ -99,7 +101,7 @@ const first=()=>{const m=document.querySelector('#main');const e=m.firstElementC
   ok2(`${n} A5 historial en tarjetas por fecha, con todos los campos`,r.cards&&!r.table&&/Resultado:/.test(r.campos)&&/Esfuerzo \d+ · Dolor \d+/.test(r.campos),r);
   ok2(`${n} A6 el aviso flotante queda bajo las pestañas, no tapa el botón y no bloquea toques`,!r.choque&&r.bajoPestanas&&r.pe==='none',r);
   ok2(`${n} A7 la alarma dice qué pasa con Ascenso abierto y cerrado`,/Con Ascenso abierto/.test(r.alarma)&&/Con Ascenso cerrado/.test(r.alarma)&&/Notificaciones del teléfono/.test(r.alarma),r.alarma.slice(0,300));await b.close()}
- {const {b,p}=await open(8990,{email:'rosa@prueba.cl',state:J(F.B)});await p.setViewportSize({width:1000,height:800});const r=await p.evaluate(()=>{tab='entreno';render();return getComputedStyle(document.querySelector('.htable')).display!=='none'});ok2('[1000] A5 en pantalla ancha se mantiene la tabla',r,r);await b.close()}
+ {const {b,p}=await open(8990,{confirm:true,email:'rosa@prueba.cl',state:J(F.B)});await p.setViewportSize({width:1000,height:800});const r=await p.evaluate(()=>{tab='entreno';render();return getComputedStyle(document.querySelector('.htable')).display!=='none'});ok2('[1000] A5 en pantalla ancha se mantiene la tabla',r,r);await b.close()}
  // Retrocompatibilidad: ver todas las pestañas no cambia los datos guardados
- {const {b,p}=await open(8990,{email:'rosa@prueba.cl',state:J(F.B)});const r=await p.evaluate(()=>{const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.updatedAt;delete c.pauseDays;delete c.seenStage;if(c.ui){delete c.ui.simple;delete c.ui.big}return JSON.stringify(c)};view.evo=null;const a=strip(S);for(const t of ['dia','misiones','entreno','evolucion','progreso','bitacora','ajustes']){tab=t;render()}S.ui.simple=true;tab='dia';render();S.ui.simple=false;render();return a===strip(S)});ok2('Cuenta existente: recorrer todas las vistas no modifica sus datos',r,r);await b.close()}
+ {const {b,p}=await open(8990,{confirm:true,email:'rosa@prueba.cl',state:J(F.B)});const r=await p.evaluate(()=>{const strip=o=>{const c=JSON.parse(JSON.stringify(o));delete c.updatedAt;delete c.pauseDays;delete c.seenStage;if(c.ui){delete c.ui.simple;delete c.ui.big}return JSON.stringify(c)};view.evo=null;const a=strip(S);for(const t of ['dia','misiones','entreno','evolucion','progreso','bitacora','ajustes']){tab=t;render()}S.ui.simple=true;tab='dia';render();S.ui.simple=false;render();return a===strip(S)});ok2('Cuenta existente: recorrer todas las vistas no modifica sus datos',r,r);await b.close()}
  fs.writeFileSync('/tmp/t_ola1.json',JSON.stringify(R));const f=R.filter(x=>!x.ok).length;console.log(`\n${R.length-f}/${R.length} OK`);console.log('Desbordes horizontales (revisar si son previos):\n'+PRE.join('\n'));fs.writeFileSync('/tmp/t_ola1_pre.json',JSON.stringify(PRE));srv.close();process.exit(f?1:0)})();

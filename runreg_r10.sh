@@ -14,6 +14,7 @@ line(){ f=$1; ec=$2; out=$3; src=$4
   echo "$f | $ec | $ej | $fa | $re | $ex | $te | $sites" >> /tmp/reg_r10.txt
   echo "$out" | grep -E '^FAIL|EXCEPCIÓN' | sed "s#^#    [$f] #" | cut -c1-300 >> /tmp/reg_r10.txt; }
 for t in $L; do out=$(TZ=America/Santiago SITE=/home/claude/ascenso timeout 1300 node $t 2>&1); ec=$?; echo "$out" > /tmp/reg_raw/$t.txt; line "$t" "$ec" "$out" "/home/claude/qa/$t"; done
+for v in "DATA=ficticio FICT=con" "DATA=ficticio FICT=sin"; do out=$(env $v TZ=America/Santiago SITE=/home/claude/ascenso OUT=/tmp/inf_reg.pdf timeout 900 node t_pdf.js 2>&1); ec=$?; n="t_pdf.js[$(echo $v|tr ' ' ',')]"; echo "$out" > "/tmp/reg_raw/$n.txt"; line "$n" "$ec" "$out" /home/claude/qa/t_pdf.js; done
 rm -rf /tmp/broot && mkdir -p /tmp/broot && cp -r /home/claude/ascenso /tmp/broot/ascenso && rm -rf /tmp/broot/ascenso/.git
 out=$(BROOT=/tmp/broot TZ=America/Santiago timeout 300 node t_beta.js 2>&1); ec=$?; echo "$out" > /tmp/reg_raw/t_beta.js.txt; line t_beta.js "$ec" "$out" /home/claude/qa/t_beta.js
 cd /home/claude/sectest && for t in t_push.js t_push2.js t_rxdias.js t_sql.js t_compat_sql.js t_pushcore.mjs; do out=$(timeout 600 node $t 2>&1); ec=$?; echo "$out" > /tmp/reg_raw/sectest_$t.txt; line "sectest/$t" "$ec" "$out" "/home/claude/sectest/$t"; done
