@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-VBSgbC30ODLEnN/IGm7KmraISJzUtk9NW54nYsKMuF0=' 'sha256-58rgIriI/4hR42ARECES5xNfdzwvt6AGMGjEymiTrHo=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-x6Jjqo12cp5KPEwhwsD15s6v7TK37973w38eJjFjN10='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-I7PI7oRA4yDIAckREFwOXmAW+ezjDxriDvxJ5hfL9VE=' 'sha256-58rgIriI/4hR42ARECES5xNfdzwvt6AGMGjEymiTrHo=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-x6Jjqo12cp5KPEwhwsD15s6v7TK37973w38eJjFjN10='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <link rel="manifest" href="manifest.webmanifest">
@@ -451,7 +451,9 @@ function markPauseDay(){if(planPaused()||rxRelHabDay(today())){S.pauseDays=S.pau
    de contenido desconocido), queda «pendiente de definir» y no se asume independencia; si no, es independiente sin pedir nada.
    La biblioteca puede proponer una relación, pero la propuesta no es una autorización: rige recién cuando el kinesiólogo la confirma. */
 const RXREL_T={sust:"Sustituye",comp:"Complementa",indep:"Independiente",restr:"Restringe",pend:"Pendiente de definir"},RXREL_A={caminata:"caminata del plan",fuerza:"fuerza del plan",habito:"hábitos personales de actividad física"};
-const RXREL_G={resist:["caminata"],marcha:["caminata","fuerza"],muletas:["caminata","fuerza"],sin_carga:["caminata","fuerza"],postop:["caminata","fuerza"],cadrod:["fuerza"],tobillo:["fuerza"],aquiles:["fuerza"],lum:["fuerza"],cerv:["fuerza"],hombro:["fuerza"],glut:["fuerza"],sup:["fuerza"],core:["fuerza"],comp:["fuerza"],plan:["fuerza"],silla:["fuerza"]};
+/* Solo grupos que describen el TIPO de ejercicio. Los grupos por condición del paciente (muletas, sin carga, postoperatorio) mezclan ejercicios
+   de todo tipo y no se usan: una extensión de rodilla sentado no se superpone con la caminata por estar en «muletas». */
+const RXREL_G={resist:["caminata"],marcha:["caminata","fuerza"],cadrod:["fuerza"],tobillo:["fuerza"],aquiles:["fuerza"],lum:["fuerza"],cerv:["fuerza"],hombro:["fuerza"],glut:["fuerza"],sup:["fuerza"],core:["fuerza"],comp:["fuerza"],plan:["fuerza"],silla:["fuerza"]};
 const RXREL_SUG={res_caminata_bloques:{t:"sust",a:["caminata"]}};
 function rxRelAreas(it){if(!it)return[];if(!it.ex)return["caminata","fuerza"];const A=new Set();for(const[,,subs]of RXA)for(const[sk,,l]of subs)if(l.includes(it.ex))for(const a of(RXREL_G[sk]||[]))A.add(a);return["caminata","fuerza"].filter(a=>A.has(a))}
 function rxRelOk(r){if(!r||typeof r!=="object")return null;if(Object.keys(r).some(k=>!["t","a","hasta","nota","desde"].includes(k)))return null;if(!RXREL_T[r.t])return null;const a=Array.isArray(r.a)?r.a.filter(x=>RXREL_A[x]):null;if(r.a!=null&&(!a||!a.length||a.length!==r.a.length||a.length>3))return null;if(["sust","comp","restr"].includes(r.t)&&!a)return null;const o={t:r.t};if(a)o.a=[...new Set(a)];const dt=x=>/^\d{4}-\d{2}-\d{2}$/.test(String(x||""));if(r.hasta!=null){if(r.t!=="restr"||!dt(r.hasta))return null;o.hasta=r.hasta}if(r.nota!=null){if(r.t!=="restr"||String(r.nota).length>120)return null;o.nota=String(r.nota)}if(r.desde!=null){if(!dt(r.desde))return null;o.desde=r.desde}return o}
