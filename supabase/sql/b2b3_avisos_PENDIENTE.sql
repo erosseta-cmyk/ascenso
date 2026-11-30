@@ -106,17 +106,124 @@ language sql stable security definer set search_path to '' as $$
   from c
 $$;
 
--- Copia de rxPerWeek() de la app: veces por semana escritas en la dosis (7 si no dice).
-create or replace function app.rx_per_week(p_dose text) returns int
+-- Frecuencia de la pauta (Etapa 1, 29-11-2026): copia de rxRead()/rxFreqOk()/rxFreq()/rxDue() de la app.
+-- Solo «todos los días» y los días fijos que incluyen hoy cuentan para el aviso de las 19:00. Lo que el lector no entiende
+-- queda «por confirmar» y no cuenta (nunca se vuelve diario). Paridad con la app comprobada en sectest/t_rxdias.js.
+create or replace function app.rx_num(p text) returns int
 language sql immutable set search_path to '' as $$
-  select case when lower(coalesce(p_dose, '')) ~ 'd[ií]a por medio' then 3
-              else coalesce(greatest(1, least(7, ((regexp_match(lower(coalesce(p_dose, '')),
-                     '(\d)\s*(?:(?:o|a|-|–)\s*\d\s*)?veces?\s*(?:por|a la|/)\s*semana'))[1])::int)), 7) end
+  select case when p ~ '^\d+$' then p::int
+              else coalesce((array[1,1,2,3,4,5,6,7,8,9,10])[array_position(array['una','un','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez'], p)], 0) end
+$$;
+
+create or replace function app.rx_read(p_dose text) returns jsonb
+language plpgsql immutable set search_path to '' as $$
+declare
+  t text; m text[]; pd int[] := '{}'; wk jsonb := '[]'; ev int[] := '{}'; ds int[]; hasd boolean := false; hasalt boolean := false; hasx boolean := false;
+  dn text[] := array['domingo','lunes','martes','miercoles','jueves','viernes','sabado']; dowo int[] := array[1,2,3,4,5,6,0];
+  nre text := '(\d+|una|un|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez)';
+  a int; b int; h int; n int; e int; w jsonb; amb jsonb := '{"k":"pend","why":"ambigua"}';
+begin
+  t := btrim(regexp_replace(translate(lower(coalesce(p_dose, '')), 'áéíóúüñ×*', 'aeiouunxx'), '\s+', ' ', 'g'));
+  if t = '' then return '{"k":"pend","why":"sin texto"}'; end if;
+  if t ~ '\y(no|evitar|sin)\s+(hacer|realizar|repetir)\y' then return '{"k":"pend","why":"negación"}'; end if;
+  if t ~ 'segun (indicacion|lo indicado|tolerancia|dolor|lo conversado)|a tolerancia|\ysos\y|\y(antes|despues|al inicio|al final|en) (de )?cada (practica|sesion|caminata|entrenamiento|ejercicio)' then return '{"k":"custom"}'; end if;
+  for m in select regexp_matches(t, '\y' || nre || ' ?(?:veces|vez|v) ?(?:al|por|cada|x|/|en el) ?dia\y', 'g') loop
+    pd := pd || app.rx_num(m[1]); end loop;
+  if t ~ 'todos los dias|\ydiari[oa]s?\y|diariamente|cada dia\y|a diario' then hasd := true; end if;
+  for m in select regexp_matches(t, '\y' || nre || ' ?(?:(?:a|o|-|–) ?' || nre || ' ?)?(?:veces|vez|v|x|dias) ?(?:por|a la|/|x|en la|cada|por la|a)? ?semana(?:l|les)?\y', 'g') loop
+    wk := wk || jsonb_build_object('n', app.rx_num(m[1]), 'max', case when m[2] is null then 0 else app.rx_num(m[2]) end); end loop;
+  if t ~ 'dia (de )?por medio|dias alternos|\yalternad|interdiari|cada (48 ?(h|hrs|horas)\y|2 dias|dos dias)' then hasalt := true; end if;
+  for m in select regexp_matches(t, 'cada (\d+|tres|cuatro|cinco|seis|siete) dias', 'g') loop
+    e := app.rx_num(m[1]); if e >= 3 then ev := ev || e; end if; end loop;
+  for m in select regexp_matches(t, 'cada (\d+) ?(?:h|hrs|horas)\y', 'g') loop
+    h := m[1]::int;
+    if h = 48 then continue;
+    elsif h >= 72 and h % 24 = 0 then ev := ev || (h / 24);
+    elsif h = 24 then hasd := true;
+    elsif h > 0 and h < 24 and 24 % h = 0 then pd := pd || (24 / h);
+    else hasx := true; end if;
+  end loop;
+  if t ~ '\yfin(es)? de semana\y' then ds := array[6, 0]; end if;
+  m := regexp_match(t, '\y(lunes|martes|miercoles|jueves|viernes|sabado|domingo)s? a (lunes|martes|miercoles|jueves|viernes|sabado|domingo)s?\y');
+  if m is not null then
+    a := array_position(dowo, array_position(dn, m[1]) - 1); b := array_position(dowo, array_position(dn, m[2]) - 1);
+    if b >= a then ds := dowo[a:b]; else hasx := true; end if;
+  else
+    for n in 1..7 loop
+      if t ~ ('\y' || dn[n] || 's?\y') then ds := coalesce(ds, '{}') || (n - 1); end if;
+    end loop;
+  end if;
+  if ds is not null then select array_agg(distinct x order by x) into ds from unnest(ds) x; end if;
+  if cardinality(pd) = 0 and not hasd and jsonb_array_length(wk) = 0 and not hasalt and cardinality(ev) = 0 and ds is null and not hasx then
+    return '{"k":"pend","why":"no indica frecuencia"}'; end if;
+  if hasx then return amb; end if;
+  if 0 = any(pd) or exists (select 1 from jsonb_array_elements(wk) x where (x->>'n')::int = 0 or ((x->>'max')::int > 0 and (x->>'max')::int < (x->>'n')::int))
+     or (select count(distinct y) from unnest(pd) y) > 1 or jsonb_array_length(wk) > 1 or cardinality(ev) > 1 then return amb; end if;
+  n := coalesce(pd[1], 1);
+  if ds is not null then
+    if hasalt or cardinality(ev) > 0 then return amb; end if;
+    if jsonb_array_length(wk) > 0 then w := wk->0;
+      if not ((w->>'n')::int <= cardinality(ds) and cardinality(ds) <= greatest((w->>'max')::int, (w->>'n')::int)) then return amb; end if; end if;
+    if hasd and cardinality(ds) < 7 then return amb; end if;
+    if cardinality(ds) = 7 then return jsonb_build_object('k', 'daily', 'n', n); end if;
+    return jsonb_build_object('k', 'days', 'd', to_jsonb(ds), 'n', n);
+  end if;
+  if jsonb_array_length(wk) > 0 then
+    if hasd or hasalt or cardinality(ev) > 0 or cardinality(pd) > 0 then return amb; end if;
+    w := wk->0;
+    if (w->>'n')::int = 7 and (w->>'max')::int = 0 then return '{"k":"daily","n":1}'; end if;
+    return jsonb_build_object('k', 'week', 'n', (w->>'n')::int, 'max', case when (w->>'max')::int <> (w->>'n')::int then (w->>'max')::int else 0 end);
+  end if;
+  if hasalt then if hasd or cardinality(ev) > 0 or cardinality(pd) > 0 then return amb; end if; return '{"k":"alt"}'; end if;
+  if cardinality(ev) > 0 then if hasd or cardinality(pd) > 0 then return amb; end if; return jsonb_build_object('k', 'every', 'e', ev[1]); end if;
+  return jsonb_build_object('k', 'daily', 'n', n);
+end $$;
+
+-- Frecuencia efectiva de un ejercicio de la pauta (freq del editor de v79; si no hay, dosis + calendario guardado).
+create or replace function app.rx_freq(p_item jsonb) returns jsonb
+language plpgsql immutable set search_path to '' as $$
+declare f jsonb := p_item->'freq'; k text; n int; d int[]; r jsonb; cal jsonb; ds int[]; mx int; e int;
+begin
+  if jsonb_typeof(f) = 'object' then
+    k := f->>'k'; n := coalesce(round((f->>'n')::numeric)::int, 1);
+    if k = 'daily' and n between 1 and 12 then return jsonb_build_object('k', 'daily', 'n', n); end if;
+    if k = 'days' and jsonb_typeof(f->'d') = 'array' then
+      select array_agg(distinct (x)::int order by (x)::int) into d from jsonb_array_elements_text(f->'d') x where x ~ '^[0-6]$';
+      if cardinality(d) >= 1 and n between 1 and 12 then
+        return case when cardinality(d) = 7 then jsonb_build_object('k', 'daily', 'n', n) else jsonb_build_object('k', 'days', 'd', to_jsonb(d), 'n', n) end; end if;
+    end if;
+    if k = 'week' then n := round((f->>'n')::numeric)::int; mx := coalesce(round((f->>'max')::numeric)::int, 0);
+      if n between 1 and 50 and (mx = 0 or (mx > n and mx <= 50)) then return jsonb_build_object('k', 'week', 'n', n, 'max', mx); end if; end if;
+    if k in ('alt', 'susp') then return jsonb_build_object('k', k); end if;
+    if k = 'every' then e := round((f->>'e')::numeric)::int;
+      if e = 2 then return '{"k":"alt"}'; elsif e between 3 and 60 then return jsonb_build_object('k', 'every', 'e', e); end if; end if;
+    if k = 'custom' then return '{"k":"custom"}'; end if;
+  end if;
+  r := app.rx_read(p_item->>'dose');
+  if jsonb_typeof(p_item->'days') = 'array' then
+    select array_agg(distinct (x)::int order by (x)::int) into ds from jsonb_array_elements_text(p_item->'days') x where x ~ '^[0-6]$';
+  end if;
+  if cardinality(ds) >= 1 then
+    cal := case when cardinality(ds) = 7 then '{"k":"daily","n":1}'::jsonb else jsonb_build_object('k', 'days', 'd', to_jsonb(ds), 'n', 1) end;
+    k := r->>'k';
+    if k = 'pend' then return case when r->>'why' in ('no indica frecuencia', 'sin texto') then cal else '{"k":"contra"}'::jsonb end; end if;
+    if k = 'custom' then return cal; end if;
+    if k = 'daily' then return case when cal->>'k' = 'daily' then jsonb_build_object('k', 'daily', 'n', (r->>'n')::int) else '{"k":"contra"}'::jsonb end; end if;
+    if k = 'days' then return case when cal->>'k' = 'days' and cal->'d' = r->'d' then jsonb_build_object('k', 'days', 'd', cal->'d', 'n', (r->>'n')::int) else '{"k":"contra"}'::jsonb end; end if;
+    if k = 'week' then return case when cal->>'k' = 'days' and (r->>'n')::int <= cardinality(ds) and cardinality(ds) <= greatest((r->>'max')::int, (r->>'n')::int) then cal else '{"k":"contra"}'::jsonb end; end if;
+    return case when cal->>'k' = 'days' then cal else '{"k":"contra"}'::jsonb end;
+  end if;
+  return r;
+end $$;
+
+create or replace function app.rx_due(p_item jsonb, p_dow int) returns boolean
+language sql immutable set search_path to '' as $$
+  select f->>'k' = 'daily' or (f->>'k' = 'days' and (f->'d') @> to_jsonb(p_dow)) from (select app.rx_freq(p_item) as f) q
 $$;
 
 -- Ejercicios de la pauta pendientes hoy, contados como en «Mi día»: solo con consentimiento de salud, solo los que tocan hoy
--- (lista con días que incluyen hoy; sin lista, como en v78, todos los días salvo que la dosis diga menos de 7 veces por semana),
--- sin marcar y con la pauta no en pausa. Lista vacía = «Sin días asignados»: no cuenta.
+-- (frecuencia diaria o días fijos que incluyen hoy, según app.rx_freq), sin marcar y con la pauta no en pausa.
+-- Semanal flexible, día por medio, cada N días, personalizada, suspendida y por confirmar no cuentan.
 create or replace function app.push_rx_pending(p_uid uuid, p_data jsonb, p_now timestamptz) returns int
 language sql stable security definer set search_path to '' as $$
   with d as (select to_char(p_now at time zone 'America/Santiago', 'YYYY-MM-DD') as day,
@@ -126,10 +233,8 @@ language sql stable security definer set search_path to '' as $$
          then (select count(*)::int
                from public.shares s cross join lateral jsonb_array_elements(case when jsonb_typeof(s.rx) = 'array' then s.rx else '[]'::jsonb end) x
                where s.patient_id = p_uid and s.revoked_at is null
-                 -- Igual que rxHasDays()/rxOn() de la app: los ejercicios «Sin días asignados» no cuentan.
-                 and case when jsonb_typeof(x.value->'days') = 'array'
-                          then jsonb_array_length(x.value->'days') >= 1 and (x.value->'days') @> to_jsonb(d.dow)
-                          else app.rx_per_week(x.value->>'dose') >= 7 end
+                 -- Igual que rxDue() de la app: solo «todos los días» o días fijos que incluyen hoy.
+                 and app.rx_due(x.value, d.dow)
                  and not coalesce((p_data->'rxDone'->d.day) ? coalesce(nullif(x.value->>'ex', ''), 'c:' || left(coalesce(x.value->>'name', ''), 60)), false))
          else 0 end
   from d
