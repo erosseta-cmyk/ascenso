@@ -1,0 +1,6 @@
+Regresión sobre 6cba08e (rama beta-20261123), 29-11-2026 · Etapa 1 (frecuencia de la pauta)
+Corrida completa: regresion_6cba08e_completa.txt. Tres pruebas con dosis sin frecuencia en sus datos de ejemplo se actualizaron y se volvieron a correr sobre la MISMA revisión:
+  t_b2r3 18/0 · sectest/t_push 21/0 · sectest/t_push2 11/0 (motivo: con D5 una dosis sin frecuencia queda por confirmar y no avisa; las pruebas miden otra cosa).
+App (navegador de prueba): 53 archivos, 1348 comprobaciones, 0 fallos. Sin comprobaciones: t_v51 (retirada por L1).
+Servidor simulado (PGlite): 5 archivos, 128 comprobaciones, 0 fallos (t_rxdias: paridad app-servidor en 277 ejercicios y 1939 casos día a día).
+Pruebas de versiones anteriores cuyo resultado cambió por decisión clínica (D5) y se ajustaron antes de la corrida: t_hoy, t_v46, t_v47, t_v50 (ver mensajes de cada commit/archivo).

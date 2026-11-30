@@ -19,7 +19,7 @@ for(const [age,exp] of [[6,false],[13,false],[15,true]]){await p.evaluate(([Y,ag
 ok('15 años queda pendiente del adulto',await p.evaluate(()=>minorPending()));await b.close();
 // F08 paso extra
 const se=J(F.B);se.ui={simple:true,simpleAsked:1,big:true};const d=new Date(),dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');se.dayFb={[dd]:{pain:8,at:Date.now()}};
-({b,p,errs}=await open(8997,{email:"e@x.cl",state:se,mine:[{email:"kine@x.cl",since:"2026-10-01",rx:[{ex:"fz_silla",name:"",dose:"2×8",note:""}],rxAt:"2026-11-08",id:7,clear:[]}]}));await p.evaluate(()=>{view.evo=null;render()});
+({b,p,errs}=await open(8997,{email:"e@x.cl",state:se,mine:[{email:"kine@x.cl",since:"2026-10-01",rx:[{ex:"fz_silla",name:"",dose:"2×8, 1 vez al día",note:""}],rxAt:"2026-11-08",id:7,clear:[]}]}));// Etapa 1: con «2×8» sola la frecuencia queda por confirmar y no hay «Empezar»; la prueba mide el paso extra por dolor, así que se escribe la frecuencia (el caso por confirmar con dolor está en t_freq.js)await p.evaluate(()=>{view.evo=null;render()});
 let t=await p.innerText('#main');ok('F08 con dolor 8 no hay botón Empezar',!/Empezar mis ejercicios/.test(t)&&t.includes('Hablé con mi kinesiólogo y quiero seguir'),t.slice(0,500));
 await p.evaluate(()=>document.querySelector('.srow[data-act=sxGo]').click());ok('F08 tocar el ejercicio no lo abre',await p.evaluate(()=>!view.sx));
 await p.evaluate(()=>document.querySelector('[data-act=sxPainNote]').click());await p.waitForTimeout(400);ok('F08 avisa al kinesiólogo',(await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.mynotes.e@x.cl')||'[]'))).length===1);

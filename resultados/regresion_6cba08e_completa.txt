@@ -1,0 +1,65 @@
+t_v43.js OK=18 FAIL=0
+  [t_v43.js]   name: 'TimeoutError'
+t_v44.js OK=17 FAIL=0
+t_v45.js OK=10 FAIL=0
+t_v46.js OK=14 FAIL=0
+t_v47.js OK=26 FAIL=0
+t_v48.js OK=13 FAIL=0
+t_v49.js OK=16 FAIL=0
+t_v50.js OK=15 FAIL=0
+t_v51.js OK=0 FAIL=0
+t_v52.js OK=16 FAIL=0
+t_v54.js OK=17 FAIL=0
+t_v56.js OK=23 FAIL=0
+t_v57.js OK=3 FAIL=0
+t_v58.js OK=12 FAIL=0
+t_v59.js OK=6 FAIL=0
+t_v60.js OK=5 FAIL=0
+t_v71.js OK=39 FAIL=0
+t_v72.js OK=7 FAIL=0
+t_v73.js OK=8 FAIL=0
+t_v74.js OK=15 FAIL=0
+t_v75.js OK=7 FAIL=0
+t_v76.js OK=18 FAIL=0
+t_v77samu.js OK=8 FAIL=0
+t_v78.js OK=6 FAIL=0
+t_v79.js OK=16 FAIL=0
+t_v79b.js OK=6 FAIL=0
+t_v79d.js OK=26 FAIL=0
+t_v79e.js OK=4 FAIL=0
+t_v79f.js OK=12 FAIL=0
+t_v79hoy.js OK=20 FAIL=0
+t_fase0_05c.js OK=13 FAIL=0
+t_ola1.js OK=215 FAIL=0
+t_ola1b.js OK=56 FAIL=0
+t_ola1c.js OK=120 FAIL=0
+t_ola1d.js OK=127 FAIL=0
+t_ola1e_mes.js OK=48 FAIL=0
+t_b2b3.js OK=33 FAIL=0
+t_b2r2.js OK=14 FAIL=0
+t_rx19.js OK=6 FAIL=0
+t_fz2.js OK=17 FAIL=0
+t_combos.js OK=17 FAIL=0
+t_b2r3.js OK=16 FAIL=2
+  [t_b2r3.js] FAIL 3 · (sin responder el cuestionario) Mi día muestra 2 ejercicios pendientes, igual que el servidor a las 19:00 :: null
+  [t_b2r3.js] FAIL 3 · (con el cuestionario respondido) Mi día muestra 2 ejercicios pendientes, igual que el servidor a las 19:00 :: null
+t_pdf.js OK=18 FAIL=0
+t_smoke.js OK=8 FAIL=0
+t_recorrido.js OK=21 FAIL=0
+t_recorrido_offline.js OK=5 FAIL=0
+t_hoy.js OK=52 FAIL=0
+t_sync.js OK=14 FAIL=0
+t_primera.js OK=11 FAIL=0
+t_compat.js OK=17 FAIL=0
+t_a11y_hoy.js OK=72 FAIL=0
+t_freq.js OK=33 FAIL=0
+t_beta.js OK=10 FAIL=0
+sectest/t_push.js OK=20 FAIL=1
+FAIL Fila 4 (19:00): pauta solo con ejercicios sin días asignados → no se envía :: [{"user_id":"eacd2b6f-6f76-43e4-9c28-c5b05c19a4dd","mission_id":null,"kind":"rx","title":"Ascenso","body":"Tienes un recordatorio de Ascenso","who":"Rosa"}]
+sectest/t_push2.js OK=10 FAIL=1
+FAIL Cuestionario vencido sin otra restricción: el servidor replica la app (sin pausa) → avisa caminata, agua y 19:00 :: {"r":[{"mission_id":"ag","kind":"m","title":"Ascenso","body":"Tienes un recordatorio de Ascenso"},{"mission_id":"wk","kind":"m","title":"Ascenso","body":"Tienes un recordatorio
+sectest/t_rxdias.js OK=19 FAIL=0
+sectest/t_sql.js OK=71 FAIL=0
+sectest/t_pushcore.mjs OK=6 FAIL=0
+REV 6cba08e
+FIN
