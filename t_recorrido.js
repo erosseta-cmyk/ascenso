@@ -21,7 +21,7 @@ await x.p.evaluate(()=>{S.train.sessions.unshift({id:'z',at:Date.now(),date:toda
 ok('Caminata: ya registrada, el hábito deja de mostrar esa nota',!/se registra aparte/.test(await x.p.evaluate(()=>document.querySelector('#main').innerText)));await x.b.close();
 x=await abrir('c2',390,0,1);await ir(x.p,'dia');ok('Caminata en modo simple: misma explicación',/se registra aparte/.test(await x.p.evaluate(()=>document.querySelector('#main').innerText)));await x.b.close();
 for(const id of ['c3a','c3b']){x=await abrir(id,390,0,0);await ir(x.p,'dia');t=await x.p.evaluate(()=>document.querySelector('#main').innerText);
- ok(`Pausa (${id}): dice qué sigue disponible`,/Puedes seguir marcando los hábitos que no son actividad física/.test(t));
+ ok(`Pausa (${id}): dice qué sigue disponible`,/Siguen disponibles: Tomar agua/.test(t));
  await ir(x.p,'entreno');t=await x.p.evaluate(()=>document.querySelector('#main').innerText);ok(`Pausa (${id}): Entreno ya no remite a «Entreno» estando en Entreno`,!/con él en Entreno/.test(t)&&/más abajo, en «Compartir mi avance con mi profesional»/.test(t));await x.b.close()}
 x=await abrir('c6',390,0,0);await ir(x.p,'progreso');t=await x.p.evaluate(()=>document.querySelector('#main').innerText);ok('Progreso: aclara que el porcentaje es de hábitos',/de tus misiones \(hábitos\) cumplidas/.test(t)&&/No incluye las sesiones de tu plan/.test(t));ok('sin errores de página',!x.errs.length,x.errs);await x.b.close();
 srv.close();process.exit(require('./lib').fails?1:0)})();

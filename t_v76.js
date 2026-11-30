@@ -5,7 +5,7 @@ let {b,p,errs}=await open(8979,{email:'luis@x.cl',state:J(F.C),mine:F.mineC});
 let r=await p.evaluate(()=>{view.evo=null;S.seenStage=99;S.rxDone={};tab='dia';render();const bt=document.querySelector('[data-act=rxStart]');return bt&&bt.textContent});
 ok('botón de inicio nombra el ejercicio',/Empezar: /.test(r),r);
 r=await p.evaluate(async()=>{const k=document.querySelector('.rxchk[data-act=rxTick]').dataset.k;document.querySelector('.rxchk[data-act=rxTick]').click();await new Promise(r=>setTimeout(r,200));const o={done:rxIsDone(k),undo:!!document.querySelector('#toast [data-act=undo]'),btn:(document.querySelector('[data-act=rxStart]')||{}).textContent};document.querySelector('#toast [data-act=undo]').click();await new Promise(r=>setTimeout(r,200));o.after=rxIsDone(k);o.hidden=document.querySelector('#toast').hidden||/Desmarcado/.test(document.querySelector('#toast').textContent);return o});
-ok('marcar muestra «Deshacer»',r.done&&r.undo,r);ok('«Deshacer» desmarca',r.after===false,r);ok('el botón dice «siguiente ejercicio»',/Ver el siguiente ejercicio: /.test(r.btn),r);
+ok('marcar muestra «Deshacer»',r.done&&r.undo,r);ok('«Deshacer» desmarca',r.after===false,r);ok('el botón lleva al siguiente que toca hoy (v79: el de «3 veces por semana» sin días no cuenta, así que queda la caminata como último)',/Ver el (siguiente|último) ejercicio: Caminar 10 minutos/.test(r.btn),r);
 r=await p.evaluate(async()=>{const its=rxAll();its.slice(0,-1).forEach(it=>rxMark(rxKey(it),true));render();return (document.querySelector('[data-act=rxStart]')||{}).textContent});
 ok('último pendiente: «Ver el último ejercicio»',/Ver el último ejercicio: /.test(r),r);
 // desmarcar sigue pidiendo doble toque

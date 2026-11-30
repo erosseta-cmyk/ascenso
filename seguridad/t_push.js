@@ -42,14 +42,16 @@ const gen=rs=>rs.every(r=>r.title==='Ascenso'&&r.body==='Tienes un recordatorio 
   ok('Fila 3: «mantener» no es pausa → la caminata conserva su aviso, con texto genérico',ids(r)==='wk'&&gen(r),r);
   tab('«Mantener» (último dolor 3): caminata habilitada; meta personal 20 min, plan 15 min','Aviso de la caminata; sin detalle fuera de la app',`Aviso «${r[0]&&r[0].title} / ${r[0]&&r[0].body}»`,'Servidor simulado (PGlite)')}
  // ---- Fila 4: 19:00 ----
- const RX=[{ex:'a',dose:'10'},{ex:'b',dose:'10',days:[1]},{name:'Elongar isquiotibiales',dose:'3x30 s',days:[]}];
- for(const [lbl,done,tr,at,exp] of [['1 pendiente habilitado (A hecho, B no toca hoy, C sin días = todos)',{a:1},{},'19:00',1],['todos hechos',{a:1,'c:Elongar isquiotibiales':1},{},'19:00',0],['plan en pausa con pendientes',{},{hold:{kind:'sintomas',sid:'s1'},sessions:[{id:'s1',alert:true,pain:1,date:'2026-11-27'}]},'19:00',0],['18:59, antes de la hora',{},{},'18:59',0]]){
-  const db=await mk();const d=base([],tr);d.rxDone={'2026-11-27':done};const u=await user(db,'Rosa',d);await db.query("insert into public.shares(patient_id,pro_email,rx) values($1,'kine@prueba.cl',$2)",[u,JSON.stringify(RX)]);
+ // A: diario explícito; B: solo lunes (hoy es viernes); C: lista de días vacía; D: sin días (registro antiguo, «3 veces por semana»). C y D no cuentan.
+ // v79 (76691bc): un registro antiguo sin lista y sin frecuencia semanal en la dosis sigue diario, como en v78 (ver t_rxdias.js).
+ const RX=[{ex:'a',dose:'10',days:ALL},{ex:'b',dose:'10',days:[1]},{name:'Elongar isquiotibiales',dose:'3x30 s',days:[]},{ex:'d',dose:'3 veces por semana'}];
+ for(const [lbl,done,tr,at,exp,rx] of [['1 pendiente con días (A diario sin hacer; B no toca hoy; C y D sin días no cuentan)',{},{},'19:00',1],['A hecho; solo quedan C y D sin días',{a:1},{},'19:00',0],['pauta solo con ejercicios sin días asignados',{},{},'19:00',0,[{ex:'d',dose:'3 veces por semana'},{name:'Caminar',dose:'todos los días',days:[]}]],['plan en pausa con pendientes',{},{hold:{kind:'sintomas',sid:'s1'},sessions:[{id:'s1',alert:true,pain:1,date:'2026-11-27'}]},'19:00',0],['18:59, antes de la hora',{},{},'18:59',0]]){
+  const db=await mk();const d=base([],tr);d.rxDone={'2026-11-27':done};const u=await user(db,'Rosa',d);await db.query("insert into public.shares(patient_id,pro_email,rx) values($1,'kine@prueba.cl',$2)",[u,JSON.stringify(rx||RX)]);
   const r=(await due(db,T(at))).filter(x=>x.kind==='rx');ok(`Fila 4 (19:00): ${lbl} → ${exp?'se envía':'no se envía'}`,r.length===exp&&gen(r),r);
   tab(`Recordatorio 19:00: ${lbl}`,exp?'1 aviso genérico':'Sin envío',r.length?`1 aviso «${r[0].body}»`:'Sin envío','Servidor simulado (PGlite)')}
  {const db=await mk();const q=(await db.query(`select (not ('{"days":[]}'::jsonb ? 'days') or jsonb_typeof('[]'::jsonb) <> 'array' or '[]'::jsonb @> to_jsonb(5)) as v2,
    (not (jsonb_typeof('[]'::jsonb) = 'array' and jsonb_array_length('[]'::jsonb) between 1 and 6) or '[]'::jsonb @> to_jsonb(5)) as v3`)).rows[0];
-  ok('Fila 4 (antes): con la condición de push_due_v2, un ejercicio con lista de días vacía no se cuenta; la app y push_due_v3 lo cuentan todos los días',q.v2===false&&q.v3===true,q)}
+  ok('Fila 4 (referencia): la condición de push_due_v2 en producción no cuenta una lista de días vacía',q.v2===false,q)}
  // ---- Fila 5: pausa después de programar o posponer ----
  {const db=await mk();const u=await user(db,'Rosa',base([mis('wk','Caminar 20 minutos','10:00'),mis('ag','Tomar agua','10:00')]));
   await db.query("insert into public.push_snooze(user_id,mission_id,fire_at) values($1,'wk',$2::timestamptz - interval '1 minute'),($1,'ag',$2::timestamptz - interval '1 minute')",[u,T('10:20')]);

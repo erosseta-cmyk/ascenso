@@ -1,10 +1,13 @@
 // Seis decisiones (26-11): D1, D2, L1, L4 · cuentas ficticias
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');const J=o=>JSON.parse(JSON.stringify(o));
 const R={};const rec=(k,v)=>{R[k]=v;console.log('CASO',k,JSON.stringify(v))};
+// v79: estas pruebas miden la progresión de la caminata del Plan Ascenso; se quita la caminata de la pauta del kinesiólogo,
+// porque si está indicada para hoy tiene prioridad y el plan queda «para consulta» (eso se prueba en t_hoy.js).
+const SINCAM=(()=>{const m=J(F.mineC);m[0].rx=m[0].rx.filter(x=>!/Caminar/i.test(x.name||''));return m})();
 (async()=>{const srv=await serve(8984);
 const base=`view.evo=null;S.seenStage=99;S.minor=null;S.ui=S.ui||{};S.ui.simple=false;const t=S.train;t.hold=null;t.parq=Array(10).fill(false);t.sessions=t.sessions.filter(x=>x.date!==today());view.log=null;view.sx=null;tab='entreno';render();`;
 const logSave=(pain,alert)=>`${base}view.log={};render();const c=(s,v)=>{const e=document.querySelector('[data-act=scale][data-s='+s+'][data-v="'+v+'"]');e&&e.click()};c('borg',4);c('pain',${pain});let f=document.querySelector('#logForm');(f.querySelector('input[name=res][value=completa]')||f.querySelector('input[name=res]')).checked=true;f.querySelectorAll('.logEx').forEach(x=>x.checked=true);${alert?`document.querySelector('#logAlert').checked=true;f.requestSubmit();f=document.querySelector('#logForm');const k=f.querySelector('.sxk');k&&(k.checked=true);`:''}f.requestSubmit();`;
-let {b,p,errs}=await open(8984,{email:'ana@x.cl',state:J(F.B),mine:J(F.mineC)});
+let {b,p,errs}=await open(8984,{email:'ana@x.cl',state:J(F.B),mine:SINCAM});
 const st=()=>p.evaluate(()=>{const t=S.train,sd=t.sessions[0];tab='dia';render();const d=document.querySelector('#main').textContent;tab='entreno';render();const e=document.querySelector('#main').textContent;S.ui.simple=true;render();const sm=document.querySelector('#main').textContent;S.ui.simple=false;render();return{tr:trainReady(),hold:t.hold&&t.hold.kind,pain:sd&&sd.pain,pr:progression().state,rxPausaHoy:/Pauta en pausa/.test(d),rxPausaEntreno:/Pauta en pausa/.test(e),rxPausaSimple:/Pauta en pausa/.test(sm),panelVe:/Tu kinesiólogo ve este aviso en su panel/.test(e),puedeReanudar:!!document.querySelector('[data-act=holdOff]'),corregir:!!document.querySelector('#main [data-act=delToday]')}});
 // Dolor 5
 await p.evaluate(new Function(logSave(5,false)));await p.waitForTimeout(300);let r=await st();rec('dolor5',r);

@@ -1,9 +1,12 @@
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');const J=o=>JSON.parse(JSON.stringify(o));
+// v79: estas pruebas miden la progresión de la caminata del Plan Ascenso; se quita la caminata de la pauta del kinesiólogo,
+// porque si está indicada para hoy tiene prioridad y el plan queda «para consulta» (eso se prueba en t_hoy.js).
+const SINCAM=(()=>{const m=J(F.mineC);m[0].rx=m[0].rx.filter(x=>!/Caminar/i.test(x.name||''));return m})();
 (async()=>{const srv=await serve(8987);const st=J(F.B);
 const d=n=>{const x=new Date();x.setDate(x.getDate()-n);return x.toLocaleDateString('sv-SE',{timeZone:'America/Santiago'})};
 st.missions=[{id:'mc',name:'Caminar 20 minutos',cat:'Cuerpo',xp:40,time:'08:00',dur:20,days:[0,1,2,3,4,5,6],created:d(30)},{id:'ma',name:'Tomar agua',cat:'Cuerpo',xp:20,time:'09:00',dur:0,days:[0,1,2,3,4,5,6],created:d(30)}];
 st.done={};for(let i=2;i<=6;i++)st.done[d(i)]={mc:40,ma:20};st.created=d(30);
-let {b,p,errs}=await open(8987,{email:'ana@x.cl',state:st,mine:J(F.mineC)});
+let {b,p,errs}=await open(8987,{email:'ana@x.cl',state:st,mine:SINCAM});
 let r=await p.evaluate(()=>{view.evo=null;S.seenStage=99;S.minor=null;S.ui=S.ui||{};S.ui.simple=false;const t=S.train;t.parq=Array(10).fill(false);t.sessions=t.sessions.filter(x=>x.date!==today());t.sessions.unshift({id:'sx',date:today(),type:'caminata',stage:t.stage,result:'completa',borg:4,pain:2,alert:true,sx:['pecho'],at:Date.now()});t.hold={at:today(),kind:'sintomas',sid:'sx'};
  // ayer también hubo pausa y no hizo la caminata, pero sí el agua? no: no hizo nada
  S.pauseDays={[addDays(today(),-1)]:1};S.done[addDays(today(),-1)]={ma:20};

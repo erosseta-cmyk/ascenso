@@ -20,7 +20,7 @@ r=await p.evaluate(()=>{S.train.parq=Array(10).fill(false);tab='dia';render();re
 ok('sin PAR-Q positivo el inicio muestra «Hoy toca»',r.tr==='ok'&&/Hoy toca/i.test(r.txt),r);
 // sin plan → Actívalo
 r=await p.evaluate(()=>{const pl=S.train.plan;S.train.plan=null;tab='dia';render();const t=document.querySelector('#main').innerText;S.train.plan=pl;return t});
-ok('sin plan creado sigue «Actívalo en 2 minutos»',/Actívalo en 2 minutos/.test(r));
+ok('sin plan creado (y sin pauta): v79 dice qué hacer para empezar',/para empezar/i.test(r)&&/Todavía no tienes ejercicios indicados ni un plan/.test(r),r.slice(0,400));
 // confirmación de alerta (existente desde v58)
 await p.evaluate(()=>{const t=S.train;t.sessions=t.sessions.filter(x=>x.date!==today());t.hold=null;view.log={};tab='entreno';render()});
 await p.evaluate(async()=>{const c=(s,v)=>document.querySelector(`[data-act=scale][data-s=${s}][data-v="${v}"]`).click();c('borg',3);await new Promise(r=>setTimeout(r,50));c('pain',1);await new Promise(r=>setTimeout(r,50));const f=document.querySelector('#logForm');(f.querySelector('input[name=res][value=completa]')||f.querySelector('input[name=res]')).checked=true;f.querySelectorAll('.logEx').forEach(x=>x.checked=true);document.querySelector('#logAlert').checked=true;f.requestSubmit()});await p.waitForTimeout(300);

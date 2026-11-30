@@ -8,7 +8,7 @@ ok('día de descanso: mensaje claro',t.includes('Hoy no te tocan ejercicios'),t.
 await p.evaluate(()=>{tab='entreno';render()});t=await p.innerText('#main');ok('Entreno muestra los días',t.includes('📅')&&t.includes('hoy no toca'));ok('sin errores',!errs.length,errs);await b.close();
 ({b,p,errs}=await open(8971,{email:"m@x.cl",state:F.B,mine:mk([{ex:"fz_silla",name:"",dose:"3×10",note:"",days:[dow]},{ex:"mmii_ext_cadera",name:"",dose:"2×10",note:"",days:other},{ex:"tob_inv_ev",name:"",dose:"3×15",note:""}])}));
 await p.evaluate(()=>{view.evo=null;S.seenStage=99;render()});t=await p.innerText('#main');
-ok('Mi día solo muestra lo de hoy',/0 de 2 ejercicios hechos hoy/.test(t)&&!t.includes('Extensión de cadera'),t.slice(0,500));
+ok('Mi día solo muestra lo de hoy (v79: «ejercicios de hoy hechos»)',/0 de 2 ejercicios de hoy hechos/.test(t)&&!t.includes('Extensión de cadera'),t.slice(0,500));
 await p.evaluate(()=>A.rxStart());const s=await p.evaluate(()=>rxName(rxAll()[view.rxh]));ok('Empezar abre uno de hoy',s.startsWith('Sentarse'),s);
 const img=await p.evaluate(()=>rxSrc('tob_inv_ev'));ok('tobillo nuevo con imagen',!!img,img);ok('sin errores',!errs.length,errs);await b.close();
 ({b,p,errs}=await open(8971,{email:"kine@x.cl",state:F.B,pro:[{id:7,email:"m@x.cl",name:"P",since:"2026-10-01",stage:1,parq:Array(10).fill(false),parqKey:"x",clear:[],rx:[{ex:"fz_silla",name:"",dose:"3×10",note:"",days:other}],rxVersions:1,sessions:[],done:{},rxDone:{},loads:{}}]}));
@@ -19,6 +19,12 @@ await p.evaluate(()=>document.querySelector('[data-act=rxDay][data-i="1"][data-d
 const dr=await p.evaluate(()=>SH.rxDraft.map(x=>x.days));ok('aplica a todos y ajusta uno',JSON.stringify(dr)===JSON.stringify([[2,4,6],[2,6]]),dr);
 await p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await p.waitForTimeout(400);
 const saved=await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.pro'))[0].rx.map(x=>x.days));ok('se guardan los días',JSON.stringify(saved)===JSON.stringify([[2,4,6],[2,6]]),saved);
+await p.evaluate(()=>document.querySelector('[data-act=rxOpen]').click());await p.waitForTimeout(200);
+await p.evaluate(()=>document.querySelector('[data-act=rxDaysAll][data-v="0,1,2,3,4,5,6"]').click());
+await p.evaluate(()=>{for(const d of [0,1,2,3,4,5,6])document.querySelector(`[data-act=rxDay][data-i="1"][data-d="${d}"]`).click()});
+await p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await p.waitForTimeout(400);
+const saved2=await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.pro'))[0].rx.map(x=>x.days));ok('v79: «Todos los días» se guarda con los 7 días y «sin días» como lista vacía',JSON.stringify(saved2)===JSON.stringify([[0,1,2,3,4,5,6],[]]),saved2);
+t=await p.innerText('#main');ok('v79: el panel muestra el ejercicio sin días aparte de los de hoy',/sin días asignados/i.test(t),(t.match(/[^\n]*(Hoy|días asignados)[^\n]*/g)||[]).slice(0,6));
 await p.evaluate(()=>document.querySelector('[data-act=rxOpen]').click());await p.waitForTimeout(200);
 const el=await p.$('[data-act=rxDaysAll]');await el.scrollIntoViewIfNeeded();await p.screenshot({path:'shots/v46_editor.png'});
 ok('pro sin errores',!errs.length,errs);await b.close();srv.close()})();

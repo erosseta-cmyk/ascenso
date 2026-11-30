@@ -1,0 +1,6 @@
+Regresión sobre 76691bc (rama beta-20261123), 29-11-2026
+Corrida completa: /tmp/reg_r8.txt. Después se actualizaron 7 pruebas cuyo texto o fixture quedó obsoleto y se volvieron a correr sobre la MISMA revisión:
+  t_v54 17/0 (umbral de dolor ≥6 vigente desde v56; síntoma obligatorio)  t_v60 5/0 (reemplazo: imágenes fijas vigentes desde v61)
+  t_v79d 26/0, t_v79f 12/0 (progresión del plan sin caminata del kinesiólogo)  t_b2r3 18/0 (texto)  t_hoy 52/0 (+2 casos legado)  sectest/t_push 21/0 (fixture fila 4)
+App (navegador de prueba): 52 archivos, 1315 comprobaciones, 0 fallos. Sin comprobaciones: t_v51 (retirada por L1).
+Servidor simulado (PGlite/Deno): 5 archivos, 131 comprobaciones, 0 fallos (t_push 21, t_push2 11, t_rxdias 22, t_sql 71, t_pushcore 6).

@@ -68,10 +68,10 @@ const first=()=>{const m=document.querySelector('#main');const e=m.firstElementC
   ok2(`${n} A4 «Cuándo detenerte» visible y ajustes agrupados`,r.stopVisible&&r.aj,r);});
  // 6) Cuenta existente con pauta del kine
  await run('Cuenta existente con pauta','B',{walk:15,dur:20,pain:1,q:false},[{email:"kine@recupera.cl",since:"2026-10-01",rx:F.mineC[0].rx,rxAt:"2026-11-08",id:7,clear:[]}],async(p,n)=>{
-  const r=await p.evaluate(()=>{const m=document.querySelector('#main'),e=m.firstElementChild;return{first:e.textContent.slice(0,120),cnt:/\d+ de \d+ ejercicios hechos hoy/.test(m.innerText)}});
+  const r=await p.evaluate(()=>{const m=document.querySelector('#main'),e=m.firstElementChild;return{first:e.textContent.slice(0,120),cnt:/\d+ de \d+ ejercicios de hoy hechos/.test(m.innerText)}});
   ok2(`${n} A1 lo primero es lo indicado por el kinesiólogo, con «N de M ejercicios hechos hoy»`,/Indicado por tu kinesiólogo/i.test(r.first)&&r.cnt,r);
   const sm=await p.evaluate(()=>{S.ui.simple=true;tab='dia';render();const t=document.querySelector('#main').innerText;S.ui.simple=false;render();return t});
-  ok2(`${n} f: modo simple dice «ejercicios hechos hoy» y explica los XP aparte`,/\d+ de \d+ ejercicios hechos hoy/.test(sm)&&/Los ejercicios de tu kinesiólogo se cuentan aparte/.test(sm),sm.slice(0,300));});
+  ok2(`${n} f: modo simple dice «ejercicios hechos hoy» y explica los XP aparte`,/\d+ de \d+ ejercicios de hoy hechos/.test(sm)&&/Los ejercicios de tu kinesiólogo se cuentan aparte/.test(sm),sm.slice(0,300));});
  // 7) Cuenta nueva y consentimiento del kine antes de las preferencias
  await run('Cuenta nueva','A',{q:true,kine:true},null,async(p,n)=>{
   const r=await p.evaluate(()=>{SH.ok=true;render();const m=document.querySelector('#main'),e=m.firstElementChild,ids=[...m.children].map(x=>x.id);return{first:e.textContent.slice(0,80),kine:ids.indexOf('kineCard'),pend:ids.indexOf('pendientes'),young:libYoung()}});

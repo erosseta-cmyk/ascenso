@@ -1,27 +1,17 @@
+// t_v60 (reemplazo, 29-11-2026). La versión original probaba las animaciones de fichas de v60, que se anularon en v61
+// (a22ca47, «se anula v60 … a pedido del kinesiólogo; vuelven las imágenes fijas»), y fallaba antes de comprobar nada
+// (ReferenceError LIBANIM). Esta versión comprueba lo vigente: cada imagen fija de la biblioteca (LIBIMG) existe y carga,
+// y libImg() elige la ilustración según el perfil sin quedar vacía en los ejercicios con imagen.
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');const J=o=>JSON.parse(JSON.stringify(o));
 (async()=>{const srv=await serve(8989);
 let {b,p,errs}=await open(8989,{email:'pac@x.cl',state:J(F.B)});
-const r=await p.evaluate(async()=>{const out={};
- S.profile.route='aventurera';view.exStill=false;
- out.f=libImg('lum_bicho_muerto',{n:'Bicho muerto'});out.fa=libImg('ab_talones',{n:'Talones'});
- S.profile.route='otra';out.m=libImg('mmss_brazos',{n:'Brazos'});
- view.exStill=true;out.still=libImg('mmss_brazos',{n:'Brazos'});view.exStill=false;
- out.stat=libImg('ves_ojos_cerrados',{n:'Ojos'});
- const keys=Object.keys(LIBANIM);out.n=keys.length;const bad=[];
- for(const k of keys){const a=Array.isArray(LIBANIM[k]);for(const u of [`ex/lib_${k}${a?'_a':''}.jpg`,`ex/lib_${k}_b.jpg`]){const x=await fetch(u);if(!x.ok)bad.push(u);else{const bl=await x.blob();const im=await createImageBitmap(bl);(out.sz=out.sz||{})[u]=[im.width,im.height]}}}
- out.bad=bad;const mism=[];for(const k of keys){const a=Array.isArray(LIBANIM[k]);const A=out.sz[`ex/lib_${k}${a?'_a':''}.jpg`],B=out.sz[`ex/lib_${k}_b.jpg`];if(A&&B&&(A[0]!==B[0]||A[1]!==B[1]))mism.push(k+':'+A+'/'+B)}out.mism=mism;delete out.sz;return out});
-ok('54 animaciones registradas',r.n===54,r.n);
-ok('las 108 imágenes cargan',!r.bad.length,r.bad);
-ok('A y B del mismo tamaño en las 54',!r.mism.length,r.mism);
-ok('mujer → flip con frame B',/class="flip"/.test(r.f)&&/lib_lum_bicho_muerto_f_b\.jpg/.test(r.f)&&/animation-duration:4\.5s/.test(r.f));
-ok('frame A recortado se usa cuando existe',/lib_ab_talones_f_a\.jpg/.test(r.fa)&&/lib_ab_talones_f_b\.jpg/.test(r.fa));
-ok('hombre → imágenes _m',/lib_mmss_brazos_m\.jpg/.test(r.m)&&/lib_mmss_brazos_m_b\.jpg/.test(r.m));
-ok('modo quieto → dos posiciones + botón',/grid-template-columns:1fr 1fr/.test(r.still)&&/Ver el movimiento/.test(r.still));
-ok('ficha estática no anima',!/flip/.test(r.stat)&&/lib_ves_ojos_cerrados/.test(r.stat));
-ok('sin errores',!errs.length,errs);await b.close();
-// reduced motion
-({b,p,errs}=await open(8989,{email:'pac@x.cl',state:J(F.B)}));
-await p.emulateMedia({reducedMotion:'reduce'});
-const vis=await p.evaluate(async()=>{S.profile.route='aventurera';const d=document.createElement('div');d.innerHTML=libImg('fz_curl',{n:'Curl'});document.body.appendChild(d);await new Promise(r=>setTimeout(r,300));return [getComputedStyle(d.querySelector('.flip')).display,getComputedStyle(d.querySelector('.still')).display]});
-ok('movimiento reducido → imagen quieta',vis[0]==='none'&&vis[1]==='block',vis);
-await b.close();srv.close()})();
+const r=await p.evaluate(async()=>{const out={n:LIBIMG.length,bad:[]};
+ for(const k of LIBIMG){const u=`ex/lib_${k}.jpg`;const x=await fetch(u);if(!x.ok){out.bad.push(u);continue}const im=await createImageBitmap(await x.blob());if(!im.width||!im.height)out.bad.push(u+' (vacía)')}
+ const ids=[...new Set(LIBIMG.map(k=>k.replace(/_(f|m)(_y)?(_[a-z]\d+)?$/,'')))];out.ids=ids.length;const vacio=[];
+ for(const route of ['aventurera','otra']){S.profile.route=route;for(const id of ids){const h=libImg(id,{n:id});if(!/<img |class="seq|<div/.test(h))vacio.push(route+':'+id)}}
+ out.vacio=vacio;S.profile.route='aventurera';out.f=libImg(ids[0],{n:'x'});S.profile.route='otra';out.m=libImg(ids[0],{n:'x'});return out});
+ok(`hay imágenes fijas registradas (${r.n})`,r.n>50,r.n);
+ok(`las ${r.n} imágenes fijas existen y cargan`,!r.bad.length,r.bad.slice(0,10));
+ok(`los ${r.ids} ejercicios con imagen muestran una ilustración en ambos perfiles`,!r.vacio.length,r.vacio.slice(0,10));
+ok('el perfil cambia la ilustración elegida',r.f!==r.m,{f:r.f.slice(0,120),m:r.m.slice(0,120)});
+ok('sin errores',!errs.length,errs);await b.close();srv.close()})();

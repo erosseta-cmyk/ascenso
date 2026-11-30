@@ -6,7 +6,9 @@ async function logSession(p,pain,nuevo){await p.evaluate(()=>{const t=S.train;t.
 let {b,p,errs}=await open(8996,{email:"ana@x.cl",state:J(F.B)});
 let r=await logSession(p,3,true);ok('dolor nuevo 3/10 NO pausa el plan',!r.hold,r);ok('queda marcado como dolor nuevo',r.s.painNew===true&&r.s.pain===3);ok('avisa que el kine lo verá',/dolor nuevo/.test(r.toast),r.toast);
 r=await logSession(p,4,true);ok('dolor nuevo 4/10 NO pausa',!r.hold);
-r=await logSession(p,5,false);ok('dolor 5/10 SÍ pausa',r.hold&&r.hold.kind==='dolor');ok('la sesión guarda que pausó',r.s.paused==='dolor');
+// v56 (4cc472a, 11-11): el plan solo se pausa con dolor 6 o más; esta prueba quedó con el umbral anterior (5) y fallaba desde entonces.
+r=await logSession(p,5,false);ok('dolor 5/10 NO pausa (regla vigente desde v56)',!r.hold,r);
+r=await logSession(p,6,false);ok('dolor 6/10 SÍ pausa',r.hold&&r.hold.kind==='dolor',r);ok('la sesión guarda que pausó',r.s.paused==='dolor');
 await p.evaluate(()=>{tab='entreno';render();document.querySelector('#holdChk').checked=true;document.querySelector('[data-act=holdOff]').click()});await p.waitForTimeout(200);
 r=await p.evaluate(()=>({hold:S.train.hold,s:S.train.sessions[0]}));ok('al reanudar queda registro de la reanudación',!r.hold&&r.s.paused==='dolor'&&typeof r.s.resumedAt==='number');
 // pausa antigua con dolor nuevo 3 se levanta sola
@@ -14,7 +16,8 @@ await p.evaluate(()=>{const t=S.train;t.sessions[0].pain=3;t.sessions[0].painNew
 r=await p.evaluate(()=>({hold:S.train.hold,s:S.train.sessions[0],txt:document.querySelector('#main').innerText}));ok('pausa antigua por dolor 3 se levanta sola',!r.hold&&!/Tu plan está en pausa/.test(r.txt)&&r.s.autoLift===1);
 // síntomas siguen pausando
 await p.evaluate(()=>{S.train.hold=null;S.train.sessions=S.train.sessions.filter(x=>x.date!==today());view.log={};tab='entreno';render()});
-await p.evaluate(async()=>{const c=(s,v)=>document.querySelector(`[data-act=scale][data-s=${s}][data-v="${v}"]`).click();c('borg',3);await new Promise(r=>setTimeout(r,50));c('pain',1);await new Promise(r=>setTimeout(r,50));const f=document.querySelector('#logForm');(f.querySelector('input[name=res][value=completa]')||f.querySelector('input[name=res]')).checked=true;f.querySelectorAll('.logEx').forEach(x=>x.checked=true);document.querySelector('#logAlert').checked=true;f.requestSubmit()});await p.waitForTimeout(300);
+await p.evaluate(async()=>{const c=(s,v)=>document.querySelector(`[data-act=scale][data-s=${s}][data-v="${v}"]`).click();c('borg',3);await new Promise(r=>setTimeout(r,50));c('pain',1);await new Promise(r=>setTimeout(r,50));const f=document.querySelector('#logForm');(f.querySelector('input[name=res][value=completa]')||f.querySelector('input[name=res]')).checked=true;f.querySelectorAll('.logEx').forEach(x=>x.checked=true);document.querySelector('#logAlert').checked=true;f.requestSubmit();await new Promise(r=>setTimeout(r,150));const k=document.querySelector('#logForm .sxk');if(k)k.checked=true;document.querySelector('#logForm').requestSubmit()});await p.waitForTimeout(300);
+// v79: la app pide marcar qué síntoma hubo (primer envío abre la lista, segundo envío guarda); la prueba original no lo hacía.
 r=await p.evaluate(()=>S.train.hold);ok('síntomas de alerta siguen pausando',r&&r.kind==='sintomas');ok('sin errores paciente',!errs.length,errs);await b.close();
 // panel del kine
 const d=new Date().toISOString().slice(0,10);const pt={id:7,email:'pac@x.cl',name:'Paciente',since:new Date().toISOString(),stage:1,parq:[0,0,0,0,0,0,0].map(()=>false),hold:null,rx:[],sessions:[{id:'s1',date:d,type:'fuerza',result:'completa',borg:3,pain:3,painNew:true,paused:'dolor',resumedAt:Date.now(),ex:['a'],exN:4,note:'<img src=x onerror=alert(1)>'}],done:{},dayFb:{},rxFb:{},rxDone:{},loads:{},clear:[]};
