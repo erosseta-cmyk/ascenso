@@ -1,8 +1,13 @@
+// Ajuste 30-11 (decisión 30-11, punto 1): esta prueba usa pautas de la época v78 para estudiar otra cosa; con {confirm:true} el arnés
+// las deja confirmadas, igual que la confirmación en bloque del editor. La decisión misma (antiguas = por confirmar) se prueba en t_etapa1c.js.
 // Ajuste 29-11 (Etapa 1b): la nota «N ejercicio no es para un día fijo» se reemplazó por la sección «Ejercicios de esta semana» que pediste
 // (Mi día con «Ejercicios de hoy», «de esta semana» y «Frecuencia por confirmar»). Se verifica la sección en su lugar; el conteo de hoy no cambia.
 // Indicación de hoy: Mi día, modo simple y Entreno coinciden (perfiles ficticios de recorrido.js).
 const {serve,open,ok}=require('./lib');const {CASOS}=require('./recorrido');const J=o=>JSON.parse(JSON.stringify(o));
-const abrir=async(id,{w=390,big=0,simple=0,mut,T}={})=>{const cs=CASOS[id],{state,mine}=cs.mk(cs.T);state.ui={big:!!big,simple:!!simple,simpleAsked:true};if(mut)mut(state,mine);return open(9051,{email:'f.'+id+'@ejemplo.cl',state:J(state),mine:mine?J(mine):undefined,width:w,clock:(T||cs.T)+'T10:00:00-03:00'})};
+// Ajuste 30-11 (Etapa 2): la caminata del kinesiólogo ya no se reconoce por su nombre («camin»); sustituye a la del plan solo si él lo define.
+// En c7 se deja la relación como la pondría el kinesiólogo: «Caminar 10 minutos» sustituye la caminata del plan; rodilla y hip thrust complementan la fuerza.
+const REL7=(s,m)=>{const r=m[0].rx;r[0].rel={t:'comp',a:['fuerza']};r[1].rel={t:'comp',a:['fuerza']};r[2].rel={t:'sust',a:['caminata']}};
+const abrir=async(id,{w=390,big=0,simple=0,mut,T,norel}={})=>{const cs=CASOS[id],{state,mine}=cs.mk(cs.T);state.ui={big:!!big,simple:!!simple,simpleAsked:true};if(id==='c7'&&!norel&&mine&&mine[0]&&mine[0].rx&&mine[0].rx.length===3)REL7(state,mine);if(mut)mut(state,mine);return open(9051,{confirm:true,email:'f.'+id+'@ejemplo.cl',state:J(state),mine:mine?J(mine):undefined,width:w,clock:(T||cs.T)+'T10:00:00-03:00'})};
 const ir=async(p,k)=>{await p.evaluate(k=>{view.sOut=false;tab=k;render();scrollTo(0,0)},k);await p.waitForTimeout(350);return p.evaluate(()=>document.querySelector('#main').innerText)};
 const samu=async p=>{const t=await ir(p,'entreno');return/Cuándo detenerte/.test(t)&&/Llamar al 131/.test(t)};
 (async()=>{const srv=await serve(9051);let x,t;
@@ -37,7 +42,7 @@ for(const simple of [0,1]){x=await abrir('c7',{simple});t=await ir(x.p,'dia');
 const legado=(s,m)=>{m[0].rx.forEach(it=>delete it.days)};
 x=await abrir('c7',{mut:legado});t=await ir(x.p,'dia');ok('10 vs 15 con la pauta guardada en v78 (sin lista de días, «todos los días»): igual prioridad para el kinesiólogo',/Hoy tu kinesiólogo te indicó caminar 10 minutos/.test(t)&&!/Tu plan de hoy indica caminar 15/.test(t));await x.b.close();
 const semanal=(s,m)=>{m[0].rx.forEach(it=>delete it.days);m[0].rx[2].dose='3 veces por semana'};
-x=await abrir('c7',{mut:semanal});t=await ir(x.p,'dia');ok('Caminata del kinesiólogo «3 veces por semana» sin días: no se da por indicada hoy; se muestra el plan y la caminata queda semanal sin días fijos (caso D3, a revisar en la Etapa 2)',!/Hoy tu kinesiólogo te indicó caminar/.test(t)&&/Caminar 10 minutos[\s\S]{0,60}Sin días fijos · esta semana/.test(t),t.slice(0,700));await x.b.close();
+x=await abrir('c7',{mut:semanal});t=await ir(x.p,'dia');ok('Caminata del kinesiólogo «3 veces por semana» (sustituye, confirmada): no se da por indicada hoy; se muestra el plan y la caminata queda semanal sin días fijos',!/Hoy tu kinesiólogo te indicó caminar/.test(t)&&/Caminar 10 minutos[\s\S]{0,80}[Ss]in días fijos · esta semana/.test(t),t.slice(0,700));await x.b.close();
 x=await abrir('c7');await ir(x.p,'dia');await x.p.click('#hoyCaminataKine [data-act=rxHoy]');await x.p.waitForTimeout(400);
 ok('10 vs 15: el botón abre la caminata indicada por el kinesiólogo',await x.p.evaluate(()=>{const it=rxAll()[view.rxh];return!!it&&/Caminar 10/.test(rxName(it))}));
 t=await ir(x.p,'entreno');ok('10 vs 15: Entreno presenta el plan «para consulta» y el registro del plan como opción secundaria',/Plan Ascenso · para consulta\. Hoy tu kinesiólogo te indicó caminar 10 minutos/.test(t)&&await x.p.evaluate(()=>{const b=document.querySelector('[data-act=openLog]');return b&&!b.classList.contains('pri')&&/Plan Ascenso/.test(b.textContent)}));

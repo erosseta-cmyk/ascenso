@@ -20,10 +20,14 @@ const srvState=p=>p.evaluate(e=>(JSON.parse(localStorage.getItem('stub.state.'+e
  r=await x.p.evaluate(()=>({L:S.rxRun[today()]['c:Vestibular'],now:Date.now()}));
  ok('02 · 1 de 3 → 2 de 3 → «Completaste las indicaciones de hoy»; el ejercicio cuenta como hecho solo al completar las 3',t1&&t2&&t3,{t1,t2,t3});
  ok('02 · cada ejecución tiene su id y su hora (sin horarios inventados)',r.L.length===3&&new Set(r.L.map(z=>z.id)).size===3&&r.L.every(z=>typeof z.at==='number'&&z.at<=r.now)&&r.L[0].at<r.L[1].at&&r.L[1].at<r.L[2].at,r);
- await x.p.evaluate(()=>{for(const z in RXTAP)delete RXTAP[z]});const msg=await x.p.evaluate(()=>{document.querySelector('[data-act=rxRun][data-k="c:Vestibular"]').click();return document.querySelector('#toast').textContent});
- ok('02 · una cuarta ejecución se puede documentar, pero sin felicitar ni invitar a hacer más',/Ya habías hecho las 3 indicadas hoy: no hace falta hacer más/.test(msg),msg);
- // 3 · corregir
+ /* Ajuste 30-11 (decisión 30-11, punto 3): el botón principal, completo, ya no registra otra: recuerda respetar frecuencia y descansos.
+    La ejecución adicional se documenta aparte («Registrar una ejecución adicional que ya hiciste»), queda marcada y no suma. */
+ await x.p.evaluate(()=>{for(const z in RXTAP)delete RXTAP[z]});const msg=await x.p.evaluate(()=>{document.querySelector('[data-act=rxRun][data-k="c:Vestibular"]').click();return[document.querySelector('#toast').textContent,rxCount('c:Vestibular')]});
+ ok('02 · completo: el botón principal no suma otra y muestra «Ya completaste las indicaciones de hoy. Recuerda respetar la frecuencia y los descansos indicados por tu kinesiólogo.»',msg[0]==='Ya completaste las indicaciones de hoy. Recuerda respetar la frecuencia y los descansos indicados por tu kinesiólogo.'&&msg[1]===3,msg);
  await x.p.evaluate(()=>{[...document.querySelectorAll('[data-act=rxHoy]')].find(b=>/Vestibular/.test(b.textContent)).click()});await x.p.waitForTimeout(250);
+ const ad=await x.p.evaluate(()=>{for(const z in RXTAP)delete RXTAP[z];const b=document.querySelector('[data-act=rxRunMore][data-k="c:Vestibular"]');if(!b)return'sin enlace';b.click();const L=S.rxRun[today()]['c:Vestibular'];return{n:L.length,x:L[3]&&L[3].x,toast:document.querySelector('#toast').textContent,txt:rxRunTxt(rxAll()[0])}});
+ ok('02 · la ejecución adicional se documenta aparte, queda marcada como adicional y el mensaje no invita a repetirla',ad.n===4&&ad.x===1&&/ejecución adicional a la frecuencia indicada/.test(ad.toast)&&/Recuerda respetar la frecuencia y los descansos/.test(ad.toast)&&/1 ejecución adicional a la frecuencia indicada/.test(ad.txt),ad);
+ // 3 · corregir
  await x.p.evaluate(()=>document.querySelector('[data-act=rxRunDel][data-k="c:Vestibular"]').click());await x.p.waitForTimeout(200);
  await x.p.evaluate(()=>document.querySelector('[data-act=rxRunDel][data-k="c:Vestibular"]').click());await x.p.waitForTimeout(200);t=await txt(x.p);
  r=await x.p.evaluate(()=>({n:rxCount('c:Vestibular'),del:(S.rxRunDel||{})[today()]||[]}));

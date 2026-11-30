@@ -6,7 +6,9 @@ const PAUTA=[{ex:'mmii_ext_rodilla',dose:'2×10 por lado, 1 vez al día'},{ex:'f
  {ex:'',name:'Respiración diafragmática',dose:'10 respiraciones',freq:{k:'susp'}},{ex:'',name:'Equilibrio en un pie',dose:'3×30 s',freq:{k:'alt'}},{ex:'',name:'Movilidad de tobillo',dose:'10 por lado',freq:{k:'daily',n:3}},
  {ex:'',name:'Puente en cama',dose:'2×10',freq:{k:'days',d:[1,3,5],n:1}},{ex:'',name:'Marcha con obstáculos',dose:'5 min',freq:{k:'custom',t:'cuando tengas rigidez'}}];
 const MSG='Sigue las indicaciones que te entregó tu kinesiólogo. Si no recuerdas con qué frecuencia debes realizar este ejercicio, consulta antes de hacerlo.';
-const paciente=(rx,mut)=>{const st=J(F.B);st.rxDone={[Y]:{'c:Equilibrio en un pie':Date.parse(Y+'T12:00:00-03:00')}};st.ui={simpleAsked:true};if(mut)mut(st);return{email:'f.frec@ejemplo.cl',state:st,mine:[{id:7,email:'kine.ficticio@ejemplo.cl',since:'2026-10-01T12:00:00Z',pro_name:'Klgo. Ficticio',rxAt:'2026-11-20',rx:J(rx),clear:[]}],clock:CLK}};
+const paciente=(rx,mut)=>{const st=J(F.B);st.rxDone={[Y]:{'c:Equilibrio en un pie':Date.parse(Y+'T12:00:00-03:00')}};st.ui={simpleAsked:true};if(mut)mut(st);return{email:'f.frec@ejemplo.cl',state:st,mine:[{id:7,email:'kine.ficticio@ejemplo.cl',since:'2026-10-01T12:00:00Z',pro_name:'Klgo. Ficticio',rxAt:'2026-11-20',rx:J(rx),clear:[]}],clock:CLK,confirm:true}};
+// Ajuste 30-11 (decisión 30-11, punto 1): el paciente usa {confirm:true}: rodilla («1 vez al día») y hip thrust («3 veces por semana») quedan
+// confirmadas como en la confirmación en bloque; «Elongar» (sin frecuencia) sigue por confirmar. Sin confirmar se prueba en t_etapa1c.js.
 const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.sOut=false;tab=t;render()},tab||'dia');await p.waitForTimeout(250);return p.innerText('#main')};
 // Ajuste 29-11 (Etapa 1b): «Movilidad de tobillo» es 3 veces al día; con el registro de varias ejecuciones, una sola marca deja 1 de 3
 // (antes contaba como hecho). La secuencia registra las 3 ejecuciones. Y el guardado del editor ahora exige resolver la contradicción
@@ -16,7 +18,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  x=await open(9061,paciente(PAUTA));t=await txt(x.p);
  ok('Mi día: cuenta solo lo diario y los días fijos de hoy («0 de 2»: rodilla y tobillo)',/0 de 2 ejercicios de hoy hechos/.test(t),t.slice(0,300));
  ok('Mi día: el de días fijos que no toca hoy (lun-mié-vie, hoy martes) no aparece',!/Puente en cama/.test(t));
- ok('Semanal sin días fijos: dosis original y «esta semana: 0 de 3»',/3×8-12, 3 veces por semana/.test(t)&&/Sin días fijos · esta semana: 0 de 3/.test(t));
+ ok('Semanal sin días fijos: dosis original y «esta semana: 0 de 3»',/3×8-12, 3 veces por semana/.test(t)&&/[Ss]in días fijos · esta semana: 0 de 3/.test(t));
  /* Ajuste 30-11: «Frecuencia por confirmar» salía 3 veces seguidas (título, etiqueta, recuadro); queda el título del grupo y el mensaje aprobado. */
  ok('Por confirmar: bajo el título «Frecuencia por confirmar», con el mensaje textual aprobado y sin repetir el rótulo',/Frecuencia por confirmar\n[\s\S]{0,30}Elongar isquiotibiales/.test(t)&&t.includes(MSG)&&(t.match(/Frecuencia por confirmar/g)||[]).length===1,t.slice(0,900));
  ok('Varias veces al día: «3 veces al día»',/Movilidad de tobillo[\s\S]{0,40}3 veces al día/.test(t));
@@ -36,7 +38,8 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  ok('Modo simple: «Empezar» lleva a lo de hoy',await x.p.evaluate(()=>{const b=document.querySelector('.simple .btn.pri[data-act=sxGo]');return!!b&&/Empezar/.test(b.textContent)}));await x.b.close();
  // ---------- Entreno ----------
  x=await open(9061,paciente(PAUTA));t=await txt(x.p,'entreno');
- ok('Entreno coincide: «Hoy marcaste 0 de 2 que te tocan hoy» y el resto con su frecuencia',/Hoy marcaste 0 de 2 que te tocan hoy\. 5 con otra frecuencia/.test(t),t.match(/Hoy marcaste[^\n]{0,80}/));
+ /* Ajuste 30-11: lo por confirmar («Elongar») va aparte, en su recuadro; ya no se cuenta entre «con otra frecuencia» (antes 5). */
+ ok('Entreno coincide: «Hoy marcaste 0 de 2 que te tocan hoy», 4 con otra frecuencia y lo por confirmar aparte',/Hoy marcaste 0 de 2 que te tocan hoy\. 4 con otra frecuencia/.test(t)&&/Frecuencia por confirmar/.test(t),t.match(/Hoy marcaste[^\n]{0,80}/));
  ok('Entreno: días fijos que no tocan hoy dicen «hoy no toca»; suspendido no se puede marcar',/Lun · Mié · Vie · hoy no toca/.test(t)&&/Suspendido por ahora\. No lo hagas hasta que tu kinesiólogo te lo indique/.test(t));
  ok('Entreno: mensaje de frecuencia por confirmar',t.includes(MSG));await x.b.close();
  // ---------- Semana completa y todos por confirmar ----------
@@ -51,7 +54,8 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
   rx:[{ex:'',name:'Elongar isquiotibiales',dose:'2×10'},{ex:'',name:'Caminar',dose:'todos los días',days:[1,3]},{ex:'mmii_ext_rodilla',dose:'2×10 por lado, 1 vez al día'}]};
  x=await open(9061,{email:'kine.ficticio@ejemplo.cl',state:J(F.B),pro:[pt],clock:CLK});t=await txt(x.p,'pacientes');
  ok('Panel: aviso general de pautas por confirmar',/1 paciente tiene ejercicios con frecuencia por confirmar/.test(t),t.slice(0,600));
- ok('Panel: la ficha nombra los 2 ejercicios a revisar (por confirmar y contradicción) y explica qué ve el paciente',/Frecuencia por confirmar en 2 ejercicios: Elongar isquiotibiales, Caminar \(la dosis escrita no coincide con los días guardados\)/.test(t)&&/no recibe recordatorio por ese ejercicio/.test(t));
+ /* Ajuste 30-11 (decisión 30-11, punto 1): lo leído de la dosis («Extensión de rodilla», «1 vez al día») también queda por confirmar y se distingue. */
+ ok('Panel: la ficha nombra los 3 ejercicios a revisar, cada uno con su categoría, y explica qué ve el paciente',/Frecuencia por confirmar en 3 ejercicios: Elongar isquiotibiales \(sin frecuencia\), Caminar \(la dosis escrita no coincide con los días guardados\), Extensión de rodilla sentado \(leída de la dosis: todos los días\)/.test(t)&&/no recibe recordatorio por ese ejercicio y no entra a su adherencia/.test(t)&&/La leída de la dosis ya aparece como propuesta/.test(t),t.match(/Frecuencia por confirmar en[^\n]*/));
  await x.p.evaluate(()=>document.querySelector('[id^=ptRev] [data-act=rxOpen]').click());await x.p.waitForTimeout(250);t=await x.p.innerText('#main');
  ok('Editor: los ambiguos piden elegir; el claro viene leído de la dosis para confirmar',/La dosis escrita no indica la frecuencia/.test(t)&&/La dosis escrita no coincide con los días guardados \(Lun · Mié\)/.test(t)&&/Leída de la dosis escrita: confírmala o cámbiala/.test(t));
  await x.p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await x.p.waitForTimeout(250);
@@ -59,7 +63,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  await x.p.selectOption('select.rxFq[data-i="0"]','week');await x.p.waitForTimeout(150);await x.p.fill('input.rxFqN[data-i="0"][data-f="n"]','3');await x.p.dispatchEvent('input.rxFqN[data-i="0"][data-f="n"]','change');await x.p.waitForTimeout(150);
  await x.p.selectOption('select.rxFq[data-i="1"]','days');await x.p.waitForTimeout(150);
  for(const d of [1,3])await x.p.evaluate(d=>document.querySelector(`[data-act=rxDay][data-i="1"][data-d="${d}"]`).click(),d);
- t=await x.p.innerText('#main');ok('Editor: avisa la contradicción entre «todos los días» escrito y Lun · Mié elegido',/La dosis escrita indica «Todos los días» y elegiste «Lun · Mié»/.test(t)&&/Corrige la dosis escrita o confirma la frecuencia elegida/.test(t),t.match(/La dosis escrita indica[^\n]*/g));
+ t=await x.p.innerText('#main');ok('Editor: avisa la contradicción entre «todos los días» escrito y Lun · Mié elegido',/La dosis escrita indica «Todos los días» y elegiste «Lun · Mié»/.test(t)&&/Para guardar, resuélvelo de una de estas formas/.test(t)&&!/Confirmo la frecuencia elegida/.test(t),t.match(/La dosis escrita indica[^\n]*/g));
  await x.p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await x.p.waitForTimeout(250);
  ok('Editor: no deja guardar con la contradicción sin resolver y no cambia la dosis por su cuenta',/Resuelve la diferencia entre la dosis escrita y la frecuencia en: Caminar/.test(await x.p.evaluate(()=>document.querySelector('#toast').textContent))&&await x.p.inputValue('input.rxF[data-i="1"][data-f="dose"]')==='todos los días');
  await x.p.fill('input.rxF[data-i="1"][data-f="dose"]','20 min');await x.p.dispatchEvent('input.rxF[data-i="1"][data-f="dose"]','change');await x.p.waitForTimeout(150);await x.p.evaluate(()=>render());await x.p.waitForTimeout(150);
@@ -84,7 +88,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
   const pv=[{ex:'a',dose:'3×10'},{ex:'b',dose:'2×10',days:[2,4]}],h={},hd={};for(let i=0;i<40;i++){const z=addDays('2026-11-29',-i);if(i%2){hd[z]={a:1}}}
   const D=krData({rx:pv,rxDone:hd}),m1=D.weeks.filter(w=>w.start<RXV2&&w.adh!=null&&w.start>=Object.keys(hd).sort()[0]).map(w=>{const days=7;let dn=0,ex=0;for(const x of pv){dn+=krCnt({rxDone:hd},rxKey(x),w.start,days);ex+=Math.max(1,Math.min(days,Math.round(rxPerWeek(x.dose)*days/7)))}return[w.start,w.adh,Math.min(100,Math.round(dn/ex*100))]});
   return{leg:ptWeek(leg),hoy:ptWeek(hoy),m1}});
- ok('Adherencia: pauta antigua sin frecuencia confirmada → % «por confirmar» (no se penaliza), y los registros reales se informan',r.leg.pct===null&&r.leg.tot===0&&r.leg.real===2&&r.leg.cats.desconocida===2&&r.leg.cats.identificada===1,r.leg);
+ ok('Adherencia: pauta antigua sin frecuencia confirmada → % «por confirmar» (no se penaliza), y los registros reales se informan',r.leg.pct===null&&r.leg.tot===0&&r.leg.real===2&&r.leg.cats.desconocida===1&&r.leg.cats.contradictoria===1&&r.leg.cats.identificada===1,r.leg);
  ok('Adherencia: confirmada HOY → hoy, día en curso, solo suma lo hecho (1 de 1, no «1 de 2»); el semanal espera una semana completa',r.hoy.tot===1&&r.hoy.done===1&&r.hoy.wait===1,r.hoy);
  ok('Adherencia histórica: semanas anteriores al 30-11 en el informe usan exactamente el método 1 (semanas completas; la primera se recorta desde el primer registro, igual que antes)',r.m1.length>=3&&r.m1.every(([,a,b])=>a===b),r.m1);
  await x.b.close();

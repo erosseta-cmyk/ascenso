@@ -1,0 +1,14 @@
+qa/t_b2.js            Valida un archivo HTML de validación ya entregado (Ascenso_validar_*.html en outputs), no la app.
+qa/t_b3.js            Idem (validación B3 entregada como HTML aparte).
+qa/t_b3shot.js        Solo genera capturas de ese HTML aparte; no tiene comprobaciones.
+qa/t_buscador.js      Valida el buscador entregado como HTML aparte (v1), no la app.
+qa/t_buscador2.js     Idem (v2).
+qa/t_buscador3.js     Idem (v3).
+qa/t_buscador31.js    Idem (v3.1).
+qa/t_buscador32.js    Idem (v3.2).
+qa/t_firma.js         Valida el documento de firma entregado aparte, no la app.
+qa/t_firma2.js        Idem.
+qa/t_dx67.js          Versión anterior de t_dx68.js (mismo tema, autodiagnóstico); falla igual en 409f458 por un paso que ya no existe. Corre t_dx68.js.
+qa/t_dxapp.js         Versión anterior de t_dxapp66.js (pautas por diagnóstico con beta); falla igual en 409f458. Corre t_dxapp66.js.
+qa/t_dxapp65.js       Idem, versión 65. Corre t_dxapp66.js.
+sectest/t_e2e.js      Prueba la rama de seguridad (códigos de acceso, #secCode), que no existe en esta rama. Se corre en esa rama.

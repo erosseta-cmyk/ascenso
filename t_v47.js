@@ -1,10 +1,12 @@
+// Ajuste 30-11 (decisión 30-11, punto 1): esta prueba usa pautas de la época v78 para estudiar otra cosa; con {confirm:true} el arnés
+// las deja confirmadas, igual que la confirmación en bloque del editor. La decisión misma (antiguas = por confirmar) se prueba en t_etapa1c.js.
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');
 const J=o=>JSON.parse(JSON.stringify(o));
 (async()=>{const srv=await serve(8981);
 const st=J(F.B);st.profile.ageR="75+";st.missions.push({id:"mz",name:"Tomar agua",cat:"salud",xp:5,time:"",dur:0,days:[0,1,2,3,4,5,6],created:"2026-10-01"});delete (st.ui||{}).simpleAsked;
 // Etapa 1 (D5): sin frecuencia escrita estas dosis quedarían «por confirmar» y el recorrido guiado no las propone; la prueba mide el recorrido, así que se escribe la frecuencia.
 const rx=[{ex:"hom_re_toalla",name:"",dose:"2×10 por lado, 1 vez al día",note:"Lento"},{ex:"mmii_puente_cama",name:"",dose:"2×10, 1 vez al día",note:""},{ex:"fz_silla",name:"",dose:"2×8, 1 vez al día",note:""}];
-let {b,p,errs}=await open(8981,{email:"r@x.cl",state:st,mine:[{email:"kine@recupera.cl",since:"2026-10-01",rx,rxAt:"2026-11-08",id:7,clear:[]}]});
+let {b,p,errs}=await open(8981,{confirm:true,email:"r@x.cl",state:st,mine:[{email:"kine@recupera.cl",since:"2026-10-01",rx,rxAt:"2026-11-08",id:7,clear:[]}]});
 await p.evaluate(()=>{view.evo=null;S.seenStage=99;render()});let t=await p.evaluate(()=>document.querySelector('#main').textContent);
 ok('ofrece modo simple al tener edad',t.includes('¿Quieres usar el modo simple?'),t.slice(0,300));
 await p.evaluate(()=>A.simpleNo());t=await p.innerText('#main');ok('tras decir no, queda el botón',t.includes('Modo simple: toca aquí'));
@@ -34,5 +36,5 @@ await p.evaluate(()=>A.simpleOff());ok('salir vuelve a la vista completa',await 
 ok('sin errores',!errs.length,errs);await b.close();
 // pro ve sensaciones
 const d=new Date();const dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
-({b,p,errs}=await open(8981,{email:"kine@x.cl",state:F.B,pro:[{id:7,email:"r@x.cl",name:"R",since:"2026-10-01",stage:1,parq:Array(10).fill(false),parqKey:"x",clear:[],rx,rxVersions:1,sessions:[],done:{},rxDone:{[dd]:{hom_re_toalla:Date.now()}},rxFb:{[dd]:{hom_re_toalla:{f:"dolio",p:6}}},dayFb:{[dd]:{tired:4,pain:6}},loads:{}}]}));
+({b,p,errs}=await open(8981,{confirm:true,email:"kine@x.cl",state:F.B,pro:[{id:7,email:"r@x.cl",name:"R",since:"2026-10-01",stage:1,parq:Array(10).fill(false),parqKey:"x",clear:[],rx,rxVersions:1,sessions:[],done:{},rxDone:{[dd]:{hom_re_toalla:Date.now()}},rxFb:{[dd]:{hom_re_toalla:{f:"dolio",p:6}}},dayFb:{[dd]:{tired:4,pain:6}},loads:{}}]}));
 await p.evaluate(()=>{tab='pacientes';view.evo=null;S.seenStage=99;render()});t=await p.innerText('#main');ok('pro ve cómo le fue',t.includes('le dolió 6/10')&&t.includes('cansancio 4/10, dolor 6/10'),t.slice(0,900));ok('pro sin errores',!errs.length,errs);await b.close();srv.close()})();

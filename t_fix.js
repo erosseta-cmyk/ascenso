@@ -50,8 +50,8 @@ t=await p.innerText('#main');ok('H1 profesional registra autorización',t.includ
 await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxOpen][data-id="7"]');await p.waitForTimeout(300);
 await p.evaluate(()=>{SH.rxDraft[0].dose="";});const nCalls=await p.evaluate(()=>(JSON.parse(localStorage.getItem('stub.hist.7')||'[]')).length);
 await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxSave]');await p.waitForTimeout(400);ok('H3 sin dosis no se guarda',await p.evaluate(()=>(JSON.parse(localStorage.getItem('stub.hist.7')||'[]')).length)===nCalls);
-await p.evaluate(()=>{SH.rxDraft[0].dose="3×10";});await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxSave]');await p.waitForTimeout(500);
-await p.evaluate(()=>{SH.rxFor=7;SH.rxDraft=[{ex:"fz_silla",name:"",dose:"3×12",note:""}];render()});await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxSave]');await p.waitForTimeout(500);
+/* Ajuste 30-11: desde la Etapa 1 la frecuencia es obligatoria; se elige «Todos los días» antes de guardar. */await p.evaluate(()=>{SH.rxDraft[0].dose="3×10";SH.rxDraft[0].freq={k:"daily",n:1};});await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxSave]');await p.waitForTimeout(500);
+await p.evaluate(()=>{SH.rxFor=7;SH.rxDraft=[{ex:"fz_silla",name:"",dose:"3×12",note:"",freq:{k:"daily",n:1}}];render()});await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxSave]');await p.waitForTimeout(500);
 await p.evaluate(s=>document.querySelector(s).click(),'[data-act=rxHist][data-id="7"]');await p.waitForTimeout(400);t=await p.innerText('#main');
 ok('H2 profesional ve versiones del plan',/vigente/.test(t)&&t.includes('3×12')&&t.includes('3×10'),t.slice(0,1200));
 await p.screenshot({path:'shots/fix_pro.png',fullPage:true});

@@ -41,7 +41,7 @@ const HOLD=(h)=>({hold:{at:'2026-11-27',kind:'sintomas',sid:'s1'},sessions:[{id:
   const r=await due(db,T('10:30'));const k=(await db.query("select app.push_kind('Hacer mi rutina de Ascenso') a, app.push_kind('Rutina de Ascenso de la tarde') b")).rows[0];
   ok('Rutina: el nombre exacto del catálogo (también con otras mayúsculas o espacios) se silencia en pausa; un nombre distinto no',ids(r)==='ag,r3'&&k.a==='fuerza'&&k.b==='otro',{r,k})}
  // Cuestionario vencido
- const OLD='2025-10-01';const RX=[{ex:'a',dose:'10, todos los días'}];// Etapa 1: «10» sola queda por confirmar y no avisa a las 19:00; esta prueba mide el cuestionario, así que la dosis dice la frecuencia
+ const OLD='2025-10-01';const RX=[{ex:'a',dose:'10, todos los días',freq:{k:'daily',n:1},days:[0,1,2,3,4,5,6]}];/* ajuste 30-11: confirmada (decisión 30-11, punto 1: solo avisa lo confirmado) */// Etapa 1: «10» sola queda por confirmar y no avisa a las 19:00; esta prueba mide el cuestionario, así que la dosis dice la frecuencia
  for(const [lbl,tr,exp] of [['vencido sin otra restricción',{parqAt:OLD,parqTs:String(Date.parse(OLD))},'ag,wk'],['vencido con pausa por síntomas activa',Object.assign({parqAt:OLD,parqTs:String(Date.parse(OLD))},HOLD('09:00')),'ag,wk']]){
   const db=await mk();const u=await user(db,base([mis('wk','Caminar 20 minutos','10:30'),mis('ag','Tomar agua','10:30')],tr));await db.query("insert into public.shares(patient_id,pro_email,rx) values($1,'kine@prueba.cl',$2)",[u,JSON.stringify(RX)]);
   const r=await due(db,T('10:30'));const x=(await due(db,T('19:00'))).filter(z=>z.kind==='rx').length;const pk=(await db.query("select app.push_paused_kinds($1,data,'2026-11-27') k from public.app_state",[u])).rows[0].k;

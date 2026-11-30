@@ -25,6 +25,7 @@ const H={
  share_mine_v2:()=>{if(localStorage.getItem("stub.nov2")==="1")throw new Error("Could not find the function public.share_mine_v2 (PGRST202)");return L("stub.mine."+em())||[]},
  share_grant:({p_email})=>{const l=L("stub.mine."+em())||[];if(l.length>=3)return{ok:false,msg:"Máximo 3"};if(!/^kine/.test(p_email))return{ok:false,msg:"Ese correo no corresponde a un profesional registrado en Ascenso."};l.push({email:p_email,since:now()});W("stub.mine."+em(),l);return{ok:true,msg:"Compartiendo con "+p_email}},
  pro_patients:()=>isPro()?(L("stub.pro")||[]):[],
+ pro_patients_v2:()=>{if(localStorage.getItem("stub.nov2")==="1")throw new Error("Could not find the function public.pro_patients_v2 (PGRST202)");return isPro()?(L("stub.pro")||[]):[]},
  my_notes:()=>L("stub.mynotes."+em())||[],
  pro_notes:()=>isPro()?(L("stub.pronotes")||[]):[],
  content_reviews:()=>L("stub.rv")||{},

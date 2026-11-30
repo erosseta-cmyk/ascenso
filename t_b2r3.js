@@ -1,3 +1,5 @@
+// Ajuste 30-11 (decisión 30-11, punto 1): esta prueba usa pautas de la época v78 para estudiar otra cosa; con {confirm:true} el arnés
+// las deja confirmadas, igual que la confirmación en bloque del editor. La decisión misma (antiguas = por confirmar) se prueba en t_etapa1c.js.
 // B2 ronda 3 · mismo perfil ficticio: cuestionario vencido + pausa por síntomas activa. Pantalla (Mi día, modo simple, Entreno), alarma y 19:00.
 const {serve,open,ok}=require('./lib');const F=require('./fixtures');const J=o=>JSON.parse(JSON.stringify(o));const fs=require('fs');const OUT=process.env.OUT;if(OUT)fs.mkdirSync(OUT,{recursive:true});
 const R=[];const ok2=(n,c,x)=>{R.push({n,ok:!!c});ok(n,c,x)};const ROWS=[];const tab=(a,b,c,d)=>ROWS.push({estado:a,esperado:b,obtenido:c,entorno:d});
@@ -15,7 +17,7 @@ const drain=()=>{for(let i=0;i<8;i++){alStop();alCheck()}alStop();const r=window
 const ord=(t,a,b)=>{const i=t.indexOf(a),j=t.indexOf(b);return i>=0&&j>i};
 (async()=>{const port=9101;const srv=await serve(port);
  // 1. Pausa activa + cuestionario vencido
- {const {b,p,errs}=await open(port,{email:'rosa@prueba.cl',state:prof(),mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
+ {const {b,p,errs}=await open(port,{confirm:true,email:'rosa@prueba.cl',state:prof(),mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
   const o=await p.evaluate(look);
   ok2('1 · estado del plan: pausa (no cuestionario)',o.tr==='hold',o.tr);
   ok2('1 · Mi día: primero la pausa y después el cuestionario pendiente',ord(o.dia,'Registraste síntomas de alerta','responder de nuevo el cuestionario previo')&&!/Responde el cuestionario previo/.test(o.dia),o.dia.slice(0,700));
@@ -33,7 +35,7 @@ const ord=(t,a,b)=>{const i=t.indexOf(a),j=t.indexOf(b);return i>=0&&j>i};
  // 3. Levantar la pausa por la vía autorizada (kinesiólogo), sin y con cuestionario respondido
  for(const [lbl,ans,trExp] of [['sin responder el cuestionario',false,'parq'],['con el cuestionario respondido',true,'ok']]){
   const st=prof();if(ans){st.train.parqAt=DAY;st.train.parqTs=String(Date.parse(DAY+'T09:20:00-03:00'))}
-  const {b,p,errs}=await open(port,{email:'rosa@prueba.cl',state:st,mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
+  const {b,p,errs}=await open(port,{confirm:true,email:'rosa@prueba.cl',state:st,mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
   const t0=await p.evaluate(()=>trainReady());
   await p.evaluate(()=>{SH.mine[0].clear=[{kind:'hold',key:'s1',at:new Date().toISOString(),by:'kine@prueba.cl'}];clrSync()});await p.waitForTimeout(500);
   const o=await p.evaluate(look);await p.clock.fastForward('01:00');const f=await p.evaluate(drain);
@@ -43,7 +45,7 @@ const ord=(t,a,b)=>{const i=t.indexOf(a),j=t.indexOf(b);return i>=0&&j>i};
   tab(`Kinesiólogo levanta la pausa ${lbl}`,'Vistas y avisos vuelven a coincidir',`Estado ${o.tr}; alarma 10:30: ${f}; Mi día: ${o.rxPend} ejercicios pendientes`,'App en navegador de prueba');
   ok2(`3 · (${lbl}) sin errores`,!errs.length,errs);await b.close()}
  // 4. Solo venció el cuestionario: comportamiento vigente
- {const st=prof();st.train.hold=null;st.train.sessions=[];const {b,p,errs}=await open(port,{email:'rosa@prueba.cl',state:st,mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
+ {const st=prof();st.train.hold=null;st.train.sessions=[];const {b,p,errs}=await open(port,{confirm:true,email:'rosa@prueba.cl',state:st,mine:J(MINE),clock:AT});await p.evaluate(prep);await p.waitForTimeout(300);
   const o=await p.evaluate(look);await p.clock.fastForward('01:00');const f=await p.evaluate(drain);
   ok2('4 · Solo venció el cuestionario: se pide el cuestionario; hábitos y pauta habilitados; suenan caminata y agua (sin cambios)',o.tr==='parq'&&o.parqForm&&!o.wkPausa&&o.rx==='habilitada'&&f==='ag,wk',{tr:o.tr,f});ok2('4 · sin errores',!errs.length,errs);await b.close()}
  const fl=R.filter(x=>!x.ok).length;console.log(`\n${R.length-fl}/${R.length} OK`);fs.writeFileSync('/tmp/t_b2r3_tabla.json',JSON.stringify(ROWS,null,1));srv.close();process.exit(fl?1:0)})();

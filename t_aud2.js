@@ -30,6 +30,8 @@ r=await p.evaluate(()=>({ob:!!S.onboard,age:myAge(),minor:S.minor}));ok('D exist
 // E. Dolor alto del día en modo simple
 const se=J(F.B);se.ui={simple:true,simpleAsked:1,big:true};const d=new Date(),dd=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');se.dayFb={[dd]:{pain:8,at:Date.now()}};
 ({b,p,errs}=await open(8994,{email:"e@x.cl",state:se,mine:[{email:"kine@x.cl",since:"2026-10-01",rx:[{ex:"fz_silla",name:"",dose:"2×8",note:""}],rxAt:"2026-11-08",id:7,clear:[]}]}));await p.evaluate(()=>{view.evo=null;render()});
-r=await p.evaluate(()=>({warn:document.querySelector('#main').innerText.includes('no sigas con ejercicios hoy'),start:!!document.querySelector('.simple [data-act=sxGo]'),hold:S.train.hold}));
-ok('E con dolor 8/10 hoy, la app impide o frena empezar ejercicios (no solo avisa)',r.warn&&!r.start,r);await b.close();
+/* Ajuste 30-11: la prueba revisaba si existía algún botón; el diseño aprobado deja las filas visibles (para leer cómo se hace) pero
+   tocar una con dolor alto NO abre el ejercicio. Se prueba el freno real: tocar → no entra y explica por qué. */
+r=await p.evaluate(()=>{const t=document.querySelector('#main').innerText,b=document.querySelector('.simple [data-act=sxGo]');if(b)b.click();return{warn:/Marcaste dolor 8 de 10|no sigas con ejercicios hoy/.test(t),abierto:!!view.sx,toast:document.querySelector('#toast').textContent}});
+ok('E con dolor 8/10 hoy, la app frena empezar ejercicios (tocar uno no lo abre y explica por qué), no solo avisa',r.warn&&!r.abierto&&/Marcaste dolor alto hoy/.test(r.toast),r);await b.close();
 srv.close()})();

@@ -44,7 +44,8 @@ const gen=rs=>rs.every(r=>r.title==='Ascenso'&&r.body==='Tienes un recordatorio 
  // ---- Fila 4: 19:00 ----
  // A: diario explícito; B: solo lunes (hoy es viernes); C: lista de días vacía; D: sin días (registro antiguo, «3 veces por semana»). C y D no cuentan.
  // Etapa 1 (1cde904): la lista vacía ya no marca «sin días» (eso lo hace «freq»); el caso «sin días» se representa con una dosis sin frecuencia, que queda por confirmar y no avisa (ver t_rxdias.js).
- const RX=[{ex:'a',dose:'10',days:ALL},{ex:'b',dose:'10',days:[1]},{name:'Elongar isquiotibiales',dose:'3x30 s',days:[]},{ex:'d',dose:'3 veces por semana'}];
+ // Ajuste 30-11 (decisión 30-11, punto 1): solo avisa lo confirmado; A y B pasan a tener «freq» confirmada; C y D siguen sin confirmar (no avisan).
+ const RX=[{ex:'a',dose:'10',days:ALL,freq:{k:'daily',n:1}},{ex:'b',dose:'10',days:[1],freq:{k:'days',d:[1],n:1}},{name:'Elongar isquiotibiales',dose:'3x30 s',days:[]},{ex:'d',dose:'3 veces por semana'}];
  for(const [lbl,done,tr,at,exp,rx] of [['1 pendiente con días (A diario sin hacer; B no toca hoy; C y D sin días no cuentan)',{},{},'19:00',1],['A hecho; solo quedan C y D sin días',{a:1},{},'19:00',0],['pauta solo con ejercicios sin días asignados',{},{},'19:00',0,[{ex:'d',dose:'3 veces por semana'},{name:'Caminar',dose:'2×10'}]],['plan en pausa con pendientes',{},{hold:{kind:'sintomas',sid:'s1'},sessions:[{id:'s1',alert:true,pain:1,date:'2026-11-27'}]},'19:00',0],['18:59, antes de la hora',{},{},'18:59',0]]){
   const db=await mk();const d=base([],tr);d.rxDone={'2026-11-27':done};const u=await user(db,'Rosa',d);await db.query("insert into public.shares(patient_id,pro_email,rx) values($1,'kine@prueba.cl',$2)",[u,JSON.stringify(rx||RX)]);
   const r=(await due(db,T(at))).filter(x=>x.kind==='rx');ok(`Fila 4 (19:00): ${lbl} → ${exp?'se envía':'no se envía'}`,r.length===exp&&gen(r),r);
