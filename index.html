@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-HZag3NuxB992C7ImulRf2eGVZFJ1LMrlXNjGehP4Kco=' 'sha256-58rgIriI/4hR42ARECES5xNfdzwvt6AGMGjEymiTrHo=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-x6Jjqo12cp5KPEwhwsD15s6v7TK37973w38eJjFjN10='; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-z8vXIsCfzV3hMPoXagYpKuF7+dRtV5FUESv6F3g/yjc=' 'sha256-58rgIriI/4hR42ARECES5xNfdzwvt6AGMGjEymiTrHo=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-x6Jjqo12cp5KPEwhwsD15s6v7TK37973w38eJjFjN10='; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b0f17">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1474,12 +1474,12 @@ function rxWeekStart(d){return addDays(d,-((rxDow(d)+6)%7))}
 function rxWeekN(k,d){d=d||today();let c=0;for(let x=rxWeekStart(d);x<=d;x=addDays(x,1))if(rxIsDone(k,x))c++;return c}
 function rxLastDone(k,within){for(let i=1;i<=within;i++){const x=addDays(today(),-i);if(rxIsDone(k,x))return x}return null}
 /* Etiqueta corta para la fila del ejercicio (Mi día, modo simple). Vacía si es diario de una vez o le toca hoy por día fijo. */
-function rxTag(it){const f=rxFreq(it),k=rxKey(it);
- if(f.k==="daily")return f.n>1?`${f.n} veces al día`:"";
- if(f.k==="days")return f.n>1?`${f.n} veces al día`:"";
- if(f.k==="week"){const w=rxWeekN(k),t=f.max?`${f.n} a ${f.max}`:f.n;return`${rxFreqTxt(it)} · esta semana: ${w} de ${t}`}
- if(f.k==="alt")return"Día por medio"+(!rxIsDone(k)&&rxLastDone(k,1)?" · lo hiciste ayer: hoy descansa":"");
- if(f.k==="every"){const l=rxLastDone(k,f.e-1);return`Cada ${f.e} días`+(!rxIsDone(k)&&l?` · próxima vez: ${fmtDate(addDays(l,f.e))}`:"")}
+function rxTag(it){const f=rxFreq(it),k=rxKey(it),tx=f.src==="texto";/* si la frecuencia ya está escrita en la dosis, no se repite */
+ if(f.k==="daily"||f.k==="days")return f.n>1&&!tx?`${f.n} veces al día`:"";
+ if(f.k==="week"){const w=rxWeekN(k),t=f.max?`${f.n} a ${f.max}`:f.n;return(tx?"Sin días fijos":rxFreqTxt(it))+` · esta semana: ${w} de ${t}`}
+ if(f.k==="alt"){const r=!rxIsDone(k)&&rxLastDone(k,1);return tx?(r?"Lo hiciste ayer: hoy descansa":""):"Día por medio"+(r?" · lo hiciste ayer: hoy descansa":"")}
+ if(f.k==="every"){const l=rxLastDone(k,f.e-1),nx=!rxIsDone(k)&&l?`próxima vez: ${fmtDate(addDays(l,f.e))}`:"";return tx?(nx?nx.charAt(0).toUpperCase()+nx.slice(1):""):`Cada ${f.e} días`+(nx?" · "+nx:"")}
+ if(f.k==="custom"&&tx)return"";
  return rxFreqTxt(it)}
 function rxCanMark(it){return rxFreq(it).k!=="susp"}
 function rxPendBox(its,style){const P=its.filter(rxReview);return P.length?`<div class="banner warn" id="rxPorConfirmar" style="${style||"margin:8px 0 0"}"><b>Frecuencia por confirmar</b>${P.length<its.length?` <span class="small">(${P.map(it=>esc(rxName(it))).join(", ")})</span>`:""}<br>Sigue las indicaciones que te entregó tu kinesiólogo. Si no recuerdas con qué frecuencia debes realizar este ejercicio, consulta antes de hacerlo.</div>`:""}
@@ -1660,7 +1660,7 @@ setTimeout(()=>{A.rxShow=e=>{view.rx=view.rx===e.dataset.k?null:e.dataset.k;rend
  A.rxDaysAll=e=>{const v=String(e.dataset.v||""),[k,a]=v.split(":");const mk=()=>k==="days"?{k,d:a.split(",").map(Number),n:1}:k==="week"?{k,n:+a,max:0}:k==="daily"?{k,n:1}:{k};(SH.rxDraft||[]).forEach(it=>{rxFqPrep(it);it.freq=mk();delete it._sug});render();toast("Frecuencia aplicada a toda la pauta. Ajusta cada ejercicio si hace falta.")};
  A.rxAdd=()=>{if(SH.rxDraft&&SH.rxDraft.length<12){SH.rxDraft.push({ex:"",name:"",dose:"",note:""});render()}};
  A.rxDel=e=>{if(SH.rxDraft){SH.rxDraft.splice(+e.dataset.i,1);render()}};
- A.rxSave=async e=>{const items=(SH.rxDraft||[]).map(it=>{const o={ex:it.ex||"",name:(it.name||"").trim(),dose:(it.dose||"").trim(),note:(it.note||"").trim()},pg=LIB[o.ex]&&LIB[o.ex].prog;if(pg){let c=String(it.c0==null?"":it.c0).trim();if(pg.unit==="kg"&&c!==""){c=Math.round(parseFloat(c.replace(",","."))*2)/2;c=c>=0&&c<=300?String(c):"bad"}if(c)o.c0=c.slice(0,20);if(it.lock)o.lock=true}const fq=rxFreqOk(it.freq);if(fq){o.freq=fq;if(fq.k==="days")o.days=fq.d.slice()}else o.freq=null;return o});{const bad=items.filter(o=>!o.freq||(o.freq.k==="custom"&&o.freq.t.length<3));if(bad.length)return toast(`Falta confirmar la frecuencia de ${bad.length===1?"1 ejercicio":bad.length+" ejercicios"}: ${bad.map(o=>rxName(o)||"sin nombre").join(", ")}.`)}if(items.some(it=>it.c0==="bad"))return toast("Escribe la carga inicial en kilos, entre 0 y 300.");if(items.some(it=>!it.ex&&it.name.length<3))return toast("Escribe el nombre de cada ejercicio propio.");if(items.some(it=>it.dose.length<2))return toast("Escribe la dosis de cada ejercicio: series, repeticiones o tiempo.");if(items.some(it=>LIB[it.ex]&&LIB[it.ex].load&&it.note.length<5))return toast("Indica la carga autorizada en los ejercicios de marcha con ayuda.");const{data,error}=await sb.rpc("pro_assign",{p_share:+e.dataset.id,p_items:items});if(error)return toast("No se pudo guardar. Revisa tu conexión.");if(data&&data.ok===false)return toast(data.msg);SH.rxFor=null;SH.rxDraft=null;await loadShares();render();toast("Indicaciones guardadas")}},0);
+ A.rxSave=async e=>{const items=(SH.rxDraft||[]).map(it=>{const o={ex:it.ex||"",name:(it.name||"").trim(),dose:(it.dose||"").trim(),note:(it.note||"").trim()},pg=LIB[o.ex]&&LIB[o.ex].prog;if(pg){let c=String(it.c0==null?"":it.c0).trim();if(pg.unit==="kg"&&c!==""){c=Math.round(parseFloat(c.replace(",","."))*2)/2;c=c>=0&&c<=300?String(c):"bad"}if(c)o.c0=c.slice(0,20);if(it.lock)o.lock=true}const fq=rxFreqOk(it.freq);if(fq){o.freq=fq;if(fq.k==="days")o.days=fq.d.slice();else if(fq.k==="daily")o.days=[0,1,2,3,4,5,6]}else o.freq=null;return o});{const bad=items.filter(o=>!o.freq||(o.freq.k==="custom"&&o.freq.t.length<3));if(bad.length)return toast(`Falta confirmar la frecuencia de ${bad.length===1?"1 ejercicio":bad.length+" ejercicios"}: ${bad.map(o=>rxName(o)||"sin nombre").join(", ")}.`)}if(items.some(it=>it.c0==="bad"))return toast("Escribe la carga inicial en kilos, entre 0 y 300.");if(items.some(it=>!it.ex&&it.name.length<3))return toast("Escribe el nombre de cada ejercicio propio.");if(items.some(it=>it.dose.length<2))return toast("Escribe la dosis de cada ejercicio: series, repeticiones o tiempo.");if(items.some(it=>LIB[it.ex]&&LIB[it.ex].load&&it.note.length<5))return toast("Indica la carga autorizada en los ejercicios de marcha con ayuda.");const{data,error}=await sb.rpc("pro_assign",{p_share:+e.dataset.id,p_items:items});if(error)return toast("No se pudo guardar. Revisa tu conexión.");if(data&&data.ok===false)return toast(data.msg);SH.rxFor=null;SH.rxDraft=null;await loadShares();render();toast("Indicaciones guardadas")}},0);
 
 /* ===== Comentarios de usuarios ===== */
 const FB7=["¿Qué fue lo primero que no entendiste?","¿Qué día dejaste de abrirla, y por qué?","¿Hiciste algún ejercicio? ¿Cuál te costó entender?","¿Los avisos te ayudaron o te molestaron?","¿Pagarías $9.990 al mes por esto? Si no, ¿cuánto pagarías?"];
