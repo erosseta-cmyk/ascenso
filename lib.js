@@ -11,4 +11,6 @@ async function open(port,{email,state,mine,rv,pro,adm,ct,member,width=390,path='
  await p.goto(`http://localhost:${port}/${path}`);await p.waitForTimeout(1500);return{b,p,errs}}
 const RETIRADOS=[/menor detectado por la fecha/,/F03 pasa a la autorización del adulto/,/edad 15 entra \(con autorización pendiente\)/,/15 años queda pendiente del adulto/,/adulto ve «Autorizar a un menor de edad»/,/#14 Familia con las tres acciones/];
 let fails=0;function ok(n,c,extra){if(!c&&RETIRADOS.some(r=>r.test(n))){console.log('RETIRADO (L1 solo adultos) '+n);return}console.log((c?'OK   ':'FAIL ')+n+(c||extra===undefined?'':' :: '+JSON.stringify(extra).slice(0,400)));if(!c)fails++}
+// Código de salida: 1 si alguna comprobación falló (para la evidencia por archivo).
+process.on('exit',c=>{if(fails&&!c)process.exitCode=1});
 module.exports={serve,open,ok,get fails(){return fails}};

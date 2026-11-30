@@ -28,14 +28,16 @@ await p.evaluate(()=>{tab='entreno';render()});await p.waitForTimeout(300);t=awa
 await p.evaluate(()=>{tab='evolucion';render()});await p.waitForTimeout(300);t=await p.innerText('#main');ok('B Evolución sin "Nivel N"',!/Nivel \d/.test(t)&&t.includes('Por descubrir'),t.slice(0,400));
 await p.evaluate(()=>{window.progression=()=>({state:"keep",n:1});window.stepReady=()=>true;tab='dia';render()});await p.waitForTimeout(300);t=await p.innerText('#main');ok('B tarjeta subir escalón',t.includes('Subir un escalón')||/Aplicar aumento desde (hoy|mi próxima sesión de fuerza)/.test(t),t.slice(0,300));/* texto aprobado en la ronda B2/B3 */
 ok('B sin errores',!errs.length,errs);await b.close();
-// A: usuario nuevo sin edad
+// A: usuario nuevo
+// Ajuste 30-11 (explicación del TimeoutError): el escenario A probaba la pregunta opcional «¿Cuál es tu rango de edad?» con «Ahora no».
+// Desde Ola 1 la fecha de nacimiento es obligatoria («Completa tus datos»): con fecha no se pregunta el rango, y sin fecha se pide la fecha.
+// El botón «Ahora no» ya no aparece en ningún camino; el clic esperaba 30 s, la prueba se caía (TimeoutError) y las 4 comprobaciones
+// siguientes nunca corrían, aunque el resumen decía FAIL=0. Se retiran con su motivo y se prueba el comportamiento actual.
 ({b,p,errs}=await open(port,{email:"a@x.cl",state:F.A}));
-t=await p.evaluate(()=>document.querySelector('#main').textContent);{const known=await p.evaluate(()=>typeof ageKnown==='function'&&ageKnown()!=null);ok('A pregunta edad con Ahora no (Ola 1 B1: sin pregunta si ya hay año de nacimiento)',known?!t.includes('rango de edad'):(t.includes('rango de edad')&&t.includes('Ahora no')));}
+t=await p.innerText('#main');ok('A con fecha de nacimiento: no pregunta el rango de edad',!t.includes('rango de edad'));await b.close();
+({b,p,errs}=await open(port,{email:"a@x.cl",state:(()=>{const s=JSON.parse(JSON.stringify(F.A));delete s.profile.birthY;delete s.profile.birthM;return s})()}));
+t=await p.innerText('#main');ok('A sin fecha de nacimiento: pide año y mes (obligatorios) y no la pregunta antigua de rango de edad',/Año de nacimiento/.test(t)&&/Mes de nacimiento/.test(t)&&!t.includes('rango de edad'),t.slice(0,200));
 await p.screenshot({path:'shots/v43_A_dia.png',fullPage:true});
-await p.click('#main [data-act=ageNo]');await p.waitForTimeout(300);
-ok('A Ahora no la oculta',!(await p.innerText('#main')).includes('rango de edad'));
-await p.reload();await p.waitForTimeout(1500);ok('A no vuelve tras recargar',!(await p.innerText('#main')).includes('rango de edad'));
-const st=await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.state.a@x.cl')).data);ok('A guarda ageNo sin tocar formato',st.v===1&&!!st.ui.ageNo&&!st.profile.ageR,st.ui);
-await p.evaluate(()=>{tab='ajustes';render()});await p.waitForTimeout(200);
+for(const n of ['A Ahora no la oculta','A no vuelve tras recargar','A guarda ageNo sin tocar formato'])console.log('RETIRADO (Ola 1: fecha de nacimiento obligatoria; «Ahora no» sin camino de uso) '+n);
 ok('A sin errores',!errs.length,errs);await b.close();
 console.log('FALLAS',L.fails);srv.close()})();

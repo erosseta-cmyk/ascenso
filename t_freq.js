@@ -8,6 +8,9 @@ const PAUTA=[{ex:'mmii_ext_rodilla',dose:'2×10 por lado, 1 vez al día'},{ex:'f
 const MSG='Sigue las indicaciones que te entregó tu kinesiólogo. Si no recuerdas con qué frecuencia debes realizar este ejercicio, consulta antes de hacerlo.';
 const paciente=(rx,mut)=>{const st=J(F.B);st.rxDone={[Y]:{'c:Equilibrio en un pie':Date.parse(Y+'T12:00:00-03:00')}};st.ui={simpleAsked:true};if(mut)mut(st);return{email:'f.frec@ejemplo.cl',state:st,mine:[{id:7,email:'kine.ficticio@ejemplo.cl',since:'2026-10-01T12:00:00Z',pro_name:'Klgo. Ficticio',rxAt:'2026-11-20',rx:J(rx),clear:[]}],clock:CLK}};
 const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.sOut=false;tab=t;render()},tab||'dia');await p.waitForTimeout(250);return p.innerText('#main')};
+// Ajuste 29-11 (Etapa 1b): «Movilidad de tobillo» es 3 veces al día; con el registro de varias ejecuciones, una sola marca deja 1 de 3
+// (antes contaba como hecho). La secuencia registra las 3 ejecuciones. Y el guardado del editor ahora exige resolver la contradicción
+// entre «todos los días» escrito y Lun · Mié elegido: la prueba verifica el bloqueo y lo resuelve corrigiendo la dosis.
 (async()=>{const srv=await serve(9061);let x,t;
  // ---------- Paciente: Mi día ----------
  x=await open(9061,paciente(PAUTA));t=await txt(x.p);
@@ -20,7 +23,7 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  ok('Personalizada: muestra el texto del kinesiólogo',/Según indicación de tu kinesiólogo: cuando tengas rigidez/.test(t));
  ok('Suspendido: visible, sin botón para marcar',/Suspendido por ahora/.test(t)&&await x.p.evaluate(()=>![...document.querySelectorAll('.rxchk')].some(b=>/Respiración/.test(b.getAttribute('aria-label')))));
  ok('«Cuándo detenerte» y «Llamar al 131» siguen en Entreno',await(async()=>{const e=await txt(x.p,'entreno');await txt(x.p,'dia');return/Cuándo detenerte/.test(e)&&/131/.test(e)})());
- const seq=await x.p.evaluate(async()=>{const name=()=>{const b=document.querySelector('[data-act=rxStart]');return b?b.textContent:''};const o=[name()];for(const k of['mmii_ext_rodilla','c:Movilidad de tobillo']){rxMark(k,true);render()}o.push(name());rxMark('fz_hip_thrust',true);render();o.push(name());return o});
+ const seq=await x.p.evaluate(async()=>{const name=()=>{const b=document.querySelector('[data-act=rxStart]');return b?b.textContent:''};const o=[name()];rxMark('mmii_ext_rodilla',true);for(let q=0;q<3;q++){for(const z in RXTAP)delete RXTAP[z];rxRunAdd('c:Movilidad de tobillo')}render();o.push(name());rxMark('fz_hip_thrust',true);render();o.push(name());return o});
  ok('Invitación: primero lo de hoy; después, como opción («También puedes hacer hoy»), solo lo semanal que falta (nunca lo por confirmar, suspendido, en descanso ni personalizado)',/Empezar: Extensión de rodilla/.test(seq[0])&&/También puedes hacer hoy: Hip thrust/.test(seq[1])&&seq[2]==='',seq);
  t=await txt(x.p);ok('Marcar el semanal suma a la semana y no cambia el contador de hoy',/esta semana: 1 de 3/.test(t)&&/Hiciste todo lo de hoy|2 de 2/.test(t),t.slice(0,250));
  const mk=await x.p.evaluate(()=>{const b=[...document.querySelectorAll('.rxchk')].find(b=>/Elongar/.test(b.getAttribute('aria-label')));if(!b)return'sin botón';b.click();return rxIsDone('c:Elongar isquiotibiales')});
@@ -55,10 +58,14 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  await x.p.selectOption('select.rxFq[data-i="0"]','week');await x.p.waitForTimeout(150);await x.p.fill('input.rxFqN[data-i="0"][data-f="n"]','3');await x.p.dispatchEvent('input.rxFqN[data-i="0"][data-f="n"]','change');await x.p.waitForTimeout(150);
  await x.p.selectOption('select.rxFq[data-i="1"]','days');await x.p.waitForTimeout(150);
  for(const d of [1,3])await x.p.evaluate(d=>document.querySelector(`[data-act=rxDay][data-i="1"][data-d="${d}"]`).click(),d);
- t=await x.p.innerText('#main');ok('Editor: vista previa «Así lo verá el paciente»',/Así lo verá el paciente: Elongar isquiotibiales · 2×10 · 3 veces por semana, sin días fijos/.test(t)&&/Así lo verá el paciente: Caminar · todos los días · Lun · Mié/.test(t),t.match(/Así lo verá[^\n]*/g));
+ t=await x.p.innerText('#main');ok('Editor: avisa la contradicción entre «todos los días» escrito y Lun · Mié elegido',/La dosis escrita indica «Todos los días» y elegiste «Lun · Mié»/.test(t)&&/Corrige la dosis escrita o confirma la frecuencia elegida/.test(t),t.match(/La dosis escrita indica[^\n]*/g));
+ await x.p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await x.p.waitForTimeout(250);
+ ok('Editor: no deja guardar con la contradicción sin resolver y no cambia la dosis por su cuenta',/Resuelve la diferencia entre la dosis escrita y la frecuencia en: Caminar/.test(await x.p.evaluate(()=>document.querySelector('#toast').textContent))&&await x.p.inputValue('input.rxF[data-i="1"][data-f="dose"]')==='todos los días');
+ await x.p.fill('input.rxF[data-i="1"][data-f="dose"]','20 min');await x.p.dispatchEvent('input.rxF[data-i="1"][data-f="dose"]','change');await x.p.waitForTimeout(150);await x.p.evaluate(()=>render());await x.p.waitForTimeout(150);
+ t=await x.p.innerText('#main');ok('Editor: vista previa «Así lo verá el paciente»',/Así lo verá el paciente: Elongar isquiotibiales · 2×10 · 3 veces por semana, sin días fijos/.test(t)&&/Así lo verá el paciente: Caminar · 20 min · Lun · Mié/.test(t),t.match(/Así lo verá[^\n]*/g));
  await x.p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await x.p.waitForTimeout(400);
  const sv=await x.p.evaluate(()=>JSON.parse(localStorage.getItem('stub.pro'))[0].rx.map(r=>({f:r.freq,d:r.days})));
- ok('Guarda la frecuencia confirmada y, para clientes v78, los días explícitos (los 7 en «Todos los días»)',JSON.stringify(sv)===JSON.stringify([{f:{k:'week',n:3,max:0}},{f:{k:'days',d:[1,3],n:1},d:[1,3]},{f:{k:'daily',n:1},d:[0,1,2,3,4,5,6]}]),sv);
+ ok('Guarda la frecuencia confirmada con la fecha desde la que rige (hoy) y, para clientes v78, los días explícitos (los 7 en «Todos los días»)',JSON.stringify(sv)===JSON.stringify([{f:{k:'week',n:3,max:0,since:T}},{f:{k:'days',d:[1,3],n:1,since:T},d:[1,3]},{f:{k:'daily',n:1,since:T},d:[0,1,2,3,4,5,6]}]),sv);
  t=await txt(x.p,'pacientes');ok('Panel: tras confirmar, desaparece el aviso',!/frecuencia por confirmar/i.test(t));
  await x.p.evaluate(()=>document.querySelector('[data-act=rxOpen]').click());await x.p.waitForTimeout(200);
  await x.p.evaluate(()=>document.querySelector('[data-act=rxDaysAll][data-v="alt"]').click());await x.p.waitForTimeout(200);
@@ -66,12 +73,28 @@ const txt=async(p,tab)=>{await p.evaluate(t=>{view.evo=null;S.seenStage=99;view.
  await x.p.selectOption('select.rxFq[data-i="0"]','custom');await x.p.waitForTimeout(150);await x.p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await x.p.waitForTimeout(200);
  ok('Editor: la personalizada exige escribir la indicación',/Falta confirmar la frecuencia de 1 ejercicio/.test(await x.p.evaluate(()=>document.querySelector('#toast').textContent)));
  ok('Sin errores (kinesiólogo)',!x.errs.length,x.errs);
- // ---------- Adherencia versionada (D1) ----------
- const old=fs.readFileSync('/tmp/old76.html','utf8');const g=(s,n)=>{const i=s.indexOf(n);return s.slice(i,s.indexOf('\nfunction ',i+5))};
- const r=await x.p.evaluate(([w0,p0])=>{eval(w0.replace('function ptWeek(','function ptWeekV1(').replace(/rxPerWeek\(/g,'rxPerWeekV1(')+';'+p0.replace('function rxPerWeek(','function rxPerWeekV1(')+';window.ptWeekV1=ptWeekV1');
-  const d=today(),mk=(rx,dn)=>({rx,rxDone:dn});const leg=mk([{ex:'a',dose:'2×10'},{ex:'b',dose:'3 veces por semana'},{ex:'c',dose:'1 vez al día',days:[1,3]}],{[d]:{a:1,b:1}});
-  const nuevo=mk([{ex:'a',dose:'2×10',freq:{k:'week',n:3}},{ex:'b',dose:'10',freq:{k:'susp'}},{ex:'c',dose:'10',freq:{k:'daily',n:2}}],{[d]:{a:1}});
-  return{leg:[ptWeek(leg),ptWeekV1(leg)],nuevo:ptWeek(nuevo)}},[g(old,'function ptWeek('),g(old,'function rxPerWeek(')]);
- ok('Adherencia: pautas anteriores (sin frecuencia confirmada) dan exactamente la misma cifra que antes',JSON.stringify(r.leg[0])===JSON.stringify(r.leg[1]),r.leg);
- ok('Adherencia: con frecuencia confirmada se espera lo indicado (semanal 3 + diaria 7; suspendido no cuenta)',r.nuevo&&r.nuevo.tot===10,r.nuevo);
+ // ---------- Adherencia versionada ----------
+ // Ajuste 29-11 (Etapa 1b): antes esta prueba exigía que una pauta sin frecuencia confirmada diera la misma cifra que el método 1.
+ // La auditoría de las 23:37 pide lo contrario para el cálculo vigente: lo desconocido no penaliza ni se convierte en un % de incumplimiento.
+ // Lo que se conserva intacto es lo histórico: semanas anteriores al 30-11 en el informe siguen con el método 1 (se verifica abajo).
+ const r=await x.p.evaluate(()=>{const d=today(),mk=(rx,dn,run)=>({rx,rxDone:dn,rxRun:run});
+  const leg=mk([{ex:'a',dose:'2×10'},{ex:'b',dose:'3 veces por semana'},{ex:'c',dose:'1 vez al día',days:[1,3]}],{[d]:{a:1,b:1}});
+  const hoy=mk([{ex:'a',dose:'2×10',freq:{k:'week',n:3,since:d}},{ex:'c',dose:'10',freq:{k:'daily',n:2,since:d}}],{[d]:{c:1}},{[d]:{c:[{id:'1',at:1}]}});
+  const pv=[{ex:'a',dose:'3×10'},{ex:'b',dose:'2×10',days:[2,4]}],h={},hd={};for(let i=0;i<40;i++){const z=addDays('2026-11-29',-i);if(i%2){hd[z]={a:1}}}
+  const D=krData({rx:pv,rxDone:hd}),m1=D.weeks.filter(w=>w.start<RXV2&&w.adh!=null&&w.start>=Object.keys(hd).sort()[0]).map(w=>{const days=7;let dn=0,ex=0;for(const x of pv){dn+=krCnt({rxDone:hd},rxKey(x),w.start,days);ex+=Math.max(1,Math.min(days,Math.round(rxPerWeek(x.dose)*days/7)))}return[w.start,w.adh,Math.min(100,Math.round(dn/ex*100))]});
+  return{leg:ptWeek(leg),hoy:ptWeek(hoy),m1}});
+ ok('Adherencia: pauta antigua sin frecuencia confirmada → % «por confirmar» (no se penaliza), y los registros reales se informan',r.leg.pct===null&&r.leg.tot===0&&r.leg.real===2&&r.leg.cats.desconocida===2&&r.leg.cats.identificada===1,r.leg);
+ ok('Adherencia: confirmada HOY → solo se espera desde hoy (2 ejecuciones de la diaria), el semanal espera una semana completa',r.hoy.tot===2&&r.hoy.done===1&&r.hoy.wait===1,r.hoy);
+ ok('Adherencia histórica: semanas anteriores al 30-11 en el informe usan exactamente el método 1 (semanas completas; la primera se recorta desde el primer registro, igual que antes)',r.m1.length>=3&&r.m1.every(([,a,b])=>a===b),r.m1);
+ await x.b.close();
+ // Semana completa después de confirmar (reloj 08-12): semanal 3 + diaria 2×7 = 17; suspendido no cuenta; cambio a mitad de semana; fuera de calendario
+ x=await open(9061,{email:'kine.ficticio@ejemplo.cl',state:J(F.B),pro:[],clock:'2026-12-08T10:00:00-03:00'});
+ const q=await x.p.evaluate(()=>{const d=today(),c={};for(let i=0;i<7;i++)c[addDays(d,-i)]={c:[{id:'x'+i,at:1},{id:'y'+i,at:2}]};
+  const full=ptWeek({rx:[{ex:'a',dose:'2×10',freq:{k:'week',n:3,since:'2026-11-30'}},{ex:'b',dose:'10',freq:{k:'susp',since:'2026-11-30'}},{ex:'c',dose:'10',freq:{k:'daily',n:2,since:'2026-11-30'}}],rxDone:{[d]:{a:1}},rxRun:c});
+  const mid=ptWeek({rx:[{ex:'c',dose:'10',freq:{k:'daily',n:3,since:addDays(d,-2)}}],rxRun:c});
+  const fuera=ptWeek({rx:[{ex:'e',dose:'10',freq:{k:'days',d:[1],n:1,since:'2026-11-30'}}],rxDone:{[d]:{e:1},[addDays(d,-1)]:{e:1}}});
+  return{full,mid,fuera,dow:pdate(d).getDay()}});
+ ok('Adherencia: semana completa con «2 veces al día» cuenta ejecuciones (14) + semanal 3 = 17; suspendido fuera; 15 de 17',q.full.tot===17&&q.full.done===15&&q.full.cats.suspendido===1,q.full);
+ ok('Adherencia: cambio de pauta a mitad de semana (de 2 a 3 veces al día hace 2 días) → solo se esperan 3×3 = 9 desde el cambio',q.mid.tot===9&&q.mid.done===6,q.mid);
+ ok('Adherencia: registro fuera de calendario (días fijos lunes; hecho el lunes y el domingo) → 1 de 1 y 1 fuera de calendario',q.fuera.tot===1&&q.fuera.done===1&&q.fuera.out===1,q);
  await x.b.close();srv.close()})();

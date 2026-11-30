@@ -24,7 +24,8 @@ await p.evaluate(()=>document.querySelector('[data-act=rxOpen]').click());await 
 await p.evaluate(()=>document.querySelector('[data-act=rxDaysAll][data-v="daily"]').click());
 await p.selectOption('select.rxFq[data-i="1"]','susp');await p.waitForTimeout(150);
 await p.evaluate(()=>document.querySelector('[data-act=rxSave]').click());await p.waitForTimeout(400);
-const saved2=await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.pro'))[0].rx.map(x=>({f:x.freq,d:x.days})));ok('Etapa 1: se guarda la frecuencia elegida (todos los días; suspendido)',JSON.stringify(saved2)===JSON.stringify([{f:{k:'daily',n:1},d:[0,1,2,3,4,5,6]},{f:{k:'susp'}}]),saved2);
+const saved2=await p.evaluate(()=>JSON.parse(localStorage.getItem('stub.pro'))[0].rx.map(x=>({f:x.freq,d:x.days})));/* Ajuste 29-11 (Etapa 1b): la frecuencia guarda «since» (desde qué día rige; hoy, al confirmarla) para no esperar ejecuciones anteriores a la indicación. */
+const hoy46=await p.evaluate(()=>today());ok('Etapa 1: se guarda la frecuencia elegida (todos los días; suspendido), con la fecha desde la que rige',JSON.stringify(saved2)===JSON.stringify([{f:{k:'daily',n:1,since:hoy46},d:[0,1,2,3,4,5,6]},{f:{k:'susp',since:hoy46}}]),saved2);
 t=await p.innerText('#main');ok('Etapa 1: el panel separa lo de hoy de lo que tiene otra frecuencia',/1 de 1 ejercicios que le tocan hoy|0 de 1 ejercicios que le tocan hoy/.test(t)&&/1 con otra frecuencia/.test(t),(t.match(/[^\n]*Hoy:[^\n]*/g)||[]).slice(0,3));
 await p.evaluate(()=>document.querySelector('[data-act=rxOpen]').click());await p.waitForTimeout(200);
 const el=await p.$('[data-act=rxDaysAll]');await el.scrollIntoViewIfNeeded();await p.screenshot({path:'shots/v46_editor.png'});

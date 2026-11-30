@@ -22,6 +22,7 @@ const H={
  save_state_v2:({p_data,p_rev})=>{const d=L("stub.state."+em())||{rev:0};const rev=(d.rev||0)+1;W("stub.state."+em(),{data:p_data,rev});return{ok:true,rev}},
  my_membership:()=>L("stub.member")||({active:true,pro:isPro(),is_admin:isPro(),expires_at:isPro()?null:new Date(Date.now()+20*864e5).toISOString(),trial_used:true,server_now:now(),audit:[]}),
  share_mine:()=>L("stub.mine."+em())||[],
+ share_mine_v2:()=>{if(localStorage.getItem("stub.nov2")==="1")throw new Error("Could not find the function public.share_mine_v2 (PGRST202)");return L("stub.mine."+em())||[]},
  share_grant:({p_email})=>{const l=L("stub.mine."+em())||[];if(l.length>=3)return{ok:false,msg:"Máximo 3"};if(!/^kine/.test(p_email))return{ok:false,msg:"Ese correo no corresponde a un profesional registrado en Ascenso."};l.push({email:p_email,since:now()});W("stub.mine."+em(),l);return{ok:true,msg:"Compartiendo con "+p_email}},
  pro_patients:()=>isPro()?(L("stub.pro")||[]):[],
  my_notes:()=>L("stub.mynotes."+em())||[],

@@ -1,3 +1,5 @@
+// Ajuste 29-11 (Etapa 1b): la nota «N ejercicio no es para un día fijo» se reemplazó por la sección «Ejercicios de esta semana» que pediste
+// (Mi día con «Ejercicios de hoy», «de esta semana» y «Frecuencia por confirmar»). Se verifica la sección en su lugar; el conteo de hoy no cambia.
 // Indicación de hoy: Mi día, modo simple y Entreno coinciden (perfiles ficticios de recorrido.js).
 const {serve,open,ok}=require('./lib');const {CASOS}=require('./recorrido');const J=o=>JSON.parse(JSON.stringify(o));
 const abrir=async(id,{w=390,big=0,simple=0,mut,T}={})=>{const cs=CASOS[id],{state,mine}=cs.mk(cs.T);state.ui={big:!!big,simple:!!simple,simpleAsked:true};if(mut)mut(state,mine);return open(9051,{email:'f.'+id+'@ejemplo.cl',state:J(state),mine:mine?J(mine):undefined,width:w,clock:(T||cs.T)+'T10:00:00-03:00'})};
@@ -7,7 +9,7 @@ const samu=async p=>{const t=await ir(p,'entreno');return/Cuándo detenerte/.tes
 // 1. Pauta guardada en v78 (sin «freq»): «1 vez al día» y «todos los días» se leen como diarios; «3 veces por semana»
 //    queda semanal sin días fijos, con su dosis original y «esta semana: x de 3» (Etapa 1, D3 y D5). (c1a)
 x=await abrir('c1a');t=await ir(x.p,'dia');
-ok('Pauta de v78: cuentan los diarios («0 de 2 ejercicios de hoy hechos») y el semanal se avisa aparte',/0 de 2 ejercicios de hoy hechos/.test(t)&&/1 ejercicio no es para un día fijo/.test(t),t.slice(0,300));
+ok('Pauta de v78: cuentan los diarios («0 de 2 ejercicios de hoy hechos») y el semanal va aparte, en «Ejercicios de esta semana»',/0 de 2 ejercicios de hoy hechos/.test(t)&&/Ejercicios de esta semana/.test(t),t.slice(0,300));
 ok('Semanal: se conserva la dosis original «3×8-12, 3 veces por semana» y se muestra «esta semana: 0 de 3»',/3×8-12, 3 veces por semana/.test(t)&&/esta semana: 0 de 3/.test(t));
 ok('Semanal: no hay contador «0 de 3 ejercicios de hoy»',!/0 de 3 ejercicios/.test(t));
 ok('Semanal: el ejercicio se puede marcar',await x.p.evaluate(()=>{const b=[...document.querySelectorAll('.rxchk')].find(b=>/Hip thrust/.test(b.getAttribute('aria-label')));if(!b)return false;b.click();return true})&&await x.p.waitForTimeout(300).then(()=>x.p.evaluate(()=>rxIsDone('fz_hip_thrust'))));
@@ -23,7 +25,7 @@ t=await ir(x.p,'entreno');ok('Todos semanales: Entreno no cuenta pendientes de h
 x=await abrir('c1a',{simple:1,mut:semanales});t=await ir(x.p,'dia');ok('Todos semanales, modo simple: «Tu pauta: 3 ejercicios» y la etiqueta por ejercicio',/Tu pauta: 3 ejercicios/.test(t)&&(t.match(/sin días fijos · esta semana/gi)||[]).length>=3);await x.b.close();
 // 2. Diario explícito, días seleccionados y mezcla (c7, martes)
 x=await abrir('c7');t=await ir(x.p,'dia');
-ok('Mezcla: cuenta solo lo diario (2) y avisa el semanal',/0 de 2 ejercicios de hoy hechos/.test(t)&&/1 ejercicio no es para un día fijo/.test(t),t.slice(0,400));
+ok('Mezcla: cuenta solo lo diario (2) y pone el semanal en «Ejercicios de esta semana»',/0 de 2 ejercicios de hoy hechos/.test(t)&&/Ejercicios de esta semana/.test(t),t.slice(0,400));
 t=await ir(x.p,'entreno');ok('Mezcla: Entreno coincide («0 de 2 que te tocan hoy», 1 con otra frecuencia)',/Hoy marcaste 0 de 2 que te tocan hoy\. 1 con otra frecuencia/.test(t));await x.b.close();
 const solo135=(s,m)=>{m[0].rx=[{ex:'mmii_ext_rodilla',dose:'2×10',days:[1,3,5]}]};
 x=await abrir('c7',{mut:solo135,T:'2026-12-01'});t=await ir(x.p,'dia');ok('Días seleccionados (lun-mié-vie), martes: «Hoy no te tocan ejercicios»',/Hoy no te tocan ejercicios/.test(t)&&/miércoles/.test(t));await x.b.close();
