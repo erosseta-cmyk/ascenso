@@ -1,0 +1,1 @@
+id="obHealth" > Opcional. Autorizo de forma expresa el tratamiento de mis datos de salud para ajustar mi plan. Puedo retirarla cuando quiera. Sin esta autorización los hábitos funcionan igual y el plan de fuerza queda desactivado.

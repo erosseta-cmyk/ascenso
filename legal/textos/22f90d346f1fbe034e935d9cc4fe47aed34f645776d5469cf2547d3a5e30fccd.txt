@@ -1,0 +1,21 @@
+POLÍTICA DE PRIVACIDAD (Ley 19.628 y Ley 21.719)
+
+Responsable: Esteban Rosset, kinesiólogo. Contacto: kinerecupera@gmail.com. Alojamiento: Supabase (cuentas y datos) y GitHub Pages (aplicación); ambos proveedores operan fuera de Chile.
+
+Qué datos tratamos y para qué:
+• Cuenta: tu correo, el nombre que eliges y un identificador. Para darte acceso y escribirte sobre tu cuenta.
+• Actividad: misiones, cumplimiento, puntos y bitácora. Para mostrarte tu progreso.
+• Uso anónimo: contamos por día cuántas veces se usan algunas funciones (por ejemplo, abrir un ejercicio), sin tu nombre, correo ni ningún identificador. Para mejorar la app.
+• Pagos: número de operación y fechas de acceso. Para activar tu membresía.
+• Salud (solo con tu autorización expresa y separada): cuestionario previo, esfuerzo, dolor y síntomas; y, la autorización que registre tu profesional. Para ajustar tu plan de fuerza.
+• Avisos (solo si los activas): identificador de notificaciones de tu dispositivo y tu zona horaria. Para avisarte a la hora de tus misiones.
+• Comentarios (solo si los envías): lo que escribas en «Tu opinión» o en la encuesta de la primera semana, junto a tu correo. Para mejorar la aplicación.
+• Compartir con tu profesional (solo si lo autorizas de forma expresa, y solo con profesionales registrados en Ascenso): el profesional dueño del correo que indiques ve tu cumplimiento, sesiones, esfuerzo, dolor, alertas, cuestionario previo, si usas la versión adaptada y quién autorizó tu avance; y puede indicarte ejercicios, que verás en Entreno. No ve tu bitácora ni tus pagos. Puedes revocarlo cuando quieras en Entreno.
+• Ficha clínica de tu profesional: si un profesional de RECUPERA te indica ejercicios, esa indicación (lista de ejercicios, dosis, fecha) y tu correo se copian a la ficha clínica que RECUPERA lleva de tu atención, alojada en otro proyecto de Supabase (fuera de Chile) y administrada por el mismo responsable. Se rige por la Ley 20.584 y se conserva el tiempo que exige la normativa de fichas clínicas, aunque elimines tu cuenta de Ascenso.
+• Autorizaciones clínicas: si tu profesional autoriza tu plan de fuerza o tu avance, guardamos su correo, la fecha y en qué se basó.
+
+Seguridad: el acceso a tus datos se controla en el servidor; nadie más que tú y los profesionales que autorices los ve. Si ocurre una vulneración que afecte tus datos, te avisaremos por correo y a la autoridad cuando la ley lo exija.
+
+Cuánto tiempo: mientras tengas cuenta. Los datos de salud se borran al retirar la autorización. Cuando eliminas tu cuenta se borra todo, salvo los registros de pago (número de operación, monto y fechas), que se guardan el tiempo que exige la ley tributaria.
+
+Tus derechos: acceso, rectificación, supresión, oposición y portabilidad. Puedes descargar y borrar tus datos desde Ajustes, sin costo, o escribir a kinerecupera@gmail.com.
