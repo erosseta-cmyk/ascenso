@@ -1,6 +1,6 @@
 /* ASCENSO 2B local: shell versionado, instalación fail-closed, actualización sin toma forzada.
  * No se eliminan caches legacy ni de otros scopes; la limpieza será una operación separada. */
-const BUILD="2B-CLAUDE-23-r1", VERSION="v80";
+const BUILD="2B-CLAUDE-23", VERSION="v80";
 const SCOPE=new URL(self.registration.scope);
 const VP='ascenso-2b:'+SCOPE.href+':', V=VP+BUILD;
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','supabase.js','591.supabase.js'];
