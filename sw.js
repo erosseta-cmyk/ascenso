@@ -1,10 +1,10 @@
 /* ASCENSO 2B local: shell versionado, instalación fail-closed, actualización sin toma forzada.
  * No se eliminan caches legacy ni de otros scopes; la limpieza será una operación separada. */
-const BUILD="2B-CLAUDE-23", VERSION="v80";
+const BUILD="2B-CLAUDE-23-r1", VERSION="v80";
 const SCOPE=new URL(self.registration.scope);
 const VP='ascenso-2b:'+SCOPE.href+':', V=VP+BUILD;
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','supabase.js','591.supabase.js'];
-const HASHES={"index.html":"4424e8cecd15a8f20a3cde0aa34ef58bc6bab43bcfc08bfd01d11202b63453f6","manifest.webmanifest":"e191dc424bc47ee21748eeb3a8dfcf29849b10ad115dacccc462d4ed15952ec7","supabase.js":"8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7","591.supabase.js":"9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406","icon-192.png":"e4658efa1441b970b5ecb7369f20c839496e4fe307c1f055ebb15e5b2e9524a6","icon-512.png":"efc4c2eb13c84b2d6ddcb1b2de4e17d8ea48945eb9263aa78e9fa75bbf4f7e74"};
+const HASHES={"index.html":"b87408b5e4ec93ce7ea1aa2524f92071a42b07c45637f62a5c0417389dcf45fd","manifest.webmanifest":"e191dc424bc47ee21748eeb3a8dfcf29849b10ad115dacccc462d4ed15952ec7","supabase.js":"8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7","591.supabase.js":"9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406","icon-192.png":"e4658efa1441b970b5ecb7369f20c839496e4fe307c1f055ebb15e5b2e9524a6","icon-512.png":"efc4c2eb13c84b2d6ddcb1b2de4e17d8ea48945eb9263aa78e9fa75bbf4f7e74"};
 const url=f=>new URL(f,SCOPE).href;
 async function digest(res){const a=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());return [...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function fetchShell(f){
