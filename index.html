@@ -2,9 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-5SB4O65CnT18+m/0MYyQ7LUsU0cNLWAKF0jC9nRSaWg=' 'sha256-EdI6DPbpISzmh3pdEakWLDnR00mkB7D/lDMBvtqPwPw=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-ZnJc8LkN8Lzr8/luw7LmBYVSsu/2mT60QFN1kIRrcgQ='; connect-src 'self' https://gtwqhrmobusntfsqebdc.supabase.co; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-v++wTAFvvXtU4bvweMd761RmoNZJou0XLcut63b9j3I=' 'sha256-EdI6DPbpISzmh3pdEakWLDnR00mkB7D/lDMBvtqPwPw=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-oRjFvypn41URH2d75/GiBzkI82SYVBHXL3Qjflb4Puc=' 'sha256-zqbZiVLE1ZYW1TilPLgBDWeTbuBbT2opocoVRpBiK6o='; connect-src 'self' https://gtwqhrmobusntfsqebdc.supabase.co; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0f17">
+<meta name="theme-color" content="#0A1422">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -287,6 +287,262 @@ body.nomo .lvarr{animation:none}
 @media(prefers-reduced-motion:reduce){.hero-px,.hero-px *,.xpf{animation:none!important;transition:none!important}}
 
 .p13row{overflow-wrap:anywhere;max-width:100%}.p13row .row{flex-wrap:wrap}.p13row label{min-width:0!important;max-width:100%}.p13row input,.p13row select,.p13row textarea{max-width:100%;box-sizing:border-box}.p13row .scroll{overflow-x:auto;max-width:100%}.p13row h3{overflow-wrap:anywhere}
+
+/* ===== v81 · A1 sistema visual C63 (solo apariencia) ===== */
+:root{--bg:#0A1422;--side:#0D1827;--panel:#142338;--panel2:#1D2B42;--line:#35465F;--line2:#7A8CA6;--fg:#F4F7FC;--mute:#BDC8D9;
+  --accent:#FF9B31;--accent-ink:#211306;--ok:#7EE4A4;--bad:#FF9C9C;--cool:#83BCFF;--warn:#FFD166;
+  --display:"Segoe UI",Arial,sans-serif;--body:"Segoe UI",Arial,sans-serif;--r:16px}
+html.light{color-scheme:light;--bg:#F5F7FA;--side:#102039;--panel:#FFFFFF;--panel2:#F1F5F9;--line:#CAD5E2;--line2:#7A8CA3;--fg:#14243A;--mute:#485C73;
+  --accent:#B55405;--accent-ink:#FFFFFF;--ok:#17623C;--bad:#9A2833;--cool:#185CA5;--warn:#8C4B06}
+body{line-height:1.45}
+h1{font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.btn{border-radius:12px}
+html.light .card{box-shadow:0 3px 12px rgba(23,44,66,.06)}
+html.light .xpf{color:#8C4B06;text-shadow:none}
+html.light .srow.ok .sst{color:#FFFFFF}
+:focus-visible{outline:3px solid var(--cool);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* ===== v81 · A2 navegación ===== */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;display:block;overflow:visible;background:var(--panel);border-top:1px solid var(--line);border-bottom:0;padding:0 0 env(safe-area-inset-bottom,0px);-webkit-mask-image:none;mask-image:none;box-shadow:0 -6px 18px rgba(0,0,0,.18)}
+.nbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:860px;margin:0 auto}
+nav.tabs .nb{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:62px;padding:6px 2px;border:0;border-top:3px solid transparent;border-bottom:0;background:none;color:var(--mute);font:600 clamp(11px,3.2vw,14px)/1.1 var(--body);letter-spacing:-.01em;white-space:nowrap;text-align:center;overflow:hidden;cursor:pointer}
+nav.tabs .nb[aria-current="true"]{color:var(--accent);border-top-color:var(--accent)}
+nav.tabs .ni{display:block;width:24px;height:24px;flex:none}
+nav.tabs .ni svg{width:24px;height:24px;display:block}
+.nmenu{display:none;position:absolute;left:0;right:0;bottom:100%;max-height:min(72vh,560px);overflow:auto;background:var(--panel);border-top:1px solid var(--line);padding:8px 12px;box-shadow:0 -10px 24px rgba(0,0,0,.25)}
+nav.tabs.abierto .nmenu{display:block}
+nav.tabs .nm{display:flex;align-items:center;gap:14px;width:100%;min-height:54px;padding:10px 12px;border:0;border-left:4px solid transparent;border-bottom:0;border-radius:10px;background:none;color:var(--fg);font:600 18px var(--body);text-align:left;white-space:normal;cursor:pointer}
+nav.tabs .nm[aria-current="true"]{color:var(--accent);border-left-color:var(--accent);background:var(--panel2)}
+.nmtit{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mute);margin:6px 12px}
+body{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+#alarmBox{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
+.toast{z-index:40}
+/* «Letra grande» agranda toda la página (zoom 1,2). La barra inferior se deja a su tamaño normal para que «Evolución» no se corte a 320 px; los íconos y etiquetas ya cumplen 44 px de toque. */
+html.big nav.tabs .nbar{zoom:.8334}
+@media(min-width:1024px){
+ .wrap{max-width:1280px;display:grid;grid-template-columns:250px minmax(0,1fr);column-gap:28px;align-items:start}
+ .wrap>header.top{grid-column:1/-1}
+ nav.tabs{position:sticky;top:12px;bottom:auto;grid-column:1;grid-row:2/span 2;background:var(--side);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:none}
+ .nbar{display:none}
+ .nmenu{display:block;position:static;max-height:none;overflow:visible;background:none;border:0;box-shadow:none;padding:0}
+ .nmtit{display:none}
+ nav.tabs .nm{font-size:16px;min-height:48px;color:#C9D4E5}
+ nav.tabs .nm[aria-current="true"]{color:#FF9B31;border-left-color:#FF9B31;background:rgba(255,255,255,.07)}
+ .wrap>main,.wrap>footer{grid-column:2}
+ body{padding-bottom:48px}
+ #alarmBox{bottom:12px!important}
+}
+/* ===== fin v81 · A2 ===== */
+
+/* ===== v81 · A3 Inicio ===== */
+.hero81{position:relative;overflow:hidden;border-radius:16px;padding:22px 20px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,155,49,.18),transparent 55%),linear-gradient(135deg,var(--panel2),var(--panel));border:1px solid var(--line)}
+.hero81 h2{font-family:var(--display);font-size:clamp(28px,7vw,40px);line-height:1.08;margin:0 0 8px;font-weight:700}
+.hero81 h2 span{color:var(--accent)}
+.hero81 p{color:var(--mute);margin:0}
+.hero81>*{position:relative;z-index:1}.hero81 .mnt81{position:absolute;right:0;bottom:0;width:100%;height:58px;z-index:0;opacity:.55;pointer-events:none}.hero81{padding-bottom:66px}
+@media(min-width:700px){.hero81{padding-bottom:22px}.hero81 .mnt81{width:min(55%,420px);height:100%}}
+html.light .hero81 .mnt81{opacity:.35}
+.duo81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile81{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--panel);color:var(--fg);border:2px solid var(--accent);border-radius:16px;padding:14px;font:inherit;cursor:pointer;min-height:120px;min-width:0}
+.tile81.tra{border-color:var(--ok)}
+.tile81 b{font-size:clamp(17px,4.6vw,22px);line-height:1.15}
+.tile81 span.sub{color:var(--mute);font-size:14px}
+.tile81 em{font-style:normal;font-weight:700;font-size:14px;color:var(--accent);margin-top:auto}
+.tile81.tra em{color:var(--ok)}
+.tile81 .ni,.acc81 .ni{width:28px;height:28px;color:var(--accent)}.tile81.tra .ni{color:var(--ok)}
+.tile81 .ni svg,.acc81 .ni svg{width:28px;height:28px;display:block}
+.accs81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.acc81{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;background:var(--panel);color:var(--fg);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;cursor:pointer;min-height:96px;min-width:0}
+.acc81 b{font-size:16px}.acc81 span.sub{color:var(--mute);font-size:14px;line-height:1.3}
+.sec81{font-size:20px;margin:6px 0 -4px}
+@media(min-width:700px){.accs81{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:359px){.duo81{grid-template-columns:1fr}}
+/* A4 · «Ver detalle» */
+.vd81l{margin:0}.vd81l .vd81b{margin-left:6px;font-weight:700;min-height:44px;text-decoration:underline;color:var(--accent);background:none;border:0;padding:0 4px;font-size:inherit;cursor:pointer}
+/* ===== fin v81 · A3 ===== */
+
+/* ===== v81 · B1 Administración ===== */
+.kpis81{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:700px){.kpis81{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.kpi81{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-width:0}
+.kpi81 .n{font-size:28px;font-weight:700;line-height:1.1;display:block}
+.kpi81 .t{color:var(--mute);font-size:14px}
+.kpi81.ok .n{color:var(--ok)}.kpi81.warn .n{color:var(--warn)}.kpi81.bad .n{color:var(--bad)}
+.adm81 table{width:100%;border-collapse:collapse;font-size:14px}.adm81 th,.adm81 td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.adm81 .scroll{overflow-x:auto}
+.seg81 li{margin:4px 0}
+/* «Administración.» con letra grande a 320 px se cortaba a mitad de palabra y desbordaba: título algo menor solo con letra grande y pantallas angostas */
+@media(max-width:420px){html.big #main h1{font-size:clamp(24px,8vw,34px)}}
+/* Cuadrículas de v80 con mínimo fijo (240/160 px): con letra grande a 320 px el contenedor queda más angosto que ese mínimo y la página desbordaba 7 px (ya pasaba en v80, en «Mi membresía» y en los formularios de administración). Mínimo acotado al ancho disponible. */
+.grid2{grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.grid3{grid-template-columns:repeat(auto-fill,minmax(min(160px,100%),1fr))}
+/* ===== fin v81 · B1 ===== */
+
+/* ===== v81.1 · C63 fiel (solo apariencia) ===== */
+/* Encabezado */
+header.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand811{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand811 .logo811{width:44px;height:30px;flex:none}
+#appName{font:800 21px/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.brand811 small{display:block;font:700 13px/1.2 var(--body);letter-spacing:.03em;color:var(--fg);text-transform:none;margin-top:3px}
+.bell811{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--fg);display:grid;place-items:center;cursor:pointer}
+.bell811 svg{width:22px;height:22px}
+.dot811{position:absolute;top:8px;right:9px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--panel)}
+@media(min-width:360px) and (max-width:1023px){html:not(.big) .tit811{white-space:nowrap}}
+@media(max-width:1023px){.in811{gap:10px}.esc811{min-height:168px;padding:10px}.big811{min-height:84px;padding:12px 12px 10px}.big811 .sub{font-size:13px}.xp811,.hab811{padding:12px 14px!important}.xbar811{margin:8px 0 6px}.xp811 .small{font-size:13px}.leg811{font-size:13px}}
+@media(max-width:1023px){header.top{justify-content:center;position:relative;min-height:56px}.brand811{margin:0 auto;padding:0 48px}.bell811{position:absolute;right:0;top:6px}.who{text-align:center}.tit811{text-align:center;font-size:clamp(19px,6.1vw,30px)}}
+@media(max-width:1023px){.who #whoName,.who #whoLevel,.who .sep811{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .who{order:3;flex-basis:100%;font-size:12px;color:var(--mute);margin-top:-4px}}
+/* Bienvenida */
+.bv811{position:relative;overflow:hidden;border-radius:22px;padding:26px 18px 20px;text-align:center;background:linear-gradient(180deg,#14304F 0%,var(--panel) 46%,var(--bg) 100%);border:1px solid var(--line)}
+html.light .bv811{background:linear-gradient(180deg,#DCE8F6 0%,#FFFFFF 50%)}
+.bv811 .mnt811{position:absolute;left:0;right:0;top:62px;width:100%;height:120px;opacity:.9;pointer-events:none}
+.bv811>*{position:relative}.bv811 h1{z-index:1;text-shadow:0 2px 10px rgba(10,20,34,.55)}
+html.light .bv811 .mnt811 .m1{fill:#BCD0E8}html.light .bv811 .mnt811 .m3{fill:#D9E6F4}html.light .bv811 h1{text-shadow:0 1px 6px rgba(255,255,255,.9)}
+.bv811 .logo811{width:56px;height:38px}
+.bv811 .bvm{display:inline-flex;align-items:center;gap:8px;font:800 20px var(--display);text-transform:uppercase}
+.bv811 .bvm small{display:block;font:700 12px var(--body);text-transform:none;text-align:left}
+.bv811 h1{font-size:clamp(28px,8vw,40px);margin:96px 0 8px;line-height:1.08}
+.bv811>p{color:var(--mute);margin:0 auto 16px;max-width:30em}
+.bvc811{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px;text-align:left}
+.bvc811 li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px}
+.bvc811 li svg{width:36px;height:36px;color:var(--accent)}.bvc811 li:nth-child(2) svg{color:var(--ok)}.bvc811 li:nth-child(3) svg{color:var(--ok)}
+.bvc811 li div{display:flex;flex-direction:column;align-items:flex-start;gap:3px}
+.bvc811 b{font-size:18px}.bvc811 span{color:var(--mute);font-size:15px;line-height:1.3}
+.bvc811 .pill{justify-self:start;margin:2px 0}
+.bv811 .btn.pri{width:100%;min-height:56px;font-size:19px;font-weight:700;border-radius:16px}
+@media(min-width:700px){.bvc811{grid-template-columns:repeat(3,minmax(0,1fr))}.bvc811 li{grid-template-columns:1fr}.bv811 .btn.pri{max-width:380px}}
+/* Inicio */
+.in811{display:grid;gap:14px}
+.tit811{font-size:clamp(28px,7.4vw,46px);line-height:1.08;margin:2px 0 0}
+.tit811 span{color:var(--accent)}
+.av811{border-radius:14px;padding:12px 14px;background:var(--panel);border:2px solid var(--warn);display:flex;gap:10px;align-items:flex-start}
+.av811.bad{border-color:var(--bad)}.av811 b{display:block}.av811 p{margin:2px 0 0;color:var(--mute);font-size:15px}
+.av811 .btn{margin-top:8px}
+.lay811{display:grid;gap:14px}
+.esc811{position:relative;display:flex;align-items:flex-end;gap:12px;width:100%;min-height:200px;padding:14px;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2A5C8F 0%,#5C93C4 55%,#9CC8E8 100%);cursor:pointer;text-align:left;font:inherit;color:#F4F7FC}
+.esc811 .mnt811{position:absolute;left:0;right:0;bottom:0;top:auto;width:100%;height:58%;opacity:1;pointer-events:none}
+.esc811 .tile811{position:relative;z-index:1;flex:none;width:min(46%,190px);aspect-ratio:1;border-radius:16px;overflow:hidden;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.esc811 .tile811 svg{width:100%;height:100%;display:block}
+.chips811{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:flex-end;justify-content:flex-start;align-self:stretch;gap:8px;min-width:0}
+.chips811 .fn811{margin-top:auto;font:800 15px/1.2 var(--body);text-align:right;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.chip811{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font:800 15px/1 var(--body);background:rgba(10,20,34,.88);color:#F4F7FC;border:1px solid rgba(255,255,255,.25)}
+.chip811.xp{background:#FF9B31;color:#211306;border-color:#FF9B31}
+.chip811 svg{width:16px;height:16px}
+.duo811{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo811.uno{grid-template-columns:1fr}
+.big811{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:14px 14px 12px;border-radius:18px;border:0;cursor:pointer;text-align:left;font:inherit;color:#FFF;min-width:0}
+.big811.ent{background:linear-gradient(135deg,#FF9B31,#E36A12);color:#211306}
+.big811.tra{background:linear-gradient(135deg,#2FBF71,#178A4F);color:#04170C}
+.big811 .ic{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.big811 .ic svg{width:30px;height:30px;flex:none}
+.big811 b{font-size:clamp(17px,4.5vw,21px);line-height:1.12}
+@media(min-width:1024px){.big811 .ic{flex-direction:row;align-items:center;gap:10px}}
+.big811 .sub{font-size:14px;font-weight:700;opacity:.92;line-height:1.25}
+.bang811{position:absolute;top:-7px;right:-7px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#FF5C5C;color:#FFF;font:900 18px/1 var(--body);border:3px solid var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.35)}
+.xp811 h2,.hab811 h2{font-size:18px;margin:0}
+.xp811 .row,.hab811 .row{align-items:center}
+.xbar811{height:14px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;margin:10px 0 8px}
+.xbar811 i{display:block;height:100%;background:linear-gradient(90deg,#FF9B31,#FFB866);border-radius:999px}
+.leg811{display:flex;gap:8px;align-items:flex-start;margin:0;color:var(--mute);font-size:14px;line-height:1.35}
+.leg811 svg{width:18px;height:18px;flex:none;margin-top:1px}
+.hch811{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.hc811{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:var(--fg);font:600 15px var(--body);cursor:pointer}
+.hc811[aria-pressed="true"]{background:rgba(126,228,164,.16);border-color:var(--ok)}
+.hc811 .ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--line2);display:grid;place-items:center;flex:none}
+.hc811[aria-pressed="true"] .ck{background:var(--ok);border-color:var(--ok);color:#04170C}
+.hc811 .ck svg{width:13px;height:13px}
+.hc811[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.mas811{margin-top:8px}
+html.light .chip811{background:rgba(255,255,255,.95);color:#14243A;border-color:#CAD5E2}
+html.light .big811.ent{background:linear-gradient(135deg,#B55405,#8C3F02);color:#FFF}
+html.light .big811.tra{background:linear-gradient(135deg,#17623C,#0F4A2C);color:#FFF}
+html.light .chip811.xp{background:#B55405;color:#FFF;border-color:#B55405}
+html.light .xbar811 i{background:#B55405}
+@media(min-width:1024px){
+ .lay811{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}
+ .lay811 .esc811{grid-row:span 3;min-height:420px}
+ .esc811 .tile811{width:min(52%,300px)}
+ .chips811 .chip811{font-size:17px}
+ .tit811{font-size:44px}}
+@media(max-width:359px){.duo811{grid-template-columns:1fr}.chip811{font-size:13px;padding:6px 9px}}
+.chip811{white-space:nowrap}
+@media(max-width:359px){html .kp811{grid-template-columns:repeat(2,minmax(0,1fr))}.brand811{margin:0 auto 0 0;padding:0 52px 0 0}}
+@media(max-width:419px){html.big .kp811{grid-template-columns:repeat(2,minmax(0,1fr))}html.big .brand811{margin:0 auto 0 0;padding:0 52px 0 0}html .ad811 .kb811{grid-template-columns:1fr}.kb811 .k svg{width:26px;height:26px}.ad811 h1{font-size:30px}}
+.kb811 .k>div{min-width:0}.kb811 .k span{overflow-wrap:anywhere}
+/* Pauta de hoy al comienzo de «Mi tratamiento» */
+.hoy811{margin-bottom:4px}
+/* Profesional */
+.pp811 h1{margin:0}
+.kp811{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.kp811 .k{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 10px;min-width:0;display:flex;flex-direction:column}
+.kp811 .k b{font-size:22px;line-height:1.1}.kp811 .k span{font-size:12px;color:var(--mute);line-height:1.2}
+.kp811 .k.bad b{color:var(--bad)}.kp811 .k.warn b{color:var(--warn)}.kp811 .k.ok b{color:var(--ok)}
+.ppa811{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.ppa811 h2{font-size:17px;margin:0;display:flex;align-items:center;gap:8px}
+.ppa811 h2 svg,.av811>svg{width:22px;height:22px;flex:none;color:var(--warn)}
+.ppa811>summary{cursor:pointer;list-style:none;min-height:40px;display:flex;align-items:center}
+.ppa811>summary::-webkit-details-marker{display:none}
+.ppa811 .cnt{margin-left:auto;font-size:14px;color:var(--mute)}.ppa811 .cnt.bad{color:var(--bad);font-weight:700}
+.p13h>b{flex:1 1 auto!important}.ppl811 .p13h .pill{font-size:12px;padding:2px 8px}
+.ppa811 .banner{margin:6px 0 0!important}
+.ppa811 .vacio{color:var(--mute);font-size:14px;margin:0}
+.ppr811>summary{cursor:pointer;font-weight:700;padding:6px 0;min-height:44px;display:flex;align-items:center}
+.ppl811>h2{font-size:18px;margin:0 0 6px}
+.av811i{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--body);background:var(--panel2);border:1px solid var(--line2);color:var(--fg)}
+.p13row{border-radius:14px}
+.p13row.open{border-color:var(--accent)!important;box-shadow:0 0 0 1px var(--accent) inset}
+.p13h .meta811{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;color:var(--mute);font-size:13px;line-height:1.3;padding-left:46px}
+.p13h .meta811 b{color:var(--fg)}
+.mf811>summary{cursor:pointer;display:inline-flex;align-items:center;min-height:40px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-weight:700;font-size:14px;margin-top:6px}
+.mf811[open]>summary{border-color:var(--accent)}
+.mf811 .row{margin-top:6px}
+.pj811{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pj811 .btn{min-height:36px;padding:4px 12px;font-size:14px}
+.ppf811{color:var(--mute);border:1px dashed var(--line2);border-radius:16px;padding:22px;text-align:center}
+@media(max-width:259px){.brand811,html.big .brand811{margin:0 auto 0 0;padding:0 46px 0 0;gap:6px}.brand811 .logo811{width:32px;height:22px}#appName{font-size:17px}.pph811 h1{font-size:22px!important}}
+@media(max-width:1023px){.in811,.lay811,.ad811,.ag811{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1023px){.pp811{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.pp811>*{min-width:0}.pph811 .eyebrow{display:none}.pph811 h1{font-size:26px!important}.kp811{gap:6px}.kp811 .k{padding:6px 8px}.kp811 .k b{font-size:18px}.kp811 .k span{font-size:11px}.ppa811{padding:4px 10px}.ppa811>summary{min-height:40px}.ppl811>h2{font-size:16px;margin:0 0 4px}#p13Panel .btn{min-height:40px;padding:4px 11px;font-size:14px}#p13Panel [role=group]{gap:5px!important}#p13Estado{font-size:12px!important;margin-top:4px!important}.mf811>summary{min-height:40px;margin-top:4px}.pp811 .mute.desc811{display:none}#p13Panel{padding:8px 10px!important}#p13Panel .lq811{font-size:0;gap:0}#p13Panel .lq811 input{font-size:16px}.pph811 h1{font-size:30px}}
+@media(min-width:1440px){.wrap{max-width:1480px}}
+@media(min-width:1024px){#p13Panel .btn{min-height:38px;padding:5px 11px;font-size:14px}.ppa811>summary{pointer-events:none}}
+@media(min-width:1024px){
+ .pp811{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+ .pp811>.pph811,.pp811>.kp811{grid-column:1/-1}
+ .pp811 .ppm811{grid-column:2;grid-row:3;display:grid;gap:12px}
+ .pp811 .ppl811{grid-column:1;grid-row:3/span 2}
+ .pp811 .ppd811{grid-column:2}
+ .kp811 .k{padding:12px 14px}.kp811 .k b{font-size:30px}.kp811 .k span{font-size:14px}
+ #p13Panel .mf811>summary{display:none}
+}
+@media(min-width:1280px){
+ .pp811{grid-template-columns:330px 300px minmax(0,1fr)}
+ .pp811 .ppm811{grid-column:2;grid-row:3/span 2}
+ .pp811 .ppd811{grid-column:3;grid-row:3/span 2}
+}
+.ppd811 .p13row{margin:0!important}
+/* Administración */
+.ad811{display:grid;gap:14px}
+.ad811 .kb811{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kb811 .k{display:flex;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.kb811 .k svg{width:34px;height:34px;flex:none;color:var(--accent);padding:8px;border-radius:12px;background:rgba(255,155,49,.13);box-sizing:content-box}
+.kb811 .k b{display:block;font-size:28px;line-height:1.05}.kb811 .k span{color:var(--mute);font-size:14px;line-height:1.2}
+.kb811 .k.ok b{color:var(--ok)}.kb811 .k.warn b{color:var(--warn)}.kb811 .k.bad b{color:var(--bad)}
+.ks811{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.ks811 span{border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;color:var(--mute)}.ks811 b{color:var(--fg)}
+.ag811{display:grid;gap:14px}
+.ac811{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+.ac811 .hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}.ac811 .hd svg{width:28px;height:28px;color:var(--accent);flex:none}
+.ac811 h3{margin:0;font-size:18px}.ac811 .hd p{margin:0;color:var(--mute);font-size:13px}
+.ac811 table{width:100%;border-collapse:collapse;font-size:14px}.ac811 th,.ac811 td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.ac811 th{color:var(--mute);font-weight:600}.ac811 .scroll{overflow-x:auto}
+.st811{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid currentColor}
+.st811.activo{color:var(--ok)}.st811.porvencer{color:var(--warn)}.st811.vencido{color:var(--bad)}.st811.susp{color:var(--bad)}.st811.sin{color:var(--mute)}
+.sg811{list-style:none;padding:0;margin:0;display:grid;gap:8px}.sg811 li{display:grid;grid-template-columns:22px 1fr;gap:8px;font-size:14px;line-height:1.35}
+.sg811 svg{width:20px;height:20px;color:var(--ok)}
+@media(min-width:700px){.ad811 .kb811{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1024px){.ag811{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.ag811 .ancho{grid-column:1/-1}}
+.sr-only811{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* ===== fin v81.1 ===== */
+/* ===== fin v81 · A1 ===== */
 </style>
 <script src="supabase.js"></script>
 <style>
@@ -312,12 +568,12 @@ body:has(#guiaSimple) .top,body:has(#guiaSimple) #tabs{display:none!important}
 <a class="skip-main" href="#main">Ir al contenido principal</a>
 <div class="wrap">
   <header class="top">
-    <div class="brand"><div class="mark" aria-hidden="true"><i></i></div><div><b id="appName"></b><small>De tu comienzo a tu cumbre</small></div></div>
-    <div class="who"><b id="whoName"></b><span id="whoLevel"></span> · <span id="syncState" role="status" aria-live="polite" aria-atomic="true">guardando en este dispositivo</span></div>
+    <div class="brand brand811"><svg class="logo811" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><path d="M2 30 L17 9 L24 18 L31 6 L46 30" fill="none" stroke="#FF9B31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><div><b id="appName"></b><small>× RECUPERA</small></div></div>
+    <div class="who"><b id="whoName"></b><span id="whoLevel"></span><span class="sep811" aria-hidden="true"> · </span><span id="syncState" role="status" aria-live="polite" aria-atomic="true">guardando en este dispositivo</span></div><button type="button" class="bell811" id="bell811" data-act="bell811" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20a2 2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="dot811" aria-hidden="true"></span></button>
   </header>
   <nav class="tabs" id="tabs" aria-label="Secciones"></nav>
   <main id="main" class="stack" tabindex="-1"></main>
-  <footer><button class="link" data-act="legal" data-k="terms">Términos</button><button class="link" data-act="legal" data-k="privacy">Privacidad</button><button class="link" data-act="legal" data-k="health">Aviso de salud</button><span class="small mute" style="margin-left:auto">v80</span></footer>
+  <footer><button class="link" data-act="legal" data-k="terms">Términos</button><button class="link" data-act="legal" data-k="privacy">Privacidad</button><button class="link" data-act="legal" data-k="health">Aviso de salud</button><span class="small mute" style="margin-left:auto">v81</span></footer>
 </div>
 <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <div id="alarmBox" class="card" role="alertdialog" aria-label="Aviso de misión" hidden style="position:fixed;left:12px;right:12px;bottom:12px;z-index:70;max-width:520px;margin:0 auto;border-color:var(--accent);box-shadow:0 12px 40px rgba(0,0,0,.6)"></div>
@@ -328,14 +584,14 @@ body:has(#guiaSimple) .top,body:has(#guiaSimple) #tabs{display:none!important}
 /* ===== Entorno (auditoría c324d98, H1): TODO lo que distingue producción de ensayo está aquí. La versión de ensayo se GENERA con
    tools/build_env.py ensayo (nunca a mano) y tools/check_env.py rechaza cualquier referencia de producción dentro de ella. ===== */
 const ENV={"name":"produccion","sbUrl":"https://gtwqhrmobusntfsqebdc.supabase.co","sbKey":"sb_publishable_xy9LFEYQ_GqvJug-TtW9ow_Fpdh8JWu","ls":"ascenso","push":true,"label":""};
-if(!["erosseta-cmyk.github.io","localhost","127.0.0.1","[::1]"].includes(location.hostname)){document.body.textContent="Ascenso v80: esta copia solo funciona en la dirección oficial de la app.";throw new Error("host no autorizado")}
+if(!["erosseta-cmyk.github.io","localhost","127.0.0.1","[::1]"].includes(location.hostname)){document.body.textContent="Ascenso v81: esta copia solo funciona en la dirección oficial de la app.";throw new Error("host no autorizado")}
 const SB_URL=ENV.sbUrl,SB_KEY=ENV.sbKey,LSP=ENV.ls;
 /* Identificación visual del entorno de ensayo: franja fija, título y color del navegador distintos. */
 if(ENV.name!=="produccion"){const mk=()=>{if(document.getElementById("envBand"))return;document.title="[ENSAYO] "+document.title;const st=document.createElement("style");st.textContent="#envBand{position:sticky;top:0;z-index:9999;background:#7c2d12;color:#fff;font:700 15px/1.3 system-ui,sans-serif;text-align:center;padding:8px 10px;letter-spacing:.02em}";document.head.appendChild(st);const b=document.createElement("div");b.id="envBand";b.setAttribute("role","note");b.textContent="ENSAYO · datos ficticios · no es la app de pacientes"+(ENV.label?" · "+ENV.label:"");document.body.prepend(b);const tc=document.querySelector('meta[name="theme-color"]');if(tc)tc.setAttribute("content","#7c2d12")};if(document.body)mk();else document.addEventListener("DOMContentLoaded",mk)}
 let PAY={busy:false},CT=null;
 const CFG={name:"Ascenso",clinic:{name:"RECUPERA · Kinesiología a domicilio",web:"kinerecupera.cl",wa:"+56 9 2724 8301"},price:9990,periodDays:30,trialDays:14,payUrl:"https://mpago.la/32LqSEt",consentVersion:"2026-11-09-v4",kines:{recupera:{name:"Klgo. Esteban Rosset",org:"RECUPERA",email:"kinerecupera@gmail.com"}}};
 try{const q=new URLSearchParams(location.search),k=q.get("k");if(k){if(CFG.kines[k])localStorage.setItem(LSP+".inv",k);q.delete("k");const r=q.toString();history.replaceState(null,"",location.pathname+(r?"?"+r:"")+location.hash)}}catch(e){}
-const TABS=[["dia","Mi día"],["misiones","Misiones"],["entreno","Entreno"],["evolucion","Evolución"],["progreso","Progreso"],["bitacora","Bitácora"],["planes","Planes"],["ajustes","Ajustes"]];
+const TABS=[["dia","Mi día"],["misiones","Misiones"],["entreno","Entreno"],["pauta","Pauta"],["evolucion","Evolución"],["progreso","Progreso"],["bitacora","Bitácora"],["planes","Planes"],["ajustes","Ajustes"]];
 const CATS=["Cuerpo","Alimentación","Mente","Vida","Descanso"];
 const DOW=["dom","lun","mar","mié","jue","vie","sáb"], BYDAY=["SU","MO","TU","WE","TH","FR","SA"];
 const CATALOG=[["Tomar 2 vasos de agua al despertar","Cuerpo",20,"07:00"],["Caminar 10 minutos","Cuerpo",40,"08:00"],["Elongar 5 minutos","Cuerpo",20,"07:30"],["Subir escaleras en vez de ascensor","Cuerpo",20,""],["Pausa activa de 3 minutos","Cuerpo",20,"16:00"],["Leer 30 minutos","Mente",40,"21:00"],["Estudiar 25 minutos","Mente",60,"19:00"],["Respirar profundo 2 minutos","Mente",20,"12:00"],["Escribir 3 líneas en la bitácora","Mente",20,"22:00"],["Aprender algo nuevo 15 minutos","Mente",40,""],["Hacer mi rutina de Ascenso","Cuerpo",60,"18:00"],["La mitad del plato con verduras","Alimentación",20,"13:30"],["Agua en vez de bebida azucarada","Alimentación",20,""],["Comer una fruta","Alimentación",20,"11:00"],["Almorzar sin pantallas","Alimentación",20,"13:30"],["Cenar liviano, al menos 2 horas antes de dormir","Alimentación",20,"20:00"],["Planificar el día","Vida",20,"08:30"],["Hacer la cama","Vida",20,"07:15"],["Ordenar 10 minutos de la casa","Vida",40,"19:30"],["Preparar la ropa de mañana","Vida",20,"22:15"],["Llamar o escribir a alguien querido","Vida",20,""],["Revisar gastos del día","Vida",20,"21:30"],["Dejar el celular 30 min antes de dormir","Descanso",40,"22:30"],["Acostarse a la hora definida","Descanso",40,"23:00"],["Siesta o descanso de 15 minutos","Descanso",20,"15:00"]];
@@ -423,7 +679,7 @@ let REV=null;
  * Una divergencia exige conciliación autorizada; no se rebasea ni borra automáticamente.
  * No equivale a una solución de supresión o concurrencia en servidor. */
 let syncOwner=null,syncDiskError=false,syncHoldMemory=null;
-function resetSyncRun(){reset15();clearTimeout(saveT);saveT=null;syncOwner=null;saving=false;syncDiskError=false;syncHoldMemory=null;syncReviewOwner=null}
+function resetSyncRun(){if(typeof reset15==="function")reset15();else window.__reset15Pend=true;clearTimeout(saveT);saveT=null;syncOwner=null;saving=false;syncDiskError=false;syncHoldMemory=null;syncReviewOwner=null}
 function syncHeld(){const f=accountFence();if(!f)return false;if(syncHoldMemory?.ls===f.ls)return true;try{return localStorage.getItem(f.ls+'.syncHold')!==null}catch(_){syncDiskError=true;return true}}
 function syncHold(reason){const f=accountFence();if(!f)return false;dirty=true;syncHoldMemory={ls:f.ls,reason};try{localStorage.setItem(f.ls+'.syncHold',reason)}catch(_){syncDiskError=true}cache();setSync('conciliación pendiente: no se reenviarán registros automáticamente');return false}
 function cache(){
@@ -484,7 +740,7 @@ function savePend(){let p=dirty||saving||syncDiskError||syncHeld();try{p=p||loca
 function saveOff(){return savePend()&&/^sin conexión/.test(SYNC)}
 function saveTxt(){if(syncDiskError)return "No se pudo verificar el guardado en este teléfono. No cierres; solicita ayuda.";if(syncHeld())return "Tu cuenta no ha confirmado estos cambios. No borres la aplicación ni sus datos. El envío está detenido. Consulta a tu kinesiólogo.";if(session&&REV===null&&!savePend())return "Aún no hay un guardado confirmado en tu cuenta.";return saveOff()?"El guardado en tu cuenta está pendiente. No borres los datos de este dispositivo. Comprueba tu conexión.":savePend()?"Guardando en tu cuenta…":"✓ Guardado en tu cuenta."}
 function saveLine(st){return`<p class="savest small${saveOff()?" off":""}" role="status" style="${st||"margin:6px 0 0"}">${saveTxt()}</p>`}
-const APPV="v80", APP_BUILD="2B-CLAUDE-23";
+const APPV="v81", APP_BUILD="V81-1";
 function save(){S.updatedAt=Date.now();S.appV=APPV;if(!S.pauseLogSince)S.pauseLogSince=today();if(session)dirty=true;const stored=cache();if(session){if(!stored){setSync("almacenamiento local no confirmado; no se envió");return}setSync("guardando…");clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 function mergeState(Lc,R){const o=JSON.parse(JSON.stringify(Lc));
  if(R.minor&&R.minor.state==="pending"&&R.onboard&&R.onboard.health===false&&o.onboard&&o.onboard.health){o.minor=R.minor;o.onboard.health=false;o.onboard.healthAt=null;o.train=blank().train;delete o.dayFb;delete o.rxFb}
@@ -623,7 +879,7 @@ function r2QuitarApartados(){const A2=(R2.apartados||[]).map(g=>String(g.clave||
  if(ids.size&&S.train&&Array.isArray(S.train.sessions)){const n=S.train.sessions.length;S.train.sessions=S.train.sessions.filter(x=>!ids.has(String(x.id)));cambio=cambio||S.train.sessions.length!==n}
  for(const c of A2){const m=/^(rxDone|rxRun):([^:]+):p:([^:]+):/.exec(c);if(m&&S[m[1]]&&S[m[1]][m[2]]&&S[m[1]][m[2]]["p:"+m[3]]!==undefined){delete S[m[1]][m[2]]["p:"+m[3]];cambio=true}}
  if(cambio){save();render()}}
-function top2A(){return (tab==="dia"||tab==="entreno"||!!(S.ui&&S.ui.simple))?banner2A()+(tab==="dia"||!!(S.ui&&S.ui.simple)?menEstadoBox()+menBox():""):""}
+function top2A(){return (tab==="dia"||tab==="entreno"||tab==="pauta"||!!(S.ui&&S.ui.simple))?banner2A()+(tab==="dia"||!!(S.ui&&S.ui.simple)?menEstadoBox()+menBox():""):""}
 function banner2A(){let h="";
  if(retiroPend())h+=`<div class="banner" role="status">Retiro de la autorización de datos de salud <b>pendiente de confirmar con tu cuenta</b>. Este teléfono ya no registra datos de salud. <button class="link tap" data-act="r2Retiro">Reintentar ahora</button></div>`;
  if(HV3.aviso)h+=`<div class="banner" role="alert">${esc(HV3.aviso)}${HV3.reconf&&!retiroPend()?` <button class="link tap" data-act="giveHealth">Confirmar autorización</button>`:""}</div>`;
@@ -837,7 +1093,7 @@ setTimeout(()=>{A.admF=e=>{view.admF=e.dataset.k;render()};
 /* undo (opcional): mantiene «Deshacer» junto a la otra acción; un toque por error se corrige en un paso. */
 function toastAct(t,label,fn,undo){const el=$("#toast"),B=(act,l)=>` <button class="link tap" data-act="${act}" style="color:inherit;text-decoration:underline;margin-left:8px;min-height:44px;font-weight:700">${esc(l)}</button>`;el.innerHTML=esc(t)+(undo?B("undo","Deshacer"):"")+B("toastGo",label);A.toastGo=()=>{el.hidden=true;A.toastGo=null;A.undo=null;fn()};A.undo=undo?()=>{el.hidden=true;A.undo=null;A.toastGo=null;undo()}:null;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true;A.toastGo=null;A.undo=null},9000)}
 function toastUndo(t,fn){const el=$("#toast");el.innerHTML=esc(t)+` <button class="link tap" data-act="undo" style="color:inherit;text-decoration:underline;margin-left:8px;min-height:40px;font-weight:700">Deshacer</button>`;A.undo=()=>{el.hidden=true;A.undo=null;fn()};el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>{el.hidden=true;A.undo=null},8000)}
-function toast(t){const el=$("#toast");el.textContent=t;try{const tb=$("#tabs"),r=tb&&!tb.hidden?tb.getBoundingClientRect():null;el.style.top=Math.max(12,r?r.bottom+8:12)+"px"}catch(e){}el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,6000)}
+function toast(t){const el=$("#toast");el.textContent=t;try{const tb=$("#tabs"),r=tb&&!tb.hidden?tb.getBoundingClientRect():null;if(r&&r.top>innerHeight/2){el.style.top="auto";el.style.bottom=Math.round(innerHeight-r.top+10)+"px"}else{el.style.bottom="";el.style.top="12px"}}catch(e){}el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,6000)}
 
 /* ===== Reglas ===== */
 function totalXP(){let x=0;for(const d in S.done)for(const m in S.done[d])x+=S.done[d][m];for(const s of S.train.sessions)x+=s.xp||0;return x}
@@ -957,15 +1213,15 @@ function todayTrain(){const p=S.train.plan;if(!p)return null;const dw=new Date()
 
 /* ===== Render ===== */
 function render(){try{if(session&&S&&S.onboard)markPauseDay()}catch(_){}if(NOTIF_PEND&&session&&S&&S.onboard)setTimeout(notifOpen,0);
-  document.documentElement.classList.toggle("big",!!(S.ui&&S.ui.big));
+  document.documentElement.classList.toggle("big",!!(S.ui&&S.ui.big));if(typeof tema81Aplicar==="function")tema81Aplicar();
   $("#appName").textContent=CFG.name;const xp=totalXP(),si=stageIdx(xp);
   $("#whoName").textContent=S.profile.name;$("#whoLevel").textContent=S.train&&S.train.plan?"Etapa "+S.train.stage+" de 6"+(S.train.lvl?" · escalón "+S.train.lvl:""):"Personaje: "+formName(si);
-  $("#tabs").innerHTML=tabsList().map(([k,l])=>`<button data-act="tab" data-k="${k}" aria-current="${tab===k}">${l}</button>`).join("");
+  $("#tabs").innerHTML=(typeof nav81==="function"?nav81():tabsList().map(([k,l])=>`<button data-act="tab" data-k="${k}" aria-current="${tab===k}">${l}</button>`).join(""));$("#tabs").classList.toggle("abierto",typeof NAVMAS81!=="undefined"&&!!NAVMAS81);
   const m=$("#main");$("#tabs").hidden=!session;
   /* Pantallas que bloquean (términos, fecha, datos, legal, sesión): la celebración de evolución no se muestra encima. Antes quedaba sobre la pantalla y «Seguir» no la cerraba porque esas pantallas no repintan el aviso. view.evo se conserva y aparece al volver a la app. */  {const ew=document.getElementById("evoWrap");if(ew)ew.innerHTML=""}
   if(view.legal){m.innerHTML=`<div class="card"><div class="legal">${esc(LEGAL[view.legal])}</div><div class="row"><button class="btn" data-act="closeLegal">Volver</button></div></div>`;return}
   if(!session||recovering){$("#tabs").hidden=true;$("#whoName").textContent="";$("#whoLevel").textContent="";$("#syncState").textContent="sin sesión";m.innerHTML=vAuth();return}
-  if(!S.onboard){m.innerHTML=vOnboard();return}
+  if(!S.onboard){m.innerHTML=(typeof bienv811==="function"?bienv811():"")+vOnboard();return}
   if(S.onboard){const lv=stageIdx(totalXP())+1;if(S.seenStage==null||lv<S.seenStage){S.seenStage=lv}else if(lv>S.seenStage){view.evo={from:S.seenStage,to:lv};S.seenStage=lv;save()}}document.body.classList.toggle("nomo",S.profile.motion===false);
   if(session&&S.onboard&&S.minor&&myAge()!=null&&myAge()>=18&&!(M&&M.pro)&&tab!=="ajustes"){$("#tabs").hidden=true;m.innerHTML=vAdultNow();return}
   /* Auditoría c324d98 (H2): si el SERVIDOR exige la versión vigente de los términos (app.settings consent_version; hoy sin valor: decisión tuya)
@@ -974,7 +1230,7 @@ function render(){try{if(session&&S&&S.onboard)markPauseDay()}catch(_){}if(NOTIF
    if(ADULTS_ONLY&&session&&S.onboard&&!(M&&M.pro)&&myAge()!=null&&myAge()<18&&tab!=="ajustes"){$("#tabs").hidden=true;m.innerHTML=vAdultsOnly();return}
   if(!minorPending()&&profNeed().length&&tab!=="ajustes"){$("#tabs").hidden=true;m.innerHTML=vProfGate();return}
   const simple=!!(S.ui&&S.ui.simple)&&!view.sOut&&!(M&&M.pro)&&!minorPending();$("#tabs").hidden=!session||simple;if(simple){$("#whoLevel").textContent="Modo simple";if(view.ssub==="entreno"){m.innerHTML=minVerBanner()+eligBanner()+top2A()+vRxWhen()+`<button class="btn tap" data-act="sxHome" style="min-height:52px;font-size:18px;width:100%">← Volver a Hoy</button>`+vRx()+vEntreno();}else{tab="dia";m.innerHTML=minVerBanner()+eligBanner()+top2A()+vRxWhen()+vSimple()}return}
-  m.innerHTML=minVerBanner()+eligBanner()+top2A()+vRxWhen()+(S.ui&&S.ui.simple&&view.sOut?`<button class="btn pri tap" data-act="sxBack" style="width:100%;min-height:52px;font-size:18px">← Volver al modo simple</button>`:"")+(minorPending()&&tab!=="ajustes"?vMinorGate():(tab!=="dia"&&tab!=="planes"&&tab!=="pacientes"?memberBanner0():"")+({dia:vDia,misiones:vMisiones,entreno:()=>vRx()+vEntreno()+vShare(),pacientes:vPacientes,evolucion:vEvolucion,progreso:vProgreso,bitacora:vBitacora,planes:vPlanes,ajustes:()=>vAjustes()+vFeedback()+vDelete()})[tab]());
+  m.innerHTML=minVerBanner()+eligBanner()+top2A()+vRxWhen()+(S.ui&&S.ui.simple&&view.sOut?`<button class="btn pri tap" data-act="sxBack" style="width:100%;min-height:52px;font-size:18px">← Volver al modo simple</button>`:"")+(minorPending()&&tab!=="ajustes"?vMinorGate():(tab!=="dia"&&tab!=="planes"&&tab!=="pacientes"?memberBanner0():"")+({dia:()=>(typeof inicio81Pantalla==="function"?inicio81Pantalla():vDia()),misiones:vMisiones,entreno:()=>(typeof entPlan811==="function"?entPlan811():"")+vEntreno(),admin:()=>(typeof vAdmin811==="function"?vAdmin811():typeof vAdmin81==="function"?vAdmin81():admLegacy81()),pauta:()=>(typeof pauta811==="function"?pauta811():"")+vRx()+`<div id="miKine">`+vShare()+`</div>`,pacientes:vPacientes,evolucion:vEvolucion,progreso:vProgreso,bitacora:vBitacora,planes:vPlanes,ajustes:()=>vAjustes()+vFeedback()+vDelete()})[tab]());
   tickTimer();let eb=document.getElementById("evoWrap");if(!eb){eb=document.createElement("div");eb.id="evoWrap";document.body.appendChild(eb)}eb.innerHTML=evoModal();if(view.evo){const b=eb.querySelector("[data-act=evoClose]");if(b)b.focus()}
 }
 function pushBanner(){if(!session||!S.onboard||(tab!=="dia"&&tab!=="misiones"))return"";if(!S.missions.some(m=>m.time&&!m.archived))return"";const st=PUSH.state;if(st==="on")return"";if(st==="denied")return`<div class="banner warn"><b>Los avisos están bloqueados en este teléfono.</b> Para que Ascenso te avise a la hora, abre los ajustes del teléfono → Notificaciones → permite las de Ascenso (o de Chrome para este sitio).</div>`;if(st==="nosup")return isIOS()&&!isStandalone()?`<div class="banner warn"><b>Para recibir avisos en iPhone</b> instala Ascenso en tu pantalla de inicio (Compartir → Agregar a inicio) y ábrela desde el ícono.</div>`:"";return`<div class="banner warn"><b>Tus misiones todavía no te avisan.</b> Activa los avisos para que el teléfono suene a la hora de cada misión, aunque la app esté cerrada.<div class="row" style="margin-top:8px"><button class="btn pri" data-act="pushOn" ${PUSH.busy?"disabled":""}>${PUSH.busy?"Activando…":"Activar avisos con sonido"}</button></div>${PUSH.err?`<p class="small" style="margin:8px 0 0;color:var(--bad)">No se pudo activar. <b>Prueba apagando el wifi y usando datos móviles</b>: algunas redes bloquean el registro de avisos. Solo hace falta para activarlos; después funcionan con cualquier conexión. Detalle técnico: ${esc(PUSH.err)}</p>`:""}</div>`}
@@ -1530,23 +1786,24 @@ function vProgreso(){const win=view.win||7,t=today();let sch=0,ok=0,rows="";
  <div class="card"><h3>Detalle diario</h3><div class="scroll"><table><tr><th>Fecha</th><th>Cumplidas</th><th>%</th></tr>${rows||`<tr><td colspan="3">Sin días registrados todavía.</td></tr>`}</table></div></div>`}
 function vBitacora(){return`${memberBanner()}<div><h1>Bitácora.</h1><p class="mute">Anota cómo te fue. Tus notas son privadas: <b>tu kinesiólogo no recibe estas notas en su panel.</b> Si descargas una copia de tus datos, incluirá tu bitácora. Si algo es importante para tu tratamiento, díselo directamente a tu kinesiólogo. Si es una urgencia, llama al SAMU 131.</p></div><form class="card" id="jForm"><label>¿Cómo estuvo tu día?<textarea id="jText" maxlength="1000"></textarea></label><div class="row"><button class="btn pri" type="submit">Guardar nota</button></div></form>
  ${S.journal.length?S.journal.map(j=>`<div class="card"><div class="row sp"><span class="mute small">${fmtDT(j.at)}</span><button class="link" data-act="delNote" data-id="${j.id}">Borrar</button></div><p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(j.text)}</p></div>`).join(""):`<p class="mute">Todavía no hay notas.</p>`}`}
+function admLegacy81(){return`<div class="card" style="border-color:var(--cool)"><div class="row sp"><h3>Administración</h3><span class="pill">Solo tú ves esto</span></div><p class="mute small">Registra un pago ya comprobado en Mercado Pago. El cliente debe haber creado su cuenta con ese correo. Un mismo número de operación no suma días dos veces.</p>
+ ${admin15()}${admPendBox()}<form id="grantForm" class="stack"><div class="grid2"><input id="grantEmail" type="email" placeholder="Correo del cliente" required><input id="grantRef" placeholder="Número de operación" required maxlength="40"></div><div class="row"><button class="btn pri" type="submit">Activar ${CFG.periodDays} días</button><button class="btn" type="button" data-act="adminReload">Actualizar lista</button></div></form>
+ <form id="extForm" class="stack" style="border-top:1px solid var(--line);padding-top:12px"><h4 style="margin:0">Aplazar vencimiento sin pago</h4><p class="mute small">Suma días al final del acceso vigente (o desde hoy, si ya venció). Queda registrado en la auditoría con tu motivo.</p><div class="grid2"><input id="extEmail" type="email" placeholder="Correo del cliente" required list="admEmails"><select id="extDays" aria-label="Días a sumar"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option><option value="60">60 días</option></select></div><datalist id="admEmails">${ADM?ADM.list.map(u=>`<option value="${esc(u.email)}">`).join(""):""}</datalist><input id="extReason" placeholder="Motivo (ej.: transferencia en trámite)" required maxlength="120"><p class="mute small">No escribas diagnósticos ni datos de salud en el motivo.</p><div class="row"><button class="btn pri" type="submit">Aplazar vencimiento</button></div></form>
+ ${admRows()}<p class="mute small">Reactivar levanta la suspensión y no agrega días.</p>
+ <details><summary>Auditoría (${ADM?ADM.audit.length:0})</summary><div class="scroll"><table><tr><th>Fecha</th><th>Cuenta</th><th>Acción</th><th>Detalle</th></tr>${ADM&&ADM.audit.length?ADM.audit.map(a=>`<tr><td>${fmtDT(Date.parse(a.at))}</td><td>${esc(a.target||"")}</td><td>${esc(a.action)}</td><td>${esc(a.detail||"")}</td></tr>`).join(""):`<tr><td colspan="4">Sin movimientos.</td></tr>`}</table></div></details>
+ <details ${ADM&&ADM.fb&&ADM.fb.length?"open":""}><summary>Comentarios de usuarios (${ADM&&ADM.fb?ADM.fb.length:0})</summary>${ADM&&ADM.fb&&ADM.fb.length?ADM.fb.map(f=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="mute small">${fmtDT(Date.parse(f.at))} · ${esc(f.email||"")} · ${f.kind==="d7"?"Encuesta de la semana 1":"Comentario libre"}</div>${f.kind==="d7"?(f.body.q||[]).map((q,i)=>(f.body.a||[])[i]?`<p style="margin:6px 0 0"><b>${esc(q)}</b><br>${esc(f.body.a[i])}</p>`:"").join(""):`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(f.body.text||"")}</p>`}</div>`).join(""):`<p class="mute small">Todavía no hay comentarios.</p>`}</details></div>`}
 function vPlanes(){const st=memberState(),m={trialStart:M&&M.trial_used},money="$"+CFG.price.toLocaleString("es-CL"),cls={ACTIVO:"ok",VENCIDO:"warn",SUSPENDIDO:"bad"}[st.status]||"";
  return`<div><h1>Tu acceso a ${esc(CFG.name)}.</h1></div>
  <div class="card"><div class="row sp"><h3>Mi membresía</h3><span class="pill ${M&&M.pro?"ok":cls}">${M&&M.pro?"Profesional":esc(st.status||"Sin membresía")}</span></div><div class="grid2">${M&&M.pro?`<div class="stat"><b>∞</b><span>Acceso profesional</span></div><div><div class="mute small">Vencimiento</div><b>Sin vencimiento</b></div>`:`<div class="stat"><b>${st.active?st.days:0}</b><span>días restantes${st.kind?" · "+st.kind:""}</span></div><div><div class="mute small">${st.active?"Activo hasta":"Venció"}</div><b>${st.exp?fmtDT(st.exp):"—"}</b></div>`}</div>${st.status==="VENCIDO"?`<div class="banner warn">Tu membresía terminó, pero tu progreso está guardado.</div>`:""}</div>
  ${M&&M.pro?`<p class="mute small">Tu cuenta profesional no paga membresía.</p>`:`<div class="card"><h3>${CFG.trialDays} días gratis · luego ${money} CLP por ${CFG.periodDays} días</h3><p class="mute">Una sola prueba por cuenta, sin tarjeta ni cobros automáticos. Incluye hábitos ilimitados, las seis etapas del plan y estadísticas completas.</p>
  <div class="row"><button class="btn pri" data-act="trial" ${m.trialStart?"disabled":""}>${m.trialStart?"Prueba ya utilizada":"Comenzar mis "+CFG.trialDays+" días gratis"}</button><button class="btn pri" data-act="pay" ${PAY.busy?"disabled":""}>${PAY.busy?"Abriendo Mercado Pago…":"Pagar "+money+" · "+CFG.periodDays+" días"}</button></div>
  <p class="mute small">Toca Pagar y completa el pago en Mercado Pago. Tu acceso se activa solo cuando Mercado Pago aprueba el pago, sin cobros automáticos. Si renuevas antes de vencer, los días se suman al final de tu acceso vigente. Si pasados 15 minutos no se activó, escribe a kinerecupera@gmail.com con el número de operación.</p></div>`}
- ${M&&M.is_admin?`<div class="card" style="border-color:var(--cool)"><div class="row sp"><h3>Administración</h3><span class="pill">Solo tú ves esto</span></div><p class="mute small">Registra un pago ya comprobado en Mercado Pago. El cliente debe haber creado su cuenta con ese correo. Un mismo número de operación no suma días dos veces.</p>
- ${admin15()}${admPendBox()}<form id="grantForm" class="stack"><div class="grid2"><input id="grantEmail" type="email" placeholder="Correo del cliente" required><input id="grantRef" placeholder="Número de operación" required maxlength="40"></div><div class="row"><button class="btn pri" type="submit">Activar ${CFG.periodDays} días</button><button class="btn" type="button" data-act="adminReload">Actualizar lista</button></div></form>
- <form id="extForm" class="stack" style="border-top:1px solid var(--line);padding-top:12px"><h4 style="margin:0">Aplazar vencimiento sin pago</h4><p class="mute small">Suma días al final del acceso vigente (o desde hoy, si ya venció). Queda registrado en la auditoría con tu motivo.</p><div class="grid2"><input id="extEmail" type="email" placeholder="Correo del cliente" required list="admEmails"><select id="extDays" aria-label="Días a sumar"><option value="7">7 días</option><option value="14" selected>14 días</option><option value="30">30 días</option><option value="60">60 días</option></select></div><datalist id="admEmails">${ADM?ADM.list.map(u=>`<option value="${esc(u.email)}">`).join(""):""}</datalist><input id="extReason" placeholder="Motivo (ej.: transferencia en trámite)" required maxlength="120"><p class="mute small">No escribas diagnósticos ni datos de salud en el motivo.</p><div class="row"><button class="btn pri" type="submit">Aplazar vencimiento</button></div></form>
- ${admRows()}<p class="mute small">Reactivar levanta la suspensión y no agrega días.</p>
- <details><summary>Auditoría (${ADM?ADM.audit.length:0})</summary><div class="scroll"><table><tr><th>Fecha</th><th>Cuenta</th><th>Acción</th><th>Detalle</th></tr>${ADM&&ADM.audit.length?ADM.audit.map(a=>`<tr><td>${fmtDT(Date.parse(a.at))}</td><td>${esc(a.target||"")}</td><td>${esc(a.action)}</td><td>${esc(a.detail||"")}</td></tr>`).join(""):`<tr><td colspan="4">Sin movimientos.</td></tr>`}</table></div></details>
- <details ${ADM&&ADM.fb&&ADM.fb.length?"open":""}><summary>Comentarios de usuarios (${ADM&&ADM.fb?ADM.fb.length:0})</summary>${ADM&&ADM.fb&&ADM.fb.length?ADM.fb.map(f=>`<div style="border-top:1px solid var(--line);padding:10px 0"><div class="mute small">${fmtDT(Date.parse(f.at))} · ${esc(f.email||"")} · ${f.kind==="d7"?"Encuesta de la semana 1":"Comentario libre"}</div>${f.kind==="d7"?(f.body.q||[]).map((q,i)=>(f.body.a||[])[i]?`<p style="margin:6px 0 0"><b>${esc(q)}</b><br>${esc(f.body.a[i])}</p>`:"").join(""):`<p style="margin:6px 0 0;white-space:pre-wrap">${esc(f.body.text||"")}</p>`}</div>`).join(""):`<p class="mute small">Todavía no hay comentarios.</p>`}</details></div>`:""}${M&&M.pro?`<div class="card" style="border-color:var(--accent)"><div class="row sp"><h3>Revisión clínica de fichas</h3><span class="pill">Solo kinesiólogo</span></div>${libReviewPanel()}</div>`:""}
+ ${M&&M.is_admin?`<div class="card" style="border-color:var(--cool)"><div class="row sp"><h3>Administración</h3><span class="pill">Solo tú ves esto</span></div><p class="mute small">Pagos, aplazamientos, membresías, auditoría y comentarios están ahora en su propia sección.</p><div class="row"><button class="btn pri" data-act="tab" data-k="admin">Abrir Administración</button></div></div>`:""}${M&&M.pro?`<div class="card" style="border-color:var(--accent)"><div class="row sp"><h3>Revisión clínica de fichas</h3><span class="pill">Solo kinesiólogo</span></div>${libReviewPanel()}</div>`:""}
  <div class="card"><h3>Tus datos</h3><p class="mute">Tu progreso se conserva al vencer. Descargar y borrar tus datos siempre es gratis, desde Ajustes.</p></div>`}
 function vWa(){if(M&&M.pro)return"";const c=CT||{},ph=c.phone?String(c.phone).replace(/^\+56/,""):"";return`<form class="card" id="waForm"><h3>Recordatorios por WhatsApp</h3><p class="small mute" style="margin:0">Solo para avisarte cuando tu plan esté por vencer o haya vencido. Nada de publicidad ni de datos de salud. Puedes desactivarlo cuando quieras, aquí o respondiendo «NO» al mensaje. Este permiso es aparte: tu celular de contacto se guarda igual aunque no lo aceptes.</p><label>Número que recibirá los recordatorios<span class="row" style="gap:6px;align-items:center;flex-wrap:nowrap"><b>+56</b><input id="waPhone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="16" placeholder="9 1234 5678" value="${esc(ph)}"></span></label><fieldset class="small" style="border:0;padding:0;margin:0"><legend>Este número es</legend><div class="row" style="gap:16px"><label class="chk tap"><input type="radio" name="waPB" value="yo" ${S.profile.phoneBy==="yo"?"checked":""}> <span>Mío</span></label><label class="chk tap"><input type="radio" name="waPB" value="ayuda" ${S.profile.phoneBy==="ayuda"?"checked":""}> <span>De quien me ayuda</span></label></div><span class="mute" style="display:block">Registrar el número de quien te ayuda no le autoriza a recibir tus datos de salud: solo recibirá avisos de renovación.</span></fieldset><label class="chk tap"><input type="checkbox" id="waOk" ${c.wa_ok?"checked":""}> <span>Acepto recibir por WhatsApp recordatorios de renovación de ${esc(CFG.name)}.</span></label><div class="row"><button class="btn pri" type="submit" ${CTB?"disabled":""}>${CTB?"Guardando…":"Guardar"}</button>${c.wa_ok?`<button class="btn" type="button" data-act="waOff">No quiero recibir recordatorios</button>`:""}</div>${c.wa_ok?`<p class="small" style="margin:0">✓ Recordatorios activos para ${esc(c.phone)}.</p>`:c.phone?`<p class="small mute" style="margin:0">Recordatorios desactivados. No te escribiremos.</p>`:""}</form>`}
 let CTB=false;async function waSave(phone,ok){CTB=true;render();let r;try{r=await sb.rpc("contact_set",{p_phone:phone,p_wa_ok:ok})}catch(_){r={error:1}}CTB=false;if(r.error||!r.data||r.data.ok===false){render();return toast((r.data&&r.data.msg)||"No se pudo guardar. Revisa tu conexión.")}CT={phone:r.data.phone,wa_ok:r.data.wa_ok};render();toast(ok?"Listo: te avisaremos por WhatsApp antes de que venza":"Listo: no recibirás recordatorios por WhatsApp")}
 document.addEventListener("submit",e=>{if(!(e.target&&e.target.id==="waForm"))return;e.preventDefault();e.stopImmediatePropagation();const ph=$("#waPhone").value,ok=$("#waOk").checked,pb=(document.querySelector('input[name="waPB"]:checked')||{}).value;if(ok&&!ph.trim())return toast("Para recibir recordatorios, escribe el número.");if(ph.trim()&&!pb)return toast("Indica si el número es tuyo o de quien te ayuda.");if(pb)S.profile.phoneBy=pb;else delete S.profile.phoneBy;save();waSave(ph,ok)},true);
-function vAjustes(){return`<div><h1>Ajustes.</h1></div>${M&&M.pro?"":`<form class="card" id="datosForm"><h3>Tus datos</h3>${myAge()!=null?`<p class="small mute" style="margin:0 0 8px">Edad: ${myAge()} años.</p>`:""}<div class="stack" style="gap:10px">${vProfFields("pf")}</div><button class="btn pri" type="submit" style="margin-top:10px" ${CTB?"disabled":""}>${CTB?"Guardando…":"Guardar mis datos"}</button></form>`}${M&&M.pro?"":`<div class="card"><h3>Modo simple</h3><p class="small mute" style="margin:0 0 8px">Una sola pantalla con lo que tienes que hacer hoy, letra grande y un ejercicio a la vez. Tus datos no cambian.</p>${S.ui&&S.ui.simple?`<button class="btn tap" data-act="simpleOff" style="min-height:52px;font-size:18px">Salir del modo simple</button>`:`<button class="btn pri tap" data-act="simpleOn" style="min-height:52px;font-size:18px">Usar modo simple</button>`}</div>`}${vWa()}<div class="card"><h3>Tamaño de la letra</h3><div class="row"><button class="btn tap${S.ui&&S.ui.big?"":" pri"}" data-act="bigTxt" data-v="0" aria-pressed="${!(S.ui&&S.ui.big)}">Normal</button><button class="btn tap${S.ui&&S.ui.big?" pri":""}" data-act="bigTxt" data-v="1" aria-pressed="${!!(S.ui&&S.ui.big)}" style="font-size:20px">Letra grande</button></div></div>${vShareAj()}${vMinorAdult()}${S.minor&&S.minor.state==="parent"?`<div class="card"><h3>Autorización del apoderado</h3><p class="small">Autorizó ${esc(S.minor.by)} (${esc(String(S.minor.rel||"").toLowerCase())}) el ${fmtDate(new Date(S.minor.at).toISOString().slice(0,10))}.</p><p class="small mute">Esa persona puede retirarla desde su propia cuenta, en Ajustes. También puedes usar «Retirar autorización de datos de salud» más abajo. En ambos casos se borran los datos de salud y la cuenta vuelve a pedir la autorización.</p>${fam3(1)}</div>`:""}
+function vAjustes(){return`<div><h1>Ajustes.</h1></div>${M&&M.pro?"":`<form class="card" id="datosForm"><h3>Tus datos</h3>${myAge()!=null?`<p class="small mute" style="margin:0 0 8px">Edad: ${myAge()} años.</p>`:""}<div class="stack" style="gap:10px">${vProfFields("pf")}</div><button class="btn pri" type="submit" style="margin-top:10px" ${CTB?"disabled":""}>${CTB?"Guardando…":"Guardar mis datos"}</button></form>`}${M&&M.pro?"":`<div class="card"><h3>Modo simple</h3><p class="small mute" style="margin:0 0 8px">Una sola pantalla con lo que tienes que hacer hoy, letra grande y un ejercicio a la vez. Tus datos no cambian.</p>${S.ui&&S.ui.simple?`<button class="btn tap" data-act="simpleOff" style="min-height:52px;font-size:18px">Salir del modo simple</button>`:`<button class="btn pri tap" data-act="simpleOn" style="min-height:52px;font-size:18px">Usar modo simple</button>`}</div>`}${vWa()}<div class="card"><h3>Tamaño de la letra</h3><div class="row"><button class="btn tap${S.ui&&S.ui.big?"":" pri"}" data-act="bigTxt" data-v="0" aria-pressed="${!(S.ui&&S.ui.big)}">Normal</button><button class="btn tap${S.ui&&S.ui.big?" pri":""}" data-act="bigTxt" data-v="1" aria-pressed="${!!(S.ui&&S.ui.big)}" style="font-size:20px">Letra grande</button></div></div>${typeof tema81Card==="function"?tema81Card():""}${vShareAj()}${vMinorAdult()}${S.minor&&S.minor.state==="parent"?`<div class="card"><h3>Autorización del apoderado</h3><p class="small">Autorizó ${esc(S.minor.by)} (${esc(String(S.minor.rel||"").toLowerCase())}) el ${fmtDate(new Date(S.minor.at).toISOString().slice(0,10))}.</p><p class="small mute">Esa persona puede retirarla desde su propia cuenta, en Ajustes. También puedes usar «Retirar autorización de datos de salud» más abajo. En ambos casos se borran los datos de salud y la cuenta vuelve a pedir la autorización.</p>${fam3(1)}</div>`:""}
  <form class="card" id="profForm"><h3>Tu nombre</h3><label>¿Cómo quieres que te llamemos?<input id="pName" maxlength="30" value="${esc(S.profile.name)}"></label><div class="row"><button class="btn pri" type="submit">Guardar perfil</button></div><label>Tu personaje<select id="routeSel">${Object.entries(ROUTES).map(([k,v])=>`<option value="${k}" ${S.profile.route===k?"selected":""}>${v.label}</option>`).join("")}</select></label><p class="mute small">El cambio se aplica al instante. Conservas tus XP, hábitos y logros.</p></form>
  <div class="card"><h3>Privacidad y autorizaciones</h3><p>Autorización de datos de salud: <b>${S.onboard.health?"Activa":"No otorgada"}</b>. Versión ${esc(S.onboard.version)} · aceptado el ${fmtDT(S.onboard.at)}.</p>
  ${S.onboard.health?(view.confirm==="health"?`<div class="banner bad">Esto borra tu cuestionario, tu plan y todos los registros de esfuerzo, dolor y síntomas. No se puede deshacer. <div class="row" style="margin-top:8px"><button class="btn danger" data-act="withdrawHealth">Sí, retirar y borrar</button><button class="btn" data-act="noConfirm">Cancelar</button></div></div>`:`<div class="row"><button class="btn" data-act="askConfirm" data-k="health">Retirar autorización de datos de salud</button></div>`):`<div class="row"><button class="btn" data-act="giveHealth">Autorizar datos de salud</button></div>`}
@@ -1561,7 +1818,7 @@ const A={
  alClose(){alStop()},  alWalk(){alStop();tab="entreno";view={};render();window.scrollTo(0,0)},
  alTest(){alShow("Prueba de alarma","Así sonará a la hora de tu misión.",null);alNotify("test")},
  async alPerm(){try{await Notification.requestPermission()}catch(e){}render()},
- tab(e){tab=e.dataset.k;view={};render();window.scrollTo(0,0);if(tab==="planes"){refreshMember().then(()=>loadAdmin()).then(()=>{if(tab==="planes")render()})}},
+ tab(e){tab=e.dataset.k;view={};render();window.scrollTo(0,0);if(tab==="planes"||tab==="admin"){refreshMember().then(()=>loadAdmin()).then(()=>{if(tab==="planes"||tab==="admin")render()})}},
  authMode(){authMode=authMode==="up"?"in":"up";authMsg="";render()},
  authReset(){authMode="reset";authMsg="";render()},
  authBack(){authMode="in";authMsg="";render()},
@@ -1698,7 +1955,7 @@ async function doAuth(){const email=$("#auEmail").value.trim(),password=($("#auP
  if(!session||authMode==="reset")render()}
 let authRun=0;
 async function afterAuth(){resetSyncRun();const delRun=++authRun,delCtx=delContext();try{const pending=await delPendingCheck(delCtx);if(delRun!==authRun)return;if(pending){authRun++;S=blank();M=null;ADM=null;REV=null;dirty=false;tab="dia";view={};render();return}}catch(e){}if(delRun!==authRun)return;if(!session){authRun++;LS=LSP+".anon";S=blank();M=null;ADM=null;REV=null;dirty=false;tab="dia";view={};render();return}
- const my=++authRun;HV3.busy=false;RETIRO_LIBRE=false;const nextLS=LSP+"."+session.user.id;if(LS!==nextLS){SH={mine:[],pro:[],open:null,msg:""};CT=null;MA=null;M=null;ADM=null;Object.assign(R2,{lista:null,apartados:[],ok:false,at:0,err:false});Object.assign(HV3,{busy:false,aviso:null,reconf:false,estado:null});RETIRO_LIBRE=false;MEN.res=null;MEN.yo=null;ADM_PEND_AVISO=false;view={};tab="dia";}LS=nextLS;acctRestore(session.user.id);S=blank();dirty=false;if(loadLocal()===false){REV=null;render();return}try{dirty=localStorage.getItem(LS+".dirty")==="1"}catch(_){syncDiskError=true}try{const c=JSON.parse(localStorage.getItem(LS+".sh")||"null");SH.mine=c&&Array.isArray(c.mine)?c.mine:[]}catch(_){SH.mine=[]}try{const rv=localStorage.getItem(LS+".rev");REV=rv==null?null:+rv}catch(e){REV=null}render();await refreshMember();if(my!==authRun)return;const okp=await pull(false);if(my!==authRun)return;render();pushSync();post2A();if(typeof pagoRetorno==="function")pagoRetorno();loadReviews().then(()=>{if(tab==="entreno"&&session&&S.onboard&&!view.log)render()});loadShares().then(()=>{if(session&&S.onboard&&!view.form&&!view.legal)render();uxOpen()});if(!dirty&&!syncDiskError&&!syncHeld())setSync(REV===null?"sin guardado confirmado en tu cuenta":okp?(savePend()?"guardando…":"guardado en tu cuenta"):"sin conexión, guardado en este dispositivo")}
+ const my=++authRun;HV3.busy=false;RETIRO_LIBRE=false;const nextLS=LSP+"."+session.user.id;if(LS!==nextLS){SH={mine:[],pro:[],open:null,msg:""};CT=null;MA=null;M=null;ADM=null;Object.assign(R2,{lista:null,apartados:[],ok:false,at:0,err:false});Object.assign(HV3,{busy:false,aviso:null,reconf:false,estado:null});RETIRO_LIBRE=false;MEN.res=null;MEN.yo=null;ADM_PEND_AVISO=false;view={};tab="dia";}LS=nextLS;acctRestore(session.user.id);S=blank();dirty=false;if(loadLocal()===false){REV=null;render();return}try{dirty=localStorage.getItem(LS+".dirty")==="1"}catch(_){syncDiskError=true}try{const c=JSON.parse(localStorage.getItem(LS+".sh")||"null");SH.mine=c&&Array.isArray(c.mine)?c.mine:[]}catch(_){SH.mine=[]}try{const rv=localStorage.getItem(LS+".rev");REV=rv==null?null:+rv}catch(e){REV=null}render();await refreshMember();if(my!==authRun)return;const okp=await pull(false);if(my!==authRun)return;render();pushSync();post2A();if(typeof pagoRetorno==="function")pagoRetorno();loadReviews().then(()=>{if((tab==="entreno"||tab==="pauta")&&session&&S.onboard&&!view.log)render()});loadShares().then(()=>{if(session&&S.onboard&&!view.form&&!view.legal)render();uxOpen()});if(!dirty&&!syncDiskError&&!syncHeld())setSync(REV===null?"sin guardado confirmado en tu cuenta":okp?(savePend()?"guardando…":"guardado en tu cuenta"):"sin conexión, guardado en este dispositivo")}
 sb.auth.onAuthStateChange((_e,s2)=>{if(_e==="PASSWORD_RECOVERY"){authRun++;resetSyncRun();recovering=true;session=s2;authMsg="";render();return}const was=session&&session.user.id,now=s2&&s2.user.id;session=s2;if(was!==now){authRun++;resetSyncRun();setTimeout(afterAuth,0)}});
 const getSessionRun=authRun;sb.auth.getSession().then(({data})=>{if(authRun!==getSessionRun)return;session=data.session;afterAuth()});
 document.addEventListener("visibilitychange",async()=>{if(document.visibilityState!=="visible"||!session||!S.onboard||saving)return;if(dirty)return flush();const r0=REV;await pull(false);if(REV!==r0&&!view.form&&!view.log&&!view.legal)render()});
@@ -1716,7 +1973,7 @@ async function loadShares(){const fence=accountFence();if(!fence)return;const se
 let PT_T=null;async function ptRefresh(){if(!session||tab!=="pacientes"||document.hidden||SH.rxFor||PT_T==="busy")return;PT_T="busy";try{await loadShares();if(!SH.proErr)SH.at=Date.now();if(tab==="pacientes"&&!SH.rxFor&&!document.querySelector("#main input:focus,#main select:focus,#main textarea:focus"))render()}finally{PT_T=null}}
 setInterval(ptRefresh,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)ptRefresh()});
 setTimeout(()=>{const t0=A.tab;A.tab=e=>{t0.call(A,e);if(e.dataset.k==="pacientes")ptRefresh()}},0);
-function tabsList(){return SH.pro.length?[...TABS.slice(0,6),["pacientes","Pacientes"],...TABS.slice(6)]:TABS}
+function tabsList(){const L=(SH.pro.length||(typeof PEND81==="number"&&PEND81>0))?[...TABS.slice(0,7),["pacientes","Pacientes"],...TABS.slice(7)]:TABS;return (typeof M==="object"&&M&&M.is_admin)?[...L,["admin","Administración"]]:L}
 function vShare(){if(!S.onboard)return"";if(!S.onboard.health)return SH.mine.length?`<div class="card"><h3>Compartías tu avance</h3><div class="stack" style="gap:8px">${SH.mine.map(x=>`<div class="row sp"><b>${esc(x.email)}</b><button class="btn" data-act="shareOff" data-k="${esc(x.email)}">Dejar de compartir</button></div>`).join("")}</div></div>`:"";
  return`<div class="card"><h3>Compartir mi avance con mi profesional</h3><p class="mute">Tu kinesiólogo u otro profesional de salud podrá ver tu cumplimiento, tus sesiones, esfuerzo, dolor, alertas, cuestionario previo, las cargas que registres en los ejercicios que te indique y cuáles de ellos marcas como hechos. No ve tu bitácora ni tus pagos. Puedes dejar de compartir cuando quieras, aquí o en Ajustes.</p><p class="small" style="margin:0 0 8px"><b>Este canal no atiende urgencias.</b> Si tienes una urgencia, llama al SAMU 131.</p>
  ${SH.mine.length?`<div class="stack" style="gap:8px">${SH.mine.map(x=>`<div class="row sp"><span><b>${esc(x.email)}</b> <span class="mute small">· desde ${fmtDate(String(x.since).slice(0,10))}</span></span><button class="btn" data-act="shareOff" data-k="${esc(x.email)}">Dejar de compartir</button></div>`).join("")}</div>`:`<p class="mute small">Hoy no compartes tus datos con nadie.</p>`}
@@ -1765,8 +2022,8 @@ function ptClearBox(p,k){const o=[],cp=ptCp(p),cs=ptCs(p);if(k.flags>0)o.push(cp
 function rxHistBox(p){const h=(SH.hist||{})[p.id];if(!h)return"";if(!h.length)return`<p class="mute small">Sin versiones anteriores.</p>`;return`<div class="stack" style="gap:6px;margin-top:8px"><b class="small">Versiones del plan (la más reciente primero)</b>${h.map((v,i)=>`<div style="border:1px solid var(--line2);border-radius:10px;padding:8px 10px"><div class="small"><b>${fmtDate(String(v.at).slice(0,10))} ${hhmm(new Date(v.at).getTime())}</b>${i===0?" · vigente":""} · ${esc(v.by||"")}</div><div class="small mute">${(v.rx||[]).map(it=>esc(rxName(it))+(it.dose?" ("+esc(it.dose)+")":"")).join(" · ")||"Sin ejercicios"}</div></div>`).join("")}</div>`}
 function ptRepBox(p){const r=p.reported||[],min=addDays(today(),-30);return`<details class="small" style="margin:10px 0;border-top:1px solid var(--line);padding-top:8px" ${r.length?"open":""}><summary><b>Caminatas informadas por el paciente</b> (${r.length})</summary><p class="mute small" style="margin:6px 0">Úsalo solo cuando la persona te cuenta que caminó y la app no lo registró. Queda aparte de sus registros, con tu correo y la fecha. No cuenta para subir minutos ni etapas, porque no tiene esfuerzo ni dolor.</p>${r.map(x=>`<p class="small" style="margin:4px 0"><span class="pill">Informada</span> <b>${fmtDate(x.date)}</b>: ${esc(x.note)} <span class="mute">· registrada por ${esc(x.by||"")} el ${fmtDate(String(x.at).slice(0,10))}</span> <button class="link" data-act="ptRep" data-id="${p.id}" data-d="${esc(x.date)}" data-off="1">Retirar</button></p>`).join("")}<div class="row" style="align-items:flex-end;margin-top:6px"><label style="flex:0 0 auto">Día<input type="date" id="rpD_${p.id}" min="${min}" max="${today()}"></label><label style="flex:1;min-width:180px">Qué te informó<input id="rpN_${p.id}" maxlength="120" placeholder="Ej.: caminó 20 min, sin molestias"></label><button class="btn" data-act="ptRep" data-id="${p.id}">Registrar caminata informada</button></div></details>`}
 setTimeout(()=>{A.ptRep=async e=>{const id=+e.dataset.id,off=!!e.dataset.off,p=SH.pro.find(x=>x.id===id);if(!p)return;let d=e.dataset.d||"",note="";if(!off){d=(($("#rpD_"+id)||{}).value||"").trim();note=(($("#rpN_"+id)||{}).value||"").trim();if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return toast("Elige el día de la caminata.");if(d>today()||d<addDays(today(),-30))return toast("Elige un día de los últimos 30 días.");if((p.sessions||[]).some(x=>x.date===d&&x.type==="caminata"))return toast("Ese día ya tiene una caminata registrada por la persona.");if(note.length<5)return toast("Escribe qué te informó (al menos 5 caracteres).")}const{data,error}=await sb.rpc("pro_report",{p_share:id,p_day:d,p_note:note,p_on:!off});if(error||!data||data.ok===false)return toast((data&&data.msg)||"No se pudo registrar. Revisa tu conexión.");await loadShares();render();toast(off?"Caminata informada retirada":"Caminata informada registrada")}},0);
-function vPacientes(){if(!SH.pro.length)return`<div><h1>Pacientes.</h1></div><div class="card"><p class="mute">Nadie comparte su avance contigo todavía. Pídele a tu paciente que entre a Entreno → «Compartir mi avance con mi profesional» y escriba tu correo.</p></div>`;
- return`<div class="row sp"><div><div class="eyebrow">Seguimiento entre sesiones</div><h1>Pacientes.</h1><p class="mute">Datos que cada persona registró y decidió compartir contigo. No son una ficha clínica.</p>${(()=>{const h=SH.pro.filter(p=>ptHold(p)).length,c=SH.pro.filter(ptNeedsClr).length;const q=SH.pro.filter(ptIdle7).length;return (h?`<p class="banner bad small" style="margin:6px 0 0">⏸ ${h} ${h===1?"paciente tiene":"pacientes tienen"} el plan en pausa por dolor o síntomas. ${h===1?"Aparece":"Aparecen"} primero.</p>`:"")+(c?`<p class="banner warn small" style="margin:6px 0 0">✋ ${c} ${c===1?"paciente espera":"pacientes esperan"} tu autorización para el plan de fuerza.</p>`:"")+ptRevList()+(q?`<p class="banner warn small" style="margin:6px 0 0">${q} ${q===1?"paciente lleva":"pacientes llevan"} 7 días o más sin registrar actividad. ${q===1?"Al contactarlo, pregunta cómo se ha sentido y si necesita apoyo con su pauta.":"Al contactarlos, pregunta cómo se han sentido y si necesitan apoyo con su pauta."}</p>`:"")})()}${(()=>{const u=(SH.notes||[]).filter(x=>!x.read).length;return u?`<p class="banner warn small" style="margin:6px 0 0">💬 ${u} ${u===1?"mensaje nuevo":"mensajes nuevos"} de tus pacientes. Los ves en la ficha de cada uno.</p>`:""})()}${(()=>{const W=SH.pro.map(ptWeek).filter(Boolean),sin=SH.pro.length-W.length,t=W.reduce((a,w)=>a+w.tot,0),d=W.reduce((a,w)=>a+w.done,0),C=k=>W.reduce((a,w)=>a+((w.cats||{})[k]||0),0),nc=C("desconocida"),nx=C("contradictoria"),ni=C("identificada"),ex=W.reduce((a,w)=>a+(w.exc||0),0),ns=C("suspendido")+C("personalizada");return`<p class="small" style="margin:6px 0 0"><b>Últimos 7 días:</b> ${t?`${Math.round(d/t*100)}% de lo indicado cumplido (${d} de ${t} ejecuciones esperadas según la frecuencia; método 2)`:W.length?"adherencia pendiente de confirmar: ningún ejercicio tiene una frecuencia confirmada por ti que permita calcularla":"todavía no hay ejercicios indicados"}${nc?` · ${nc} sin frecuencia (no ${nc===1?"entra":"entran"} al %)`:""}${nx?` · ${nx} con la dosis y los días guardados en contradicción (no ${nx===1?"entra":"entran"} al %)`:""}${ni?` · ${ni} con frecuencia leída de la dosis, pendiente${ni===1?"":"s"} de tu validación (no entra${ni===1?"":"n"} al %)`:""}${(r=>r?` · ${r} ${r===1?"registro real":"registros reales"} del paciente en 7 días`:"")(W.reduce((a,w)=>a+(w.real||0),0))}${ns?` · ${ns} ${ns===1?"suspendido o personalizado no se cuenta":"suspendidos o personalizados no se cuentan"}`:""}${ex?` · ${ex} ${ex===1?"ejecución adicional":"ejecuciones adicionales"} a la frecuencia indicada (informativo, no suman)`:""}${sin?` · <b>${sin} ${sin===1?"paciente":"pacientes"} sin pauta</b>`:""}</p>`})()}</div><div style="text-align:right"><button class="btn" data-act="ptReload">Actualizar</button><div class="mute small" style="margin-top:4px">Se actualiza sola cada 30 s${SH.at?" · "+hhmm(SH.at):""}</div></div></div>
+function vPacientes(){if(!SH.pro.length)return`<div><h1>Pacientes.</h1></div>${typeof p81Pend==="function"?p81Pend():""}<div class="card"><p class="mute">Nadie comparte su avance contigo todavía. Pídele a tu paciente que entre a Pauta → «Compartir mi avance con mi profesional» y escriba tu correo.</p></div>`;
+ return`<div class="row sp"><div><div class="eyebrow">Seguimiento entre sesiones</div><h1>Pacientes.</h1><p class="mute">Datos que cada persona registró y decidió compartir contigo. No son una ficha clínica.</p>${typeof p81Pend==="function"?p81Pend():""}${(()=>{const h=SH.pro.filter(p=>ptHold(p)).length,c=SH.pro.filter(ptNeedsClr).length;const q=SH.pro.filter(ptIdle7).length;return (h?`<p class="banner bad small" style="margin:6px 0 0">⏸ ${h} ${h===1?"paciente tiene":"pacientes tienen"} el plan en pausa por dolor o síntomas. ${h===1?"Aparece":"Aparecen"} primero.</p>`:"")+(c?`<p class="banner warn small" style="margin:6px 0 0">✋ ${c} ${c===1?"paciente espera":"pacientes esperan"} tu autorización para el plan de fuerza.</p>`:"")+ptRevList()+(q?`<p class="banner warn small" style="margin:6px 0 0">${q} ${q===1?"paciente lleva":"pacientes llevan"} 7 días o más sin registrar actividad. ${q===1?"Al contactarlo, pregunta cómo se ha sentido y si necesita apoyo con su pauta.":"Al contactarlos, pregunta cómo se han sentido y si necesitan apoyo con su pauta."}</p>`:"")})()}${(()=>{const u=(SH.notes||[]).filter(x=>!x.read).length;return u?`<p class="banner warn small" style="margin:6px 0 0">💬 ${u} ${u===1?"mensaje nuevo":"mensajes nuevos"} de tus pacientes. Los ves en la ficha de cada uno.</p>`:""})()}${(()=>{const W=SH.pro.map(ptWeek).filter(Boolean),sin=SH.pro.length-W.length,t=W.reduce((a,w)=>a+w.tot,0),d=W.reduce((a,w)=>a+w.done,0),C=k=>W.reduce((a,w)=>a+((w.cats||{})[k]||0),0),nc=C("desconocida"),nx=C("contradictoria"),ni=C("identificada"),ex=W.reduce((a,w)=>a+(w.exc||0),0),ns=C("suspendido")+C("personalizada");return`<p class="small" style="margin:6px 0 0"><b>Últimos 7 días:</b> ${t?`${Math.round(d/t*100)}% de lo indicado cumplido (${d} de ${t} ejecuciones esperadas según la frecuencia; método 2)`:W.length?"adherencia pendiente de confirmar: ningún ejercicio tiene una frecuencia confirmada por ti que permita calcularla":"todavía no hay ejercicios indicados"}${nc?` · ${nc} sin frecuencia (no ${nc===1?"entra":"entran"} al %)`:""}${nx?` · ${nx} con la dosis y los días guardados en contradicción (no ${nx===1?"entra":"entran"} al %)`:""}${ni?` · ${ni} con frecuencia leída de la dosis, pendiente${ni===1?"":"s"} de tu validación (no entra${ni===1?"":"n"} al %)`:""}${(r=>r?` · ${r} ${r===1?"registro real":"registros reales"} del paciente en 7 días`:"")(W.reduce((a,w)=>a+(w.real||0),0))}${ns?` · ${ns} ${ns===1?"suspendido o personalizado no se cuenta":"suspendidos o personalizados no se cuentan"}`:""}${ex?` · ${ex} ${ex===1?"ejecución adicional":"ejecuciones adicionales"} a la frecuencia indicada (informativo, no suman)`:""}${sin?` · <b>${sin} ${sin===1?"paciente":"pacientes"} sin pauta</b>`:""}</p>`})()}</div><div style="text-align:right"><button class="btn" data-act="ptReload">Actualizar</button><div class="mute small" style="margin-top:4px">Se actualiza sola cada 30 s${SH.at?" · "+hhmm(SH.at):""}</div></div></div>
  ${ptList13(p=>{const k=ptStats(p),op=SH.open===p.id;return`<div class="card"><div class="row sp"><div><h3 style="margin:0">${esc(p.name||"Sin nombre")}</h3><span class="mute small">${esc(p.email)}${p.birthY?" · "+ageFrom(p.birthY,p.birthM||12)+" años":""}${p.weight?" · "+p.weight+" kg":""}${p.height?" · "+p.height+" cm":""}${p.phone?` · <a href="tel:${esc(p.phone)}">${esc(p.phone)}</a>`:""} · comparte desde ${fmtDate(String(p.since).slice(0,10))}</span></div><div class="row">${ptLift(p)?`<span class="pill warn" title="Levantaste la pausa; se aplica cuando la persona abra la app">⏸ Pausa levantada · falta que abra la app</span>`:""}${ptHold(p)?`<span class="pill bad">⏸ En pausa</span>`:""}${ptNeedsClr(p)?`<span class="pill warn">Espera tu autorización</span>`:""}${p.senior?`<span class="pill">Versión adaptada</span>`:""}${k.warn?`<span class="pill bad">Revisar</span>`:""}${k.idle===null?`<span class="pill warn">Sin primer registro</span>`:k.idle>=2?`<span class="pill ${k.idle>=7?"bad":"warn"}" title="Su personaje se ve «${MOOD[moodLvl(k.idle)][0]}»">Último registro hace ${k.idle} días</span>`:""}${p.minor?(p.minorOk?`<span class="pill ok">Menor · apoderado verificado</span>`:`<span class="pill warn">Menor · verificar apoderado</span>`):""}${!k.warn&&!k.quiet?`<span class="pill ok">Al día</span>`:""}${(()=>{const w=ptWeek(p);return!w?`<span class="pill">Sin pauta</span>`:w.pct==null?((w.cats||{}).confirmada&&w.part?`<span class="pill" title="Semana con días en pausa: se informa lo registrado; no se calcula un porcentaje ni se pide recuperar sesiones">7 días: pausa parcial · ${w.real} registrada${w.real===1?"":"s"}</span>`:(w.cats||{}).confirmada&&w.pz?`<span class="pill" title="Pausa clínica activa: esos días no cuentan como incumplimiento">7 días: en pausa clínica</span>`:w.wait&&(w.cats||{}).confirmada?`<span class="pill" title="La frecuencia se confirmó hace menos de una semana: todavía no hay días suficientes para calcularla">7 días: pauta reciente</span>`:`<span class="pill" title="Ningún ejercicio tiene una frecuencia confirmada por ti que permita calcularla">Adherencia pendiente de confirmar</span>`):`<span class="pill${w.pct>=70?" ok":w.pct>=40?" warn":" bad"}" title="Ejercicios indicados marcados en 7 días (método 2)${w.inc?". Cálculo incompleto: hubo pausas antes de que la app registrara su inicio y término":""}">7 días: ${w.pct}%${w.inc?" · cálculo incompleto":""}</span>`})()}${(()=>{const u=(SH.notes||[]).filter(x=>x.share===p.id&&!x.read).length;return u?`<span class="pill warn">💬 ${u} ${u===1?"mensaje nuevo":"mensajes nuevos"}</span>`:""})()}</div></div>${ptNotes(p)}
  ${p.elig&&p.elig!=="ok"&&ELIG_T[p.elig]?`<div class="banner small" data-elig="${esc(p.elig)}" style="margin:8px 0">Esta persona no ve tus ejercicios: ${ELIG_T[p.elig]}. Sus registros se conservan; se regulariza desde su app.</div>`:""}${ptRevRestr(p)}${p.minor&&!p.minorOk?`<div class="banner warn small" style="margin:8px 0">Menor de 18. Autorizó ${esc(p.minor.by||"")} (${esc(String(p.minor.rel||"").toLowerCase())})${p.minor.at?" el "+fmtDate(new Date(p.minor.at).toISOString().slice(0,10)):""}. <button class="btn tap" data-act="minorVerify" data-id="${p.id}" style="margin-top:6px">Confirmo que el apoderado estuvo presente en la visita</button></div>`:""}<div class="row"><div class="stat" style="flex:1"><b>${k.act}/14</b><span>días con hábitos</span></div>${(p.rx||[]).length?`<div class="stat" style="flex:1"><b>${k.rxd}/14</b><span>días con ejercicios indicados</span></div>`:""}<div class="stat" style="flex:1"><b>${k.ss.length}</b><span>sesiones en 14 días${(()=>{const n=(p.reported||[]).filter(x=>x.date>=addDays(today(),-13)).length;return n?` · + ${n} ${n===1?"caminata informada":"caminatas informadas"}`:""})()}</span></div><div class="stat" style="flex:1"><b>${k.avgP}</b><span>dolor promedio${k.maxP!==null?" · máx "+k.maxP:""}</span></div><div class="stat" style="flex:1"><b>${k.avgB}</b><span>esfuerzo promedio</span></div></div>${(()=>{const c=y=>y.alert||y.painNew===true||y.paused,x=k.ss.find(y=>c(y)&&!ptResolved(y))||k.ss.find(c);if(!x)return"";const pz=n10(x.pain),sx=!!x.alert||x.paused==="sintomas",rs=ptResolved(x);return`<div class="banner ${rs?"":pz>=5||sx?"bad":"warn"} small">${rs?"✓ <b>Resuelto por ti.</b> ":""}${sx?`<b>Marcó la casilla de síntomas de alerta</b> en la sesión del ${fmtDate(x.date)} ${sxNames(x.sx)?`: <b>${esc(sxNames(x.sx))}</b>`:" (registro anterior al detalle: la casilla agrupaba dolor u opresión en el pecho, mareo o sensación de desmayo, palpitaciones o falta de aire)"}. Dolor muscular de esa sesión: ${pz!==null?pz+" de 10":"sin dato"}.`:`<b>${x.painNew===true?"Dolor nuevo":"Dolor alto"}${pz!==null?" "+pz+" de 10":""}</b> en la sesión del ${fmtDate(x.date)}.`}${x.paused?` La app pausó su plan${x.resumedAt&&isFinite(+x.resumedAt)?(x.liftBy==="kine"?" y tú levantaste la pausa el ":" y el paciente lo reanudó el ")+fmtDate(new Date(+x.resumedAt).toISOString().slice(0,10)):x.autoLift?" y la pausa se levantó al cambiar la regla (solo se pausa con dolor sobre 5)":""}.`:" Conviene preguntarle si el dolor sigue."}${x.note?" Nota: «"+esc(String(x.note).slice(0,140))+"».":""}</div>`})()}${k.lp.m>=5?`<div class="banner bad small"><b>Dolor ${k.lp.m} de 10 al registrar series</b> el ${fmtDate(k.lp.d)}. La app le dijo que no suba la carga y que te avise.</div>`:""}${ptToday(p)}
  <p class="mute small">Etapa ${esc(String(p.stage??"—"))} de 6 · ${k.alerts} ${k.alerts===1?"sesión":"sesiones"} con aviso (síntomas, dolor 5+ o dolor nuevo)${k.alerts>k.openA?`, ${k.alerts-k.openA} ${k.alerts-k.openA===1?"resuelta":"resueltas"} por ti`:""} · Cuestionario previo: ${k.flags===null?"sin responder":k.flags===0?"todas No":k.flags+" respuesta(s) Sí"+(ptCp(p)?" · autorizado por ti el "+fmtDate(String(ptCp(p).at).slice(0,10)):" · sin tu autorización")}${ptHold(p)?` · <b>Plan en pausa desde ${fmtDate(p.hold.at)} por ${p.hold.kind==="sintomas"?"síntomas de alerta":"dolor alto o nuevo"}</b>`:""}</p>${ptLift(p)?`<p class="banner small" style="margin:6px 0">✓ <b>Levantaste la pausa el ${fmtDate(String(ptLift(p).at).slice(0,10))}.</b> En su teléfono se aplica cuando vuelva a abrir la app${(()=>{const k=ptStats(p);return k.idle!==null?` (último registro hace ${k.idle} ${k.idle===1?"día":"días"})`:""})()}. No necesitas volver a levantarla. <button class="link" data-act="ptClr" data-id="${p.id}" data-k="hold" data-off="1">Retirar</button></p>`:""}${ptHold(p)?clrForm(p.id,"hold","Levantar la pausa: ya hablé con la persona y puede seguir entrenando","Ej: llamé, marcó la casilla por error, sin síntomas","Levantar pausa"):""}
@@ -1796,7 +2053,7 @@ function acctRestore(id){}
 function accountLocalKey(name){const f=accountFence();if(!f)throw Error("cuenta no vigente");return LSP+"."+name+"@"+f.uid}
 /* purge: al ELIMINAR la cuenta no se guarda nada bajo ella en el teléfono (antes quedaban los borradores del kinesiólogo y su nombre en clave@id). */
 function wipeLocal(k,keepPending,purge){try{if(purge){const id=String(k).replace(new RegExp("^"+LSP+"\\."),"");for(const a of ACCT_KEYS){localStorage.removeItem(a);localStorage.removeItem(a+"@"+id)}}else acctStash(k);if(!keepPending)[k,k+".rev",k+".dirty",k+".m",k+".syncHold"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(k+".sh");localStorage.removeItem(k+".r2");localStorage.removeItem(k+".dispositivo");if(purge)[k+".ev",k+".ack",k+".tpl15",k+".retiro",k+".saludoff",k+".admop"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(LSP+".inv");Object.keys(localStorage).filter(x=>x.startsWith(LSP+".ux.")).forEach(x=>localStorage.removeItem(x))}catch(e){}SH={mine:[],pro:[],open:null,msg:""};CT=null;CTB=false;MA=null;REV=null;AL={on:AL.on!==false,fired:{},snooze:{}};try{if(AL.on)localStorage.removeItem(LSP+".alarm");else alSave()}catch(e){}}
-function clog(kind,val){try{sb.rpc("consent_log",{p_kind:kind,p_version:CFG.consentVersion,p_value:!!val}).then(()=>{if(kind==="health")loadShares().then(()=>{if(tab==="entreno"&&!view.log)render()})},()=>{})}catch(e){}}
+function clog(kind,val){try{sb.rpc("consent_log",{p_kind:kind,p_version:CFG.consentVersion,p_value:!!val}).then(()=>{if(kind==="health")loadShares().then(()=>{if((tab==="entreno"||tab==="pauta")&&!view.log)render()})},()=>{})}catch(e){}}
 function vDelete(){return`<div class="card"><h3>Eliminar mi cuenta</h3><p class="mute">Solicita eliminar tu cuenta. El servidor debe confirmar qué se elimina y qué documentación clínica debe conservarse protegida. No se puede deshacer. Los pagos y sus condiciones se gestionan por separado.</p>${view.del?`<form id="delForm" class="stack"><label>Para confirmar, escribe ELIMINAR<input id="delTxt" autocomplete="off" autocapitalize="characters" maxlength="10"></label><div class="row"><button class="btn danger" type="submit">Eliminar definitivamente</button><button class="btn" type="button" data-act="delCancel">Cancelar</button></div></form>`:`<div class="row"><button class="btn danger" data-act="delAsk">Eliminar mi cuenta</button></div>`}</div>`}
 /* 2A: manejador de eliminación reemplazado por el del bloque PORTADO FASE 2A (token idempotente). */
 function ptReport(p){const k=ptStats(p);return["Informe de seguimiento · "+CFG.name,"Datos registrados por la propia persona. No es una ficha clínica ni un diagnóstico.","Paciente: "+(p.name||"Sin nombre")+" ("+p.email+")","Fecha: "+fmtDate(today()),"Período: últimos 14 días","Días con hábitos cumplidos: "+k.act+" de 14",...((p.rx||[]).length?["Días con al menos un ejercicio indicado marcado: "+k.rxd+" de 14","Ejercicios indicados (días marcados de 14): "+(p.rx||[]).map(x=>rxName(x)+" "+ptAdhN(p,rxKey(x),14)).join("; ")]:[]),"Sesiones registradas: "+k.ss.length+" ("+k.ss.filter(x=>x.type==="fuerza").length+" de fuerza, "+k.ss.filter(x=>x.result==="completa").length+" completas)","Esfuerzo percibido promedio (0 a 10): "+k.avgB,"Dolor promedio (0 a 10): "+k.avgP+(k.maxP!==null?" · máximo: "+k.maxP:""),"Sesiones con síntomas de alerta: "+k.alerts,"Etapa del plan de fuerza: "+(p.stage??"—")+" de 6"+(p.lvl?" · escalón "+p.lvl:"")+(ptLift(p)?" · pausa levantada por el kinesiólogo el "+fmtDate(String(ptLift(p).at).slice(0,10))+" (se aplica cuando la persona abra la app)":ptHold(p)?" · PLAN EN PAUSA desde "+fmtDate(p.hold.at)+" por "+(p.hold.kind==="sintomas"?"síntomas de alerta":"dolor alto o nuevo"):""),...(p.senior?["Versión adaptada: sí · "+(p.seniorOk&&p.seniorOk.by?"avance más allá de la etapa "+SCAP+" autorizado por "+p.seniorOk.by+" el "+fmtDate(p.seniorOk.at):"avance limitado a la etapa "+SCAP+" (sin autorización registrada)")]:[]),"Cuestionario previo: "+(k.flags===null?"sin responder":k.flags===0?"todas No":"Sí en: "+p.parq.map((v,i)=>v?PARQ[i]:"").filter(Boolean).join(" | ")+(p.cleared?" · autorizado el "+fmtDate(p.cleared)+(p.clearedBy?" por "+p.clearedBy:""):" · sin autorización registrada")),...((p.rx||[]).length?["Ejercicios indicados por el profesional:",...p.rx.map(it=>"  - "+rxName(it)+(it.dose?" · "+it.dose:"")+(it.note?" · "+it.note:""))]:[]),...((p.rx||[]).some(x=>LIB[x.ex]&&LIB[x.ex].prog)?["Cargas registradas (últimos 3 registros):",...p.rx.filter(x=>LIB[x.ex]&&LIB[x.ex].prog).map(x=>{const q=LIB[x.ex].prog,lg=((p.loads||{})[x.ex])||[];return"  - "+LIB[x.ex].n+": "+(lg.length?lg.slice(0,3).map(y=>fmtDate(y.d)+" "+progC(q,y.c)+" "+y.r.join("/")+(y.p?" dolor "+y.p:"")).join(" | "):"sin registros")})]:[]),...(()=>{const D=krData(p),I=document.createElement("div");I.innerHTML=krInterp(p,D);return["Interpretación: "+[...I.querySelectorAll("p")].slice(0,3).map(x=>x.textContent).join(" "),"Estado por ejercicio (adherencia 14 días):",...D.items.map(i=>"  - "+rxName(i.x)+": "+i.ad+"% · "+i.st+(i.prog?" · "+i.prog:"")),"Hallazgos:",...(D.H.length?D.H.map(h=>"  - "+h):["  - Sin hallazgos relevantes."])]})(),"Notas del paciente:",...k.ss.filter(x=>x.note).map(x=>"  - "+fmtDate(x.date)+": "+x.note),...(CFG.clinic?["","Evaluación a domicilio: "+CFG.clinic.name+" · "+CFG.clinic.web+" · WhatsApp "+CFG.clinic.wa+". Los valores se informan al contactarnos."]:[])].join("\n")}
@@ -2356,7 +2613,7 @@ document.addEventListener("change",e=>{const t=e.target;if(!t||!t.classList||!SH
 document.addEventListener("input",e=>{const t=e.target;if(t&&t.classList&&t.classList.contains("rxFqT")&&SH.rxDraft){const it=SH.rxDraft[+t.dataset.i];if(it&&it.freq)it.freq.t=t.value}});
 document.addEventListener("input",e=>{const t=e.target;if(!t.classList||!t.classList.contains("rxF")||!SH.rxDraft)return;const it=SH.rxDraft[+t.dataset.i];if(!it)return;it[t.dataset.f]=t.value;if(t.dataset.f==="dose")delete it._okc;if(t.dataset.f==="ex"){if(t.value){it.name="";const l=LIB[t.value];if(l&&!(it.dose||"").trim())it.dose=l.dose}render()}});
 setTimeout(()=>{A.rxShow=e=>{view.rx=view.rx===e.dataset.k?null:e.dataset.k;render()};
- A.rxAckNo=()=>{SH.rxAck=null;render()};A.rxLoadDraft=e=>{const p=SH.pro.find(x=>x.id===+e.dataset.id);if(!p||!Array.isArray(p.rxDraft))return;SH.rxDraft=JSON.parse(JSON.stringify(p.rxDraft));SH.rxDraft.forEach(it=>{if(!it.pid)it.pid=rxPid()});render();toast("Borrador cargado. Revísalo y guárdalo para activarlo cuando corresponda.")};A.rxOpenRev=e=>{const id=+e.dataset.id;B13.filt="todos";B13.tipo="todos";B13.qry="";B13.open=id;SH.open=id;if(SH.rxFor!==id)A.rxOpen(e);else render();setTimeout(()=>{const c=document.querySelector(`[data-pid="${id}"]`)||document.querySelector(`[data-act=rxOpen][data-id="${id}"]`);if(c)c.scrollIntoView({behavior:"smooth",block:"start"})},60)};A.rxOpen=e=>{const id=+e.dataset.id;if(SH.rxFor===id){SH.rxFor=null;SH.rxDraft=null;SH.rxConflict=null}else{SH.rxConflict=null;const p=SH.pro.find(x=>x.id===id);SH.rxFor=id;SH.rxBase=(p&&p.rxAt)||null;SH.rxDraftBase=(p&&p.rxDraftAt)||null;SH.rxOp=null;SH.rxDeBorrador=!!(p&&Array.isArray(p.rxDraft));SH.rxDraft=JSON.parse(JSON.stringify((p&&(Array.isArray(p.rxDraft)?p.rxDraft:p.rx))||[]));if(SH.rxDeBorrador)setTimeout(()=>toast("Se abrió el BORRADOR guardado"+(p.rxDraftAt?" el "+fmtDT(Date.parse(p.rxDraftAt)):"")+". No le llega a la persona hasta activarlo."),0);SH.rxDraft.forEach(it=>{if(!it.pid){it.pid=rxPid();it.lk=rxLK(it);it.pa=today()}})}render()};
+ A.rxAckNo=()=>{SH.rxAck=null;render()};A.rxLoadDraft=e=>{const p=SH.pro.find(x=>x.id===+e.dataset.id);if(!p||!Array.isArray(p.rxDraft))return;SH.rxDraft=JSON.parse(JSON.stringify(p.rxDraft));SH.rxDraft.forEach(it=>{if(!it.pid)it.pid=rxPid()});render();toast("Borrador cargado. Revísalo y guárdalo para activarlo cuando corresponda.")};A.rxOpenRev=e=>{const id=+e.dataset.id;B13.filt="todos";B13.tipo="todos";B13.qry="";B13.open=id;SH.open=id;if(SH.rxFor!==id)A.rxOpen(e);else render();setTimeout(()=>{const c=document.querySelector(`[data-pid="${id}"]`)||document.querySelector(`[data-act=rxOpen][data-id="${id}"]`);if(c)c.scrollIntoView({behavior:(document.body.classList.contains("nomo")||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))?"auto":"smooth",block:"start"})},60)};A.rxOpen=e=>{const id=+e.dataset.id;if(SH.rxFor===id){SH.rxFor=null;SH.rxDraft=null;SH.rxConflict=null}else{SH.rxConflict=null;const p=SH.pro.find(x=>x.id===id);SH.rxFor=id;SH.rxBase=(p&&p.rxAt)||null;SH.rxDraftBase=(p&&p.rxDraftAt)||null;SH.rxOp=null;SH.rxDeBorrador=!!(p&&Array.isArray(p.rxDraft));SH.rxDraft=JSON.parse(JSON.stringify((p&&(Array.isArray(p.rxDraft)?p.rxDraft:p.rx))||[]));if(SH.rxDeBorrador)setTimeout(()=>toast("Se abrió el BORRADOR guardado"+(p.rxDraftAt?" el "+fmtDT(Date.parse(p.rxDraftAt)):"")+". No le llega a la persona hasta activarlo."),0);SH.rxDraft.forEach(it=>{if(!it.pid){it.pid=rxPid();it.lk=rxLK(it);it.pa=today()}})}render()};
  A.rxHist=async e=>{const id=+e.dataset.id;SH.hist=SH.hist||{};if(SH.hist[id]){delete SH.hist[id];return render()}const{data,error}=await sb.rpc("pro_rx_history",{p_share:id});if(error)return toast("No se pudo cargar. Revisa tu conexión.");SH.hist[id]=Array.isArray(data)?data:[];render()};
  A.ptClr=async e=>{const id=+e.dataset.id,k=e.dataset.k,off=!!e.dataset.off;let note="";if(!off){note=(($("#clr_"+k+"_"+id)||{}).value||"").trim();if(note.length<5)return toast("Escribe en qué te basaste (al menos 5 caracteres).")}const{data,error}=await sb.rpc("pro_clear",{p_share:id,p_kind:k,p_note:note,p_on:!off});if(error||!data||data.ok===false)return toast((data&&data.msg)||"No se pudo registrar. Revisa tu conexión.");await loadShares();render();toast(off?"Autorización retirada":k==="hold"?"Pausa levantada. La persona lo verá al abrir la app.":"Autorización registrada")};
  A.rxDay=e=>{const it=(SH.rxDraft||[])[+e.dataset.i];if(!it)return;const d=+e.dataset.d;if(!it.freq||it.freq.k!=="days")it.freq={k:"days",d:[],n:(it.freq&&it.freq.n)||1};let ds=(it.freq.d||[]).slice();ds=ds.includes(d)?ds.filter(x=>x!==d):[...ds,d];it.freq.d=ds.sort((a,b)=>a-b);delete it._sug;render()};
@@ -2533,7 +2790,7 @@ function p13PatientBox(){if(!session||!S.onboard||(M&&M.pro))return"";const o=[]
  if(ne.length)o.push(`<div class="banner warn" id="p13Elig" role="status" style="margin:0 0 10px"><b>Tu kinesiólogo te indicó ejercicios, pero ahora no puedes verlos:</b> ${esc(ELIG_P[ne[0].why]||"tu cuenta necesita revisión")}. Tus registros se conservan. Si no sabes cómo resolverlo, avísale a tu kinesiólogo.</div>`);
  if(typeof B14big!=="undefined"&&B14big)o.push(`<div class="banner bad" id="p14Big" role="alert" style="margin:0 0 10px"><b>Tu historial llegó al tamaño máximo que acepta tu cuenta.</b> El guardado completo está pendiente. No borres los datos de la aplicación. Avísale a tu kinesiólogo para revisarlo.</div>`);
  if(EV.disk===false||EV.q.some(e=>e.blocked))o.push('<p class="banner bad" role="alert">Hay ejecuciones sin confirmar. No borres los datos de esta aplicación. Consulta con tu profesional.</p>');
- if(!M?.is_admin&&S.onboard.health&&SH.mine.some(x=>x.eligible===true&&x.rx?.length))o.push(historyBox15());
+ if(tab!=="dia"&&!M?.is_admin&&S.onboard.health&&SH.mine.some(x=>x.eligible===true&&x.rx?.length))o.push(historyBox15());
  if(SH.rcv&&SH.rcv.disk===false)o.push(`<div class="banner bad" id="p13Disk" role="alert" style="margin:0 0 10px"><b>Tu pauta llegó, pero este teléfono no pudo guardarla</b> (memoria llena). Con internet la verás igual; sin internet podría no aparecer. Libera espacio en el teléfono y vuelve a abrir la app.</div>`);
  else if(SH.rcvErr&&(SH.mine||[]).length)o.push(`<div class="banner" id="p13Old" role="status" style="margin:0 0 10px">No se pudo actualizar. Ves la última pauta disponible. Verifícala con tu profesional si esperabas cambios.</div>`);
  return o.join("")}
@@ -2542,7 +2799,7 @@ const P13IO=typeof IntersectionObserver!=="undefined"?new IntersectionObserver(e
 function p13ObserveRx(){if(!P13IO)return;P13IO.disconnect();document.querySelectorAll("#main [data-rxk]").forEach(el=>{clearTimeout(el._p13t);el._version15=version15(el.dataset.rxk);P13IO.observe(el)})}
 /* Envoltura de render: banner del paciente y acuse de visualización SOLO si la pauta quedó realmente en pantalla. */
 {const _render=render;render=function(){_render.apply(this,arguments);try{if(!session||(M&&M.pro))return;const m=document.getElementById("main");if(!m)return;
- if((tab==="dia"||tab==="entreno"||(S.ui&&S.ui.simple))&&!document.getElementById("p13Box")){const h=p13PatientBox();if(h)m.insertAdjacentHTML("afterbegin",`<div id="p13Box">${h}</div>`)}
+ if((tab==="dia"||tab==="entreno"||tab==="pauta"||(S.ui&&S.ui.simple))&&!document.getElementById("p13Box")){const h=p13PatientBox();if(h)m.insertAdjacentHTML("afterbegin",`<div id="p13Box">${h}</div>`)}
  p13ObserveRx()}catch(_){}}}
 async function p13ReqCheck(){if(!session||(M&&M.pro))return;const f=accountFence();if(!f)return;let r;try{r=await sb.rpc("rx_sync_pending_v1")}catch(_){return}if(!accountFenceOK(f)||!r||r.error||!Array.isArray(r.data)||!r.data.length)return;
  const prev=SH.rcv;await loadShares();if(!accountFenceOK(f)||!SH.ok||!SH.rcv||prev===SH.rcv)return;const ids=[...new Set(r.data.map(x=>x.share))];ackQueue("recibida",null,ids);ackQueue(SH.rcv&&SH.rcv.disk?"almacenada":"error",SH.rcv&&SH.rcv.disk?null:"no se pudo guardar en el teléfono",ids);
@@ -2580,12 +2837,16 @@ function p13Doses(p){const d=today();let pres=0,done=0,conf=0;for(const it of p.
 function p13Pain(p){let best=null;for(const s of p.sessions||[])if(typeof s.pain==="number"&&(!best||s.date>best.d))best={d:s.date,v:s.pain};const f=p.rxFb||{};for(const d in f)for(const k in f[d]){const v=f[d][k];if(v&&typeof v.p==="number"&&(!best||d>best.d))best={d,v:v.p}}return best}
 function p13Dif(p){let best=null;const f=p.rxFb||{};for(const d in f)for(const k in f[d]){const v=f[d][k];if(v&&v.f==="costo"&&(!best||d>best.d))best={d,k}}return best}
 function p13Urg(p){let k={};try{k=ptStats(p)}catch(_){}const s=p13Sync(p);return !!(ptHold(p)||ptNeedsClr(p)||k.warn||s.k==="error"||(p.elig&&p.elig!=="ok"&&(p.rx||[]).length))}
-function p13Row(p){const L=p13Last(p);return{id:p.id,name:p.name||"Sin nombre",reviewUrgent:p13Urg(p),lastPhysicalDay:L.day,lastPhysicalAt:L.at,p}}
+function p13Row(p){const L=p13Last(p);return{id:p.id,name:p.name||"Sin nombre",reviewUrgent:p13Urg(p),lastPhysicalDay:L.day,lastPhysicalAt:L.at,msgNew:p81Msg(p),idle7:p81Idle(p),painDif:p81PainDif(p),p}}
+function p81Msg(p){return (SH.notes||[]).filter(x=>x&&x.share===p.id&&!x.read).length}
+function p81Idle(p){try{return !!ptIdle7(p)}catch(_){return false}}
+/* Dolor > 0 o «le costó» en CUALQUIER día de los últimos 7 (no solo el último reporte: un 0 posterior no borra un dolor reciente). Mismas fuentes que p13Pain/p13Dif, sin umbral nuevo. */
+function p81PainDif(p){const d7=addDays(today(),-6),hoy=today();try{for(const s of p.sessions||[])if(typeof s.pain==="number"&&s.pain>0&&s.date>=d7&&s.date<=hoy)return true;const f=p.rxFb||{};for(const d in f){if(d<d7||d>hoy)continue;for(const k in f[d]){const v=f[d][k];if(v&&((typeof v.p==="number"&&v.p>0)||v.f==="costo"))return true}}}catch(_){}return false}
 const P13COL=new Intl.Collator("es-CL",{sensitivity:"base",numeric:true});
-function p13Order(rows,day){const g=x=>x.reviewUrgent===true?0:x.lastPhysicalDay===day?1:x.lastPhysicalDay?2:3;
+function p13Order(rows,day){const d7=addDays(day,-6),g=x=>x.reviewUrgent===true?0:x.msgNew>0?1:(x.lastPhysicalDay&&x.lastPhysicalDay>=d7)?2:x.lastPhysicalDay?3:4;
  return rows.slice().sort((a,b)=>g(a)-g(b)||String(b.lastPhysicalDay).localeCompare(String(a.lastPhysicalDay))||(a.lastPhysicalDay&&b.lastPhysicalDay?(b.lastPhysicalAt||0)-(a.lastPhysicalAt||0):0)||P13COL.compare(a.name,b.name)||String(a.id).localeCompare(String(b.id)))}
 function p13Filt(r){const d=today(),f=B13.filt,t=B13.tipo,q=B13.qry.trim().toLowerCase();if(q&&!String(r.name).toLowerCase().includes(q))return false;
- if(t!=="todos"&&p13Tipo(r.p)!==t)return false;if(f==="hoy")return r.lastPhysicalDay===d;if(f==="rev")return r.reviewUrgent;if(f==="sinhoy")return r.lastPhysicalDay!==d;return true}
+ if(t!=="todos"&&p13Tipo(r.p)!==t)return false;if(f==="hoy")return r.lastPhysicalDay===d;if(f==="rec")return !!r.lastPhysicalDay&&r.lastPhysicalDay>=addDays(d,-6);if(f==="rev")return r.reviewUrgent;if(f==="dol")return !!r.painDif;if(f==="inact")return !!r.idle7;if(f==="sinhoy")return r.lastPhysicalDay!==d;return true}
 function ptList13(card){const day=today(),rows=SH.pro.map(p13Row),ord=p13Order(rows,day),ids=ord.map(r=>r.id).join(",");
  /* Con una ficha abierta no se reordena (sin saltos): se congela el orden y se avisa que hay actividad nueva. */
  if(B13.open!=null&&B13.ord&&SH.pro.some(p=>p.id===B13.open)){if(B13.ord.join(",")!==ids)B13.newAct=true}else{B13.ord=ord.map(r=>r.id);B13.newAct=false}
@@ -2593,12 +2854,12 @@ function ptList13(card){const day=today(),rows=SH.pro.map(p13Row),ord=p13Order(r
  const vis=list.filter(p13Filt),hidUrg=list.filter(r=>r.reviewUrgent&&!vis.includes(r)).length,cnt=k=>list.filter(r=>{const o=B13.filt;B13.filt=k;const v=p13Filt(r);B13.filt=o;return v}).length;
  const F=(k,t)=>`<button type="button" class="btn tap small${B13.filt===k?" pri":""}" data-act="p13F" data-v="${k}" aria-pressed="${B13.filt===k}">${t} (${cnt(k)})</button>`,TY=(k,t)=>`<option value="${k}"${B13.tipo===k?" selected":""}>${t}</option>`;
  const head=`<div class="card" id="p13Panel" style="padding:10px 12px"><div class="row" style="gap:6px;flex-wrap:wrap;align-items:flex-end"><label style="flex:1;min-width:160px">Buscar por nombre<input id="p13Q" type="search" autocomplete="off" value="${esc(B13.qry)}" placeholder="Nombre del paciente"></label><label>Seguimiento<select id="p13T">${TY("todos","Todos")}${TY("tratamiento","Tratamiento (rehabilitación)")}${TY("entrenamiento","Entrenamiento general")}${TY("mixto","Mixto")}${TY("pend","Por determinar")}</select></label></div>
-  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px" role="group" aria-label="Filtros">${F("todos","Todos")}${F("hoy","Actividad hoy")}${F("rev","Requiere revisión")}${F("sinhoy","Sin registro hoy")}</div>
+  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:6px" role="group" aria-label="Filtros">${F("todos","Todos")}${F("hoy","Actividad hoy")}${F("rec","Actividad reciente")}${F("rev","Requiere revisión")}${F("dol","Dolor o dificultades · últimos 7 días")}${F("inact","Pacientes inactivos")}${F("sinhoy","Sin registro hoy")}</div>
   <p class="small mute" id="p13Estado" role="status" style="margin:6px 0 0">${SH.proErr?`<b style="color:var(--bad,#b91c1c)">No se pudo actualizar (${esc(fmtDT(SH.proErr.at))}).</b> Ves los datos de la última consulta correcta${SH.proOk?" ("+esc(fmtDT(SH.proOk))+")":""}.`:SH.proOk?"Actualizado "+esc(fmtDT(SH.proOk)):""}${hidUrg?` · <button class="link" data-act="p13F" data-v="rev">⚠ ${hidUrg} ${hidUrg===1?"paciente requiere":"pacientes requieren"} revisión y no ${hidUrg===1?"aparece":"aparecen"} con este filtro</button>`:""}${B13.newAct?` · <button class="link" data-act="p13Reorder">Hay actividad nueva: reordenar</button>`:""}</p></div>`;
  return head+(vis.length?vis.map(r=>{const p=r.p,op=B13.open===p.id,dz=p13Doses(p),pn=p13Pain(p),sy=p13Sync(p),tp={tratamiento:"Tratamiento",entrenamiento:"Entrenamiento",mixto:"Mixto",pend:"Por determinar"}[p13Tipo(p)];
   const last=r.lastPhysicalDay?(r.lastPhysicalDay===today()?"Hoy":fmtDate(r.lastPhysicalDay))+(r.lastPhysicalAt?" "+hhmm(r.lastPhysicalAt):""):"Sin registro conocido";
   return`<div class="card p13row${op?" open":""}" data-pid="${p.id}" style="padding:8px 12px;margin:6px 0"><button type="button" class="p13h tap" data-act="p13Open" data-id="${p.id}" aria-expanded="${op}" aria-controls="p13f_${p.id}" style="all:unset;cursor:pointer;display:flex;gap:8px;align-items:center;width:100%;min-height:44px;flex-wrap:wrap">
-   <b style="font-size:17px;flex:1 1 160px">${esc(r.name)}</b>${r.reviewUrgent?`<span class="pill bad">Requiere revisión</span>`:""}<span class="pill">${tp}</span><span class="small">Actividad física: <b>${esc(last)}</b></span><span class="small">Hoy: <b>${dz?dz.done+" de "+dz.pres+" dosis":"Por confirmar"}</b></span><span class="small">${pn?"Molestia "+pn.v+"/10 ("+esc(fmtDate(pn.d))+")":"Sin reporte de molestias"}</span><span class="small">${(df=>df?"Dificultad: «le costó» ("+esc(fmtDate(df.d))+")":"Sin dificultades reportadas")(p13Dif(p))}</span><span class="pill ${sy.c}">${esc(sy.t)}</span><span aria-hidden="true">${op?"▲":"▼"}</span></button>
+   <b style="font-size:17px;flex:1 1 160px">${esc(r.name)}</b>${r.reviewUrgent?`<span class="pill bad">Requiere revisión</span>`:""}${r.msgNew?`<span class="pill warn">Mensaje nuevo</span>`:""}${r.painDif?`<span class="pill warn">Dolor o dificultades · 7 días</span>`:""}${r.idle7?`<span class="pill">Sin actividad hace 7+ días</span>`:""}<span class="pill">${tp}</span><span class="small">Actividad física: <b>${esc(last)}</b></span><span class="small">Hoy: <b>${dz?dz.done+" de "+dz.pres+" dosis":"Por confirmar"}</b></span><span class="small">${pn?"Molestia "+pn.v+"/10 ("+esc(fmtDate(pn.d))+")":"Sin reporte de molestias"}</span><span class="small">${(df=>df?"Dificultad: «le costó» ("+esc(fmtDate(df.d))+")":"Sin dificultades reportadas")(p13Dif(p))}</span><span class="pill ${sy.c}">${esc(sy.t)}</span><span aria-hidden="true">${op?"▲":"▼"}</span></button>
    ${op?`<div id="p13f_${p.id}" role="region" aria-label="Ficha de ${esc(r.name)}">${p13SyncBox(p)}${historyBox15(p.id)}${card(p)}</div>`:""}</div>`}).join(""):`<div class="card"><p class="mute">Ningún paciente coincide con la búsqueda o el filtro.</p></div>`)}
 setTimeout(()=>{A.p13Open=e=>{const id=+e.dataset.id;B13.open=B13.open===id?null:id;if(B13.open==null){B13.ord=null;B13.newAct=false}SH.open=B13.open;render();const el=document.querySelector(`[data-pid="${id}"] .p13h`);if(el)el.focus()};
  A.p13F=e=>{B13.filt=e.dataset.v;render()};A.p13Reorder=()=>{B13.ord=null;B13.newAct=false;render()}},0);
@@ -3002,7 +3263,7 @@ function reset15(){
 function admin15(){
  if(!M?.is_admin)return ""
  return `<section class="card" aria-label="Diagnóstico local"><h3>Estado de esta instalación</h3>
- <p>${esc(APP_BUILD)} · Solo laboratorio</p>
+ <p>${esc(APP_BUILD)} · ${({produccion:"Producción",replica:"Réplica de prueba"})[typeof ENV==="object"&&ENV?ENV.name:""]||"Solo laboratorio"}</p>
  <ul><li>Red del dispositivo · ${navigator.onLine?"en línea":"sin conexión"}</li>
  <li>PWA · ${navigator.serviceWorker?.controller?"controlador activo":"sin controlador confirmado"}</li>
  <li>Guía · ${guiaVoces()?"voz local en español disponible":"contador visual disponible"}</li>
@@ -3598,6 +3859,233 @@ setTimeout(()=>{try{if(pausa23()){aislar23();render();refrescarSrv23().then(()=>
  * acción fue crear una cuenta, y una persona que vuelve a entrar en la misma pestaña veía el formulario de alta. No cambia permisos ni datos. */
 if(typeof resetSyncRun==="function"){const _rs_acc23=resetSyncRun;resetSyncRun=function(){const r=_rs_acc23.apply(this,arguments);try{if(!session&&authMode==="up"){authMode="in"}/* 2B23-X3: no tocar authMsg (aviso de cuenta eliminada) */}catch(_){}return r}}
 
+</script>
+<script>
+/* v81 · código nuevo de la Fase A (separado del último script de v80) */
+if(window.__reset15Pend){window.__reset15Pend=false;try{reset15()}catch(_){}}
+
+/* ===== v81 · F5 (B2/C7): conteo de vínculos que esperan autorización de salud. Solo un número; nunca identidades. ===== */
+var PEND81=null;
+function p81Pend(){return (typeof PEND81==="number"&&PEND81>0)?`<p class="banner small" role="status" data-p81pend="${PEND81}" style="margin:6px 0 0">🔒 ${PEND81} ${PEND81===1?"vínculo espera":"vínculos esperan"} que la persona autorice el uso de sus datos de salud. Hasta entonces no verás ningún dato suyo; puedes recordárselo por tus canales habituales.</p>`:""}
+{const l81=loadShares;loadShares=async function(){const r=await l81.apply(this,arguments);const f=accountFence();if(!f||!(typeof M==="object"&&M&&M.pro)){PEND81=null;return r}
+ try{const q=await sb.rpc("pro_pending_health_count");if(!accountFenceOK(f))return r;PEND81=(q&&!q.error&&Number.isInteger(q.data)&&q.data>=0)?q.data:null}catch(_){if(accountFenceOK(f))PEND81=null}return r}}
+{const rs81=resetSyncRun;resetSyncRun=function(){PEND81=null;return rs81.apply(this,arguments)}}
+/* ===== fin v81 · F5 ===== */
+
+/* ===== v81 · A1 tema claro u oscuro: preferencia de ESTE dispositivo (no viaja a la cuenta ni al servidor). Por defecto, oscuro. ===== */
+function tema81(){try{return localStorage.getItem(LSP+".tema")==="claro"?"claro":"oscuro"}catch(_){return"oscuro"}}
+function tema81Aplicar(){const c=tema81()==="claro";document.documentElement.classList.toggle("light",c);const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",c?"#F5F7FA":"#0A1422")}
+function tema81Card(){const c=tema81()==="claro";return`<div class="card"><h3>Tema</h3><div class="row" role="group" aria-label="Tema"><button class="btn tap${c?"":" pri"}" data-act="tema81" data-v="oscuro" aria-pressed="${!c}">Oscuro</button><button class="btn tap${c?" pri":""}" data-act="tema81" data-v="claro" aria-pressed="${c}">Claro</button></div></div>`}
+A.tema81=e=>{try{localStorage.setItem(LSP+".tema",e.dataset.v==="claro"?"claro":"oscuro")}catch(_){}tema81Aplicar();render()};
+try{tema81Aplicar()}catch(_){}
+/* ===== fin v81 · A1 ===== */
+
+/* ===== v81 · A2 navegación: barra inferior + «Más» (teléfono) y menú lateral (escritorio). Mismas pestañas que tabsList(). ===== */
+let NAVMAS81=false;
+const NAV81={dia:["Inicio","Inicio"],entreno:["Mi entrenamiento","Entreno"],pauta:["Mi tratamiento","Pauta"],pacientes:["Pacientes","Pacientes"],evolucion:["Mi evolución","Evolución"],misiones:["Mis hábitos","Hábitos"],progreso:["Mis logros","Logros"],bitacora:["Mi bitácora","Bitácora"],planes:["Mi membresía","Membresía"],ajustes:["Mi perfil y ajustes","Perfil"],admin:["Administración","Admin"]};
+const ICO81={dia:"M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z",entreno:"M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12",pauta:"M9 3h6v3H9zM7 4.5H5V21h14V4.5h-2M8 11h8M8 15h8M8 19h5",pacientes:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4a3.5 3.5 0 0 1 0 7M18 14.5c2.5.5 4 2.5 4 5.5",evolucion:"M3 17l6-6 4 4 8-8M15 7h6v6",misiones:"M4 6l2 2 3-3M11 7h9M4 13l2 2 3-3M11 14h9M11 20h9",progreso:"M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a3 3 0 0 0 4 3M16 6h4v1a3 3 0 0 1-4 3M12 13v4M8 21h8M9 17h6",bitacora:"M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11",planes:"M3 6h18v12H3zM3 10h18M7 15h4",ajustes:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 4-6 8-6s8 2 8 6",kine:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",mas:"M5 12h.01M12 12h.01M19 12h.01",admin:"M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4"};
+function ico81(k){return`<span class="ni" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${k==="mas"?3.2:1.9}" stroke-linecap="round" stroke-linejoin="round"><path d="${ICO81[k]||""}"/></svg></span>`}
+function nav81(){const ks=tabsList().map(x=>x[0]),pro=ks.includes("pacientes");
+ const bar=["dia","entreno",pro?"pacientes":"pauta","evolucion"].filter(k=>ks.includes(k));
+ const orden=["dia","entreno","pauta","pacientes","admin","evolucion","misiones","progreso","bitacora","planes","ajustes"].filter(k=>ks.includes(k)).concat(ks.filter(k=>!NAV81[k]));
+ const nom=(k,i)=>NAV81[k]?NAV81[k][i]:((tabsList().find(x=>x[0]===k)||[k,k])[1]);
+ const enMas=!bar.includes(tab);
+ const menu=orden.map(k=>`<button class="nm" data-act="tab" data-k="${k}" aria-current="${tab===k}">${ico81(k)}<span>${esc(nom(k,0))}</span></button>`).join("")
+  +(ks.includes("pauta")?`<button class="nm" data-act="kine81" aria-current="false">${ico81("kine")}<span>Mi kinesiólogo</span></button>`:"");
+ return`<div class="nbar">${bar.map(k=>`<button class="nb" data-act="tab" data-k="${k}" aria-current="${tab===k}">${ico81(k)}<span>${esc(nom(k,1))}</span></button>`).join("")}<button class="nb" data-act="mas81" aria-expanded="${NAVMAS81}" aria-controls="nmenu" aria-current="${enMas}" aria-label="Perfil y más secciones">${ico81("ajustes")}<span>Perfil</span></button></div><div class="nmenu" id="nmenu" role="group" aria-label="Todas las secciones"><p class="nmtit">Todas las secciones</p>${menu}</div>`}
+A.mas81=()=>{NAVMAS81=!NAVMAS81;render();if(NAVMAS81){const b=document.querySelector("#nmenu .nm");if(b)b.focus()}};
+A.kine81=()=>{NAVMAS81=false;tab="pauta";view={};render();setTimeout(()=>{const k=document.getElementById("miKine");if(k)k.scrollIntoView({block:"start"})},30)};
+{const t81=A.tab;A.tab=e=>{NAVMAS81=false;t81.call(A,e)}}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&NAVMAS81){NAVMAS81=false;render();const b=document.querySelector("[data-act=mas81]");if(b)b.focus()}});
+/* ===== fin v81 · A2 ===== */
+
+/* ===== v81 · A3 Inicio (portada C63) ===== */
+/* Con pauta del kinesiólogo, los ejercicios de hoy quedan PRIMERO, exactamente donde estaban en v80 (prioridad clínica y acuse de
+   visualización P0.2: la pauta debe verse al abrir sin desplazarse); la portada C63 va debajo. Sin pauta, el orden completo de C63. */
+function inicio81Pantalla(){if(S.ui&&S.ui.simple&&!view.sOut)return vDia();if(typeof vInicio811==="function")return vInicio811();let conRx=false;try{conRx=!!rxAll().length}catch(_){}
+ return conRx?vDia()+inicio81(false,false,true):inicio81()+vDia()}
+function inicio81(compacta,soloAccesos,sinTitulo){if(S.ui&&S.ui.simple&&!view.sOut)return"";const ks=tabsList().map(x=>x[0]);
+ const acc=(act,k,ic,t,sub)=>`<button class="acc81" data-act="${act}"${k?` data-k="${k}"`:""}>${ico81(ic)}<b>${t}</b><span class="sub">${sub}</span></button>`;
+ return`${soloAccesos?"":`<section class="hero81" aria-labelledby="h81"><svg class="mnt81" viewBox="0 0 420 160" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><path d="M0 160 L120 58 L170 98 L250 22 L330 92 L370 66 L420 104 L420 160 Z" fill="var(--panel2)"/><path d="M250 22 L276 46 L262 44 L250 56 L238 44 L226 46 Z" fill="var(--fg)" opacity=".75"/><path d="M0 160 L90 112 L150 134 L230 90 L310 128 L420 120 L420 160 Z" fill="var(--accent)" opacity=".28"/></svg><h2 id="h81">Tu recuperación <span>continúa.</span></h2><p>Entrenamiento, tratamiento y bienestar en un solo lugar.</p></section>`}
+ <div class="duo81"><button class="tile81" data-act="tab" data-k="entreno">${ico81("entreno")}<b>Mi entrenamiento</b><span class="sub">Fuerza y condición física</span><em>Ver entrenamiento →</em></button>${ks.includes("pauta")?`<button class="tile81 tra" data-act="tab" data-k="pauta">${ico81("pauta")}<b>Mi tratamiento</b><span class="sub">Ejercicios indicados por tu kinesiólogo</span><em>Ver mi pauta →</em></button>`:""}</div>
+ <div class="accs81">${acc("tab","evolucion","evolucion","Mi evolución","Tu personaje y tus XP")}${acc("tab","misiones","misiones","Mis hábitos","Tus misiones de cada día")}${ks.includes("pauta")?acc("kine81","","kine","Mi kinesiólogo","Tu pauta y con quién compartes"):""}${acc("tab","progreso","progreso","Mis logros","Tu constancia")}</div>
+ ${soloAccesos||sinTitulo?"":`<h2 class="sec81">Mi plan de hoy</h2>`}`}
+/* ===== v81 · A4 «Ver detalle»: el texto completo NO cambia ni se borra; queda oculto tras un botón accesible y la línea aprobada
+   el 20-12 queda visible. Nunca se oculta un bloque que contenga botones, enlaces o campos. ===== */
+const VD81=[
+ {id:"r6",h:"Resumen de salud y entrenamiento",p:"Contiene datos de salud, compártelo solo con el personal de salud",l:"Contiene datos de salud: compártelo solo con tu equipo de salud."},
+ {id:"r9",p:"Anota cómo te fue. Tus notas son privadas",l:"Tus notas son privadas: tu kinesiólogo no las ve. Si es una urgencia, llama al SAMU 131."},
+ {id:"r10",h:"Notas de meses archivados",p:"Las notas de meses cerrados se guardan",l:"Tus notas antiguas siguen guardadas en tu cuenta."},
+ {id:"r11",p:"Una sola prueba por cuenta, sin tarjeta",l:"Una prueba por cuenta, sin tarjeta ni cobros automáticos."},
+ {id:"r12",p:"Toca Pagar y completa el pago en Mercado Pago",l:"Pagas en Mercado Pago y tu acceso se activa cuando lo aprueba."},
+ {id:"r14",h:"Tus datos",p:"Si lo das, tu kinesiólogo podrá llamarte",l:"Opcional: tu kinesiólogo podrá llamarte."},
+ {id:"r15",h:"Tus datos",p:"Registrar el número de quien te ayuda no le autoriza",l:"Si es de quien te ayuda, esa persona no recibe tus datos de salud."},
+ {id:"r18",h:"Con quién compartes tu avance",p:"Ve: tu cumplimiento, sesiones",l:"Ve tu cumplimiento, sesiones, dolor y alertas; no ve tu bitácora ni tus pagos."},
+ {id:"r19",h:"Con quién compartes tu avance",p:"Al dejar de compartir, esa persona deja de ver",l:"Si dejas de compartir, deja de ver tu avance desde ese momento."},
+ {id:"r21",h:"Avisos con la app cerrada",p:"Te llega una notificación a la hora de cada misión",l:"Te avisa a la hora de cada misión aunque la app esté cerrada."},
+ {id:"r22",h:"Avisos con la app cerrada",p:"El aviso usa el sonido de notificaciones",l:"Usa el sonido de notificaciones de tu teléfono."},
+ {id:"r23",h:"Tu opinión",p:"¿Algo no se entiende, falla o te gustaría",l:"¿Algo falla o no se entiende? Cuéntanos."},
+ {id:"r26",p:"Tus XP vienen de tus hábitos y de las sesiones",l:"Tus XP vienen de tus hábitos y tu plan; los ejercicios del kine se cuentan aparte."}];
+const VD81OPEN=new Set();
+function vd81Aplicar(){const m=document.getElementById("main");if(!m)return;
+ for(const r of VD81){const cands=[...m.querySelectorAll("p,span,div,label")].filter(el=>(el.textContent||"").trim().replace(/\s+/g," ").startsWith(r.p));
+  for(const el of cands){if(el.dataset.vd81)continue;const pa=el.parentElement;if(pa&&pa!==m&&(pa.textContent||"").trim().replace(/\s+/g," ").startsWith(r.p))continue;
+   if(el.querySelector("button,a,input,select,textarea,label,details"))continue;
+   if(r.h){const c=el.closest(".card,section,form");const t=c&&c.querySelector("h2,h3");if(!t||(t.textContent||"").trim().indexOf(r.h)!==0)continue}
+   const id="vd81_"+r.id+"_"+Math.random().toString(36).slice(2,7),abierto=VD81OPEN.has(r.id);el.id=el.id||id;el.dataset.vd81=r.id;el.hidden=!abierto;
+   const l=document.createElement(el.tagName==="SPAN"?"span":"p");l.className="vd81l "+(el.className||"");l.style.display=el.tagName==="SPAN"?"block":"";l.dataset.vd81l=r.id;l.hidden=abierto;
+   l.innerHTML=esc(r.l)+` <button type="button" class="vd81b" data-act="vd81" data-k="${r.id}" aria-expanded="false" aria-controls="${el.id}">Ver detalle</button>`;el.parentNode.insertBefore(l,el)}}}
+A.vd81=e=>{const k=e.dataset.k;VD81OPEN.add(k);document.querySelectorAll(`[data-vd81l="${k}"]`).forEach(x=>x.hidden=true);document.querySelectorAll(`[data-vd81="${k}"]`).forEach((x,i)=>{x.hidden=false;if(!i){x.setAttribute("tabindex","-1");x.focus()}})};
+{const r81=render;render=function(){r81.apply(this,arguments);try{vd81Aplicar()}catch(_){}}}
+/* ===== fin v81 · A3/A4 ===== */
+/* Este script carga al final: si la app ya se dibujó antes (con la navegación de respaldo), se repinta una vez con la de v81. */
+try{const m=document.getElementById("main");if(m&&m.childElementCount&&typeof render==="function")render()}catch(_){}
+
+/* ===== v81 · B1 Administración (solo datos administrativos reales) ===== */
+function vAdmin81(){if(!(typeof M==="object"&&M&&M.is_admin))return`<div class="card"><p>Esta sección es solo para administración.</p></div>`;
+ const L=ADM&&Array.isArray(ADM.list)?ADM.list.map(u=>Object.assign({},u,{g:admGroup(u)})):null,c=k=>L?L.filter(u=>u.g===k).length:"…";
+ const nuevos=L?L.filter(u=>u.created_at&&Date.now()+skew-Date.parse(u.created_at)<=30*DAY).length:"…",wa=L?L.filter(u=>u.wa_ok).length:"…";
+ const act=L?L.filter(u=>u.g==="activo"||u.g==="porvencer").length:"…";
+ const K=(n,t,cl)=>`<div class="kpi81 ${cl||""}"><span class="n">${n}</span><span class="t">${t}</span></div>`;
+ const aud=ADM&&Array.isArray(ADM.audit)?ADM.audit.slice(0,8):null;
+ return`<div><div class="eyebrow">Gestión de la plataforma</div><h1>Administración.</h1><p class="mute">Membresías, pagos, auditoría y comentarios. Solo datos administrativos: aquí no hay datos de salud, pautas ni bitácoras.</p></div>
+ <section class="kpis81" aria-label="Indicadores de membresías">${K(L?L.length:"…","Cuentas registradas")}${K(act,"Membresías activas","ok")}${K(c("porvencer"),"Vencen en 7 días","warn")}${K(c("vencido"),"Membresías vencidas","bad")}${K(c("susp"),"Cuentas suspendidas")}${K(c("sin"),"Sin membresía")}${K(nuevos,"Cuentas nuevas (30 días)")}${K(wa,"Aceptan avisos por WhatsApp")}</section>
+ <section class="card adm81" aria-labelledby="aud81"><div class="row sp"><h3 id="aud81">Auditoría reciente</h3><span class="pill">${ADM&&ADM.audit?ADM.audit.length:0} movimientos</span></div>${aud?`<div class="scroll"><table><tr><th>Fecha</th><th>Acción</th><th>Detalle</th></tr>${aud.length?aud.map(a=>`<tr><td>${fmtDT(Date.parse(a.at))}</td><td>${esc(a.action)}</td><td>${esc(a.detail||"")}</td></tr>`).join(""):`<tr><td colspan="3">Sin movimientos.</td></tr>`}</table></div><p class="mute small">El registro completo, con la cuenta afectada, está más abajo en «Auditoría».</p>`:`<p class="mute">Cargando…</p>`}</section>
+ <section class="card seg81" aria-labelledby="seg81"><h3 id="seg81">Seguridad y privacidad</h3><ul class="small">
+  <li>Cada pago o aplazamiento se confirma en el servidor; un mismo número de operación no suma días dos veces.</li>
+  <li>Toda operación de administración queda en la auditoría con fecha y detalle.</li>
+  <li>Esta vista no recibe datos de salud: el servidor solo entrega correo, membresía y preferencias de contacto.</li>
+  <li>Los roles de profesional y de administración se asignan en el servidor; esta versión no los cambia desde la app.</li></ul></section>
+ ${admLegacy81()}`}
+/* ===== fin v81 · B1 ===== */
+
+/* ===== v81.1 · C63 fiel (solo interfaz) ===== */
+const IC811={target:"M12 3a9 9 0 1 0 9 9M12 7a5 5 0 1 0 5 5M12 11a1 1 0 1 0 1 1M13 11l6-6M16 4h3v3",leaf:"M5 19c9 0 14-6 14-14C10 5 5 10 5 19zM5 19l8-8",shield:"M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6zM9 12l2 2 4-4",
+ heart:"M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z",dumb:"M6 7v10M3 9v6M18 7v10M21 9v6M6 12h12",star:"M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z",
+ info:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5M12 8h.01",users:"M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5M16 4a3.5 3.5 0 0 1 0 7M18 14.5c2.5.5 4 2.5 4 5.5",
+ card:"M3 6h18v12H3zM3 10h18M7 15h4",clock:"M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 7v5l3 2",alert:"M12 3l10 18H2zM12 10v5M12 18h.01",check:"M5 12l5 5 9-10",
+ lock:"M6 11h12v10H6zM8 11V8a4 4 0 0 1 8 0v3",doc:"M7 3h7l4 4v14H7zM14 3v4h4M9 12h6M9 16h6",msg:"M4 5h16v11H8l-4 4z",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"};
+function ic811(k,cl){return`<svg${cl?` class="${cl}"`:""} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="${IC811[k]||""}"/></svg>`}
+function mnt811(){return`<svg class="mnt811" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path class="m1" d="M0 150 L70 70 L110 100 L180 30 L250 95 L300 60 L400 120 L400 150Z" fill="#2B4A72" opacity=".75"/><path class="m2" d="M180 30 L205 52 L192 50 L180 62 L168 50 L156 52Z" fill="#E9F1FB" opacity=".85"/><path class="m3" d="M0 150 L90 105 L150 130 L230 90 L310 125 L400 100 L400 150Z" fill="#1D3556"/></svg>`}
+/* «Visto» de cada versión de pauta en ESTE dispositivo: se anota cuando la app encola el acuse «visualizada» (P0.2). Solo decide el «!». */
+function vistos811(){try{return JSON.parse(localStorage.getItem(LSP+".rxv811")||"[]")}catch(_){return[]}}
+{const aq=ackQueue;ackQueue=function(stage,motivo,ids){const r=aq.apply(this,arguments);try{if(stage==="visualizada"&&Array.isArray(ids)){const v=vistos811();for(const x of SH.mine||[])if(x&&ids.includes(x.id)&&x.rxAt){const k=x.id+"|"+x.rxAt+"|"+rxVer(x.rx);if(!v.includes(k))v.push(k)}localStorage.setItem(LSP+".rxv811",JSON.stringify(v.slice(-60)))}}catch(_){}return r}}
+function traHoy811(){try{if(!S.onboard||!S.onboard.health)return{t:"Ejercicios indicados por tu kinesiólogo",b:0};
+ const L=(SH.mine||[]).filter(x=>x&&x.eligible!==false&&Array.isArray(x.rx)&&x.rx.length);if(!L.length)return{t:"Aún sin ejercicios indicados",b:0};
+ if(rxPause())return{t:"En pausa: lee la indicación",b:1};
+ const v=vistos811(),nuevo=L.some(x=>x.rxAt&&!v.includes(x.id+"|"+x.rxAt+"|"+rxVer(x.rx)));
+ const its=L.flatMap(x=>x.rx).filter(it=>rxVisible(it)),cnt=rxCnt(its),hechos=cnt.filter(it=>rxDoneAll(it)).length,pend=cnt.length-hechos;
+ if(nuevo)return{t:"Tu kinesiólogo actualizó tu pauta",b:1};
+ if(pend>0)return{t:`${hechos} de ${cnt.length} ejercicios de hoy`,b:1};
+ return{t:cnt.length?"Hoy: todo hecho ✓":"Hoy no te tocan ejercicios",b:0}}catch(_){return{t:"Ejercicios indicados por tu kinesiólogo",b:0}}}
+function entHoy811(){try{const tr=trainReady();if(tr==="paused"||tr==="hold")return{t:"Plan en pausa",b:0};if(tr!=="ok")return{t:"Fuerza y condición física",b:0};
+ if(sessionToday())return{t:"Sesión de hoy registrada ✓",b:0};if(typeof lvUp==="function"&&lvUp())return{t:"Puedes revisar tu avance de etapa",b:1};
+ return todayTrain()==="caminata"?{t:planWalkKine()?"Hoy: caminata indicada":`Hoy: caminata de ${S.train.plan.walk} min`,b:1}:{t:`Hoy: fuerza · etapa ${S.train.stage}`,b:1}}catch(_){return{t:"Fuerza y condición física",b:0}}}
+/* Avisos clínicos que NO se esconden en Inicio (seguridad): pausa de la pauta, plan en pausa e indicación del kine para hoy. */
+function avisos811(){const o=[];try{const p=rxPause();if(p&&S.onboard&&S.onboard.health&&(SH.mine||[]).some(x=>Array.isArray(x.rx)&&x.rx.length))o.push(`<div class="av811 bad" role="alert">${ic811("alert")}<div><b>Tu pauta está en pausa</b><p>${rxPauseMsg(p)}</p><button class="btn tap" data-act="tab" data-k="pauta">Ver mi tratamiento</button></div></div>`)}catch(_){}
+ try{const tr=trainReady();if(tr==="paused"||tr==="hold"){const m=trPauseMsg(tr);if(m&&m.bad)o.push(`<div class="av811 bad" role="status">${ic811("alert")}<div><b>${esc(m.eb)}: ${esc(m.t)}</b>${m.sub?`<p>${m.sub}</p>`:""}</div></div>`)}}catch(_){}
+ try{const prl=planRelToday();if(prl){const t=planRelTxt(prl);o.push(`<div class="av811" role="status" id="planRel811">${ic811("info")}<div><b>Hoy · indicación de tu kinesiólogo: ${t.h}</b><p>${t.p}</p></div></div>`)}}catch(_){}
+ return o.join("")}
+function vInicio811(){const d=today(),ms=dayMissions(d),done=S.done[d]||{},n=ms.filter(m=>done[m.id]).length,xp=totalXP(),si=stageIdx(xp),next=XP_STEPS[si+1],base=XP_STEPS[si],mo=motionOn(),ks=tabsList().map(x=>x[0]);
+ const pct=next?Math.max(0,Math.min(100,Math.round((xp-base)/(next-base)*100))):100,en=entHoy811(),tr=ks.includes("pauta")?traHoy811():null;
+ const upd=UPD?`<div class="banner ok">Hay una versión nueva de Ascenso. <button class="link tap" data-act="updNow">Comprobar actualización</button></div>`:"";
+ const ms0=memberState(),mb=memberBanner0(),pend=[simpleOffer(),waAsk(),pushBanner(),fbBanner(),ageBanner(),S.profile.av?"":`<button class="todo soft" data-act="tab" data-k="evolucion"><span class="eyebrow">Nuevo</span><b>Elige tu personaje entre ${Object.keys(PX.CH).length*2}</b><span class="go" aria-hidden="true">→</span></button>`].filter(Boolean);
+ const bang=(b,txt)=>b?`<span class="bang811" aria-hidden="true">!</span><span class="sr-only811"> · ${txt}</span>`:"";
+ const chip=m=>{const ok=!!done[m.id],mp=!ok&&mPaused(m,d);return`<button type="button" class="hc811" data-act="toggle" data-id="${m.id}" aria-pressed="${ok}"${mp?` aria-disabled="true" disabled title="${esc(mPauseWhy(m,d))}"`:""}><span class="ck" aria-hidden="true">${ok?ic811("check"):""}</span>${esc(m.name)}${mp?" · en pausa":""}</button>`};
+ return`<section class="in811" aria-labelledby="t811">${upd}${ms0.active?"":mb}
+ <h1 class="tit811" id="t811">Tu recuperación <span>continúa.</span></h1>${avisos811()}
+ <div class="lay811">
+  <button class="esc811" data-act="tab" data-k="evolucion" aria-label="Ver tu evolución. ${esc(formName(si))}: nivel ${si+1} de 16, ${xp} XP">${mnt811()}<span class="tile811">${pxSvg(myAv(),si+1,{anim:mo,label:"Tu personaje: "+formName(si)})}</span><span class="chips811" aria-hidden="true"><span class="chip811">${ic811("star")}Nivel ${si+1} de 16</span><span class="chip811 xp">${xp} XP</span><span class="fn811">${esc(formName(si))}</span></span></button>
+  <div class="duo811${tr?"":" uno"}"><button class="big811 ent" data-act="tab" data-k="entreno"><span class="ic">${ic811("dumb")}<b>Mi entrenamiento</b></span><span class="sub">${esc(en.t)}</span>${bang(en.b,"toca hoy")}</button>${tr?`<button class="big811 tra" data-act="tab" data-k="pauta"><span class="ic">${ic811("heart")}<b>Mi tratamiento</b></span><span class="sub">${esc(tr.t)}</span>${bang(tr.b,"tienes algo pendiente")}</button>`:""}</div>
+  <section class="card xp811" aria-labelledby="x811"><div class="row sp"><h2 id="x811">Mi camino de XP</h2><b>${next?`${xp} / ${next} XP`:`${xp} XP`}</b></div><div class="xbar811" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${pct}" aria-label="Avance a tu próxima forma"><i style="width:${pct}%"></i></div><p class="small" style="margin:0 0 6px">${next?`<b>${next-xp} XP</b> para ${esc(formName(si+1))}`:"Llegaste a la cumbre."}</p><p class="leg811">${ic811("info")}<span>XP = progreso lúdico (motivación y constancia), no es un indicador de recuperación clínica.</span></p></section>
+  <section class="card hab811" aria-labelledby="h811"><div class="row sp"><h2 id="h811">Mis hábitos de hoy</h2><b>${n} de ${ms.length}</b></div>${ms.length?`<div class="hch811">${ms.map(chip).join("")}</div>`:`<p class="mute" style="margin:8px 0 0">Aún no tienes hábitos para hoy.</p>`}<div class="row mas811"><button class="btn tap small" data-act="hab811" aria-expanded="${!!view.hab811}" aria-controls="hl811">${view.hab811?"Ocultar detalle":"Ver detalle, hora y temporizador"}</button><button class="btn tap small" data-act="tab" data-k="misiones">Editar mis hábitos</button></div>${view.hab811?`<div id="hl811" style="margin-top:8px">${view.form?vMissionForm():""}${ms.map(m=>missionRow(m,d,true)).join("")}<div class="row" style="margin-top:8px"><button class="btn pri" data-act="newMission">+ Nueva</button></div></div>`:""}</section>
+ </div>
+ ${vTimer()}${kineCard()}${ms0.active?mb:""}${moodCard()}${simpleBtn()}${pend.length?`<details class="card" id="pendientes"${view.pendOpen?" open":""}><summary style="font-size:17px">Pendientes de tu cuenta (${pend.length})</summary><p class="mute small" style="margin:6px 0 10px">Preferencias que puedes revisar cuando quieras.</p><div class="stack" style="gap:10px">${pend.join("")}</div></details>`:""}</section>`}
+setTimeout(()=>{A.hab811=()=>{view.hab811=!view.hab811;render();const b=document.querySelector("[data-act=hab811]");if(b)b.focus()}},0);
+/* «Mi tratamiento»: la pauta de hoy (con «Empezar») va primero; si hay pausa, vRx ya la muestra. */
+function pauta811(){try{if(rxPause())return"";const h=vRxHoy();return h?`<div class="hoy811">${h}</div>`:""}catch(_){return""}}
+/* «Mi entrenamiento»: lo que en v81 estaba en Inicio y es del plan (indicación del kine para hoy, caminata indicada, etapas). */
+function entPlan811(){let h="";try{if(trainReady()==="ok"&&!sessionToday()&&todayTrain()==="caminata"&&planWalkKine())h+=hoyCaminataKine()}catch(_){}try{h+=stageBar()}catch(_){}return h}
+/* Bienvenida (cuentas nuevas). Las tres tarjetas informan; ninguna lleva a una función que no existe. */
+function bienv811(){return`<section class="bv811" aria-labelledby="bv811t">${mnt811()}<div class="bvm"><svg class="logo811" viewBox="0 0 48 32" aria-hidden="true" focusable="false"><path d="M2 30 L17 9 L24 18 L31 6 L46 30" fill="none" stroke="#FF9B31" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Ascenso<small>× RECUPERA</small></span></div>
+ <h1 id="bv811t">¡Bienvenido a ASCENSO!</h1><p>Tu programa de ejercicio, tratamiento y hábitos con acompañamiento kinésico.</p>
+ <ul class="bvc811"><li>${ic811("target")}<div><b>Mis objetivos</b><span>Los acuerdas con tu kinesiólogo en tu evaluación.</span></div></li><li>${ic811("leaf")}<div><b>Mis hábitos</b><span>Rutinas que apoyan tu recuperación.</span></div></li><li>${ic811("shield")}<div><b>Estado de autorización</b><span class="pill warn">Pendiente</span><span>Tú decides, aquí abajo, si autorizas el uso de tus datos de salud.</span></div></li></ul>
+ <button class="btn pri tap" data-act="bv811">Comenzar mi programa ›</button></section>`}
+setTimeout(()=>{A.bv811=()=>{const c=document.getElementById("obY")||document.querySelector("#main form,#main fieldset");if(c){c.scrollIntoView({block:"start",behavior:motionOn()?"smooth":"auto"});try{c.focus({preventScroll:true})}catch(_){}}}},0);
+/* Campana: solo cuando hay avisos reales que abrir. Paciente: indicaciones/restricciones del kine y avisos de autorización.
+   Profesional: mensajes de pacientes sin leer. */
+function avisosN811(){let n=0;try{if(M&&M.pro){n=(SH.notes||[]).filter(x=>!x.read).length;return n}}catch(_){}
+ try{n+=(R2.lista||[]).length+(R2.apartados||[]).length+(HV3.aviso?1:0)+(typeof retiroPend==="function"&&retiroPend()?1:0)+(UPD?1:0)}catch(_){}return n}
+function bell811Aplicar(){const b=document.getElementById("bell811");if(!b)return;const n=session&&S&&S.onboard?avisosN811():0;b.hidden=!n;b.setAttribute("aria-label",n?`Avisos: ${n} ${n===1?"aviso":"avisos"} para revisar`:"Avisos")}
+setTimeout(()=>{A.bell811=()=>{const pro=!!(M&&M.pro);NAVMAS81=false;tab=pro?"pacientes":"dia";view={};render();setTimeout(()=>{const t=pro?document.getElementById("ppa811"):(document.getElementById("r2Pac")||document.querySelector("#main .banner"));if(t){t.scrollIntoView({block:"start"});t.setAttribute("tabindex","-1");t.focus({preventScroll:true})}},40)}},0);
+/* ---------- K1 · Panel profesional: se reorganiza el DOM que ya generan vPacientes y ptList13 (mismas acciones, mismos datos) ---------- */
+const DESK811=()=>{try{return matchMedia("(min-width:1024px)").matches}catch(_){return false}};
+function pp811Aplicar(){if(tab!=="pacientes")return;const m=document.getElementById("main");if(!m||m.querySelector(".pp811"))return;
+ const h1=[...m.querySelectorAll("h1")].find(x=>x.textContent.trim()==="Pacientes.");if(!h1)return;const hdr=h1.closest(".row.sp")||h1.parentElement;
+ const panel=document.getElementById("p13Panel");const rows=[...m.querySelectorAll(":scope > .p13row, :scope > .card")].filter(x=>x!==hdr&&x!==panel&&!x.contains(hdr));
+ const W=document.createElement("div");W.className="pp811";hdr.parentNode.insertBefore(W,hdr);
+ const left=hdr.children[0],right=hdr.children[1];
+ const PH=document.createElement("div");PH.className="pph811";PH.innerHTML=`<div class="eyebrow">Seguimiento entre sesiones</div>`;PH.appendChild(h1);h1.textContent="Panel profesional";
+ const desc=left.querySelector(":scope > p.mute");if(desc){desc.classList.add("desc811");PH.appendChild(desc)}
+ W.appendChild(PH);
+ const L=SH.pro.map(p=>{try{return p13Row(p)}catch(_){return{p}}}),conP=SH.pro.filter(p=>{try{return!!ptWeek(p)}catch(_){return false}}).length,rev=L.filter(r=>r.reviewUrgent).length,men=(SH.notes||[]).filter(x=>!x.read).length;
+ const KP=document.createElement("section");KP.className="kp811";KP.setAttribute("aria-label","Resumen de tus pacientes");
+ KP.innerHTML=`<div class="k"><b>${SH.pro.length}</b><span>Pacientes vinculados</span></div><div class="k ok"><b>${conP}</b><span>Con pauta</span></div><div class="k ${rev?"bad":""}"><b>${rev}</b><span>Requieren revisión</span></div><div class="k ${men?"warn":""}"><b>${men}</b><span>Mensajes nuevos</span></div>`;W.appendChild(KP);
+ const MID=document.createElement("div");MID.className="ppm811";
+ const avis=[...left.querySelectorAll(":scope > .banner, :scope > p.banner, :scope > details, :scope > [data-p81pend]")],dk=DESK811();
+ const AL=document.createElement("details");AL.className="ppa811";AL.id="ppa811";AL.open=dk||!!view.al811;AL.innerHTML=`<summary><h2>${ic811("alert")}Alertas y avisos</h2><span class="cnt${avis.some(x=>x.classList.contains("bad"))?" bad":""}">${avis.some(x=>x.classList.contains("bad"))?"⚠ pausa clínica · ":""}${avis.length?avis.length+(avis.length===1?" aviso":" avisos"):"sin alertas"}</span></summary>`;
+ AL.addEventListener("toggle",()=>{if(!DESK811())view.al811=AL.open});avis.forEach(x=>AL.appendChild(x));
+ if(!avis.length)AL.insertAdjacentHTML("beforeend",`<p class="vacio">Sin alertas por ahora.</p>`);MID.appendChild(AL);
+ const RS=document.createElement("details");RS.className="ppa811 ppr811";RS.open=DESK811();RS.innerHTML=`<summary>Resumen de 7 días y actualización</summary>`;
+ [...left.children].forEach(x=>{if(x!==h1&&!x.classList.contains("eyebrow"))RS.appendChild(x)});if(right){[...right.children].forEach(x=>RS.appendChild(x))}if(dk)MID.appendChild(RS);else{RS.className="ppr811";AL.appendChild(RS)}
+ const LI=document.createElement("section");LI.className="ppl811";LI.setAttribute("aria-labelledby","ppl811t");LI.innerHTML=`<h2 id="ppl811t">Mis pacientes (${SH.pro.length})</h2>`;
+ if(panel)LI.appendChild(panel);rows.forEach(x=>LI.appendChild(x));
+ if(dk){W.appendChild(LI);W.appendChild(MID)}else{W.appendChild(MID);W.appendChild(LI)}hdr.remove();
+ /* Teléfono: buscador sin rótulo visible (sigue rotulado para lectores) y «Seguimiento» dentro de «Más filtros». */
+ if(panel){const q=panel.querySelector("#p13Q");if(q&&q.closest("label"))q.closest("label").classList.add("lq811")}
+ /* Teléfono: filtros secundarios en «Más filtros» (siguen siendo un grupo de filtros, con sus conteos). */
+ const g=panel&&panel.querySelector('[role=group][aria-label="Filtros"]');if(g){const sec=["dol","inact","sinhoy"],act=B13&&B13.filt;const D=document.createElement("details");D.className="mf811";D.open=DESK811()||sec.includes(act);
+  D.innerHTML=`<summary>Más filtros${sec.includes(act)?" · 1 activo":""}</summary><div class="row" style="gap:6px;flex-wrap:wrap" role="group" aria-label="Más filtros"></div>`;const box=D.querySelector("div");
+  [...g.querySelectorAll("[data-act=p13F]")].filter(b=>sec.includes(b.dataset.v)).forEach(b=>box.appendChild(b));g.after(D);
+  if(!DESK811()){const st=panel.querySelector("#p13T"),lb=st&&st.closest("label");if(lb){lb.style.display="block";lb.style.marginTop="8px";D.appendChild(lb);if(B13.tipo&&B13.tipo!=="todos")D.open=true}}}
+ /* Filas: iniciales y una línea de datos. */
+ LI.querySelectorAll(".p13row").forEach(r=>{const h=r.querySelector(".p13h");if(!h||h.querySelector(".av811i"))return;const nm=(h.querySelector("b")||{}).textContent||"";
+  const ini=nm.trim().split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join("").toUpperCase()||"·";h.insertAdjacentHTML("afterbegin",`<span class="av811i" aria-hidden="true">${esc(ini)}</span>`);
+  const meta=document.createElement("span");meta.className="meta811";[...h.querySelectorAll(":scope > span.small")].forEach(x=>meta.appendChild(x));const fl=h.querySelector(':scope > span[aria-hidden="true"]:last-child');h.insertBefore(meta,fl||null)});
+ /* Escritorio: la ficha abierta va al costado (sigue siendo la misma región, con su id). */
+ if(DESK811()){const DET=document.createElement("section");DET.className="ppd811";DET.setAttribute("aria-label","Ficha del paciente seleccionado");const op=LI.querySelector(".p13row.open");
+  if(op){const f=op.querySelector('[id^="p13f_"]');const cab=document.createElement("div");cab.className="card p13row open";cab.dataset.pid811=op.dataset.pid;const t=op.querySelector(".p13h b");
+   const J=[["top","Resumen"],["[data-act=rxOpen],[data-act=rxSave]","Pauta"],["[data-act=ptOpen]","Sesiones"],["details>summary","Mensajes",x=>/Mensajes del paciente/.test(x.textContent)],["[data-act=ptPrint]","Informe"]].filter(([q,n,fl])=>q==="top"||(f&&[...f.querySelectorAll(q)].some(fl||(()=>true))));
+   cab.innerHTML=`<div class="row sp" style="position:sticky;top:0;z-index:2;background:var(--panel);padding-bottom:6px"><h2 style="margin:0">${esc(t?t.textContent:"")}</h2><button class="btn tap small" data-act="p13Open" data-id="${esc(op.dataset.pid)}">Cerrar ficha</button><nav class="pj811" aria-label="Ir a una parte de la ficha">${J.map(([q,n])=>`<button type="button" class="btn tap small" data-act="pj811" data-q="${esc(q)}" data-n="${esc(n)}">${n}</button>`).join("")}</nav></div>`;if(f)cab.appendChild(f);DET.appendChild(cab)}
+  else DET.innerHTML=`<div class="ppf811">Elige un paciente de la lista para ver su ficha, su pauta y sus registros.</div>`;W.appendChild(DET)}}
+setTimeout(()=>{A.pj811=e=>{const box=document.querySelector(".ppd811 [id^=p13f_]");if(!box)return;const q=e.dataset.q;let el=q==="top"?box:[...box.querySelectorAll(q)].find(x=>e.dataset.n!=="Mensajes"||/Mensajes del paciente/.test(x.textContent));if(!el)return;if(el.tagName==="SUMMARY"&&el.parentElement)el.parentElement.open=true;el.scrollIntoView({block:"start",behavior:motionOn()?"smooth":"auto"});try{el.focus({preventScroll:true})}catch(_){}}},0);
+{const r811=render;render=function(){r811.apply(this,arguments);try{bell811Aplicar()}catch(_){}try{pp811Aplicar()}catch(_){}}}
+try{let w0=DESK811();matchMedia("(min-width:1024px)").addEventListener("change",()=>{const w=DESK811();if(w!==w0){w0=w;if(tab==="pacientes")render()}})}catch(_){}
+/* ---------- D1 · Administración ---------- */
+function vAdmin811(){if(!(typeof M==="object"&&M&&M.is_admin))return`<div class="card"><p>Esta sección es solo para administración.</p></div>`;
+ const L=ADM&&Array.isArray(ADM.list)?ADM.list.map(u=>Object.assign({},u,{g:admGroup(u)})):null,c=k=>L?L.filter(u=>u.g===k).length:"…";
+ const nuevos=L?L.filter(u=>u.created_at&&Date.now()+skew-Date.parse(u.created_at)<=30*DAY).length:"…",wa=L?L.filter(u=>u.wa_ok).length:"…",act=L?L.filter(u=>u.g==="activo"||u.g==="porvencer").length:"…";
+ const K=(ic,n,t,cl)=>`<div class="k ${cl||""}">${ic811(ic)}<div><b>${n}</b><span>${t}</span></div></div>`;
+ const EST={activo:"Activa",porvencer:"Vence pronto",vencido:"Vencida",susp:"Suspendida",sin:"Sin membresía"},ord={vencido:0,porvencer:1,susp:2,activo:3,sin:4};
+ const us=L?L.slice().sort((a,b)=>(ord[a.g]-ord[b.g])||String(a.email).localeCompare(String(b.email))).slice(0,6):null;
+ const aud=ADM&&Array.isArray(ADM.audit)?ADM.audit.slice(0,6):null;
+ return`<div class="ad811"><div><div class="eyebrow">Gestión de la plataforma</div><h1>Panel de administración</h1><p class="mute" style="margin:4px 0 0">Membresías, pagos, auditoría y comentarios. Solo datos administrativos: aquí no hay datos de salud, pautas ni bitácoras.</p></div>
+ <section class="kb811" aria-label="Indicadores de membresías">${K("users",L?L.length:"…","Cuentas registradas")}${K("card",act,"Membresías activas","ok")}${K("clock",c("porvencer"),"Vencen en 7 días","warn")}${K("alert",c("vencido"),"Membresías vencidas","bad")}</section>
+ <div class="ag811">
+ <section class="ac811" aria-labelledby="us811"><div class="hd">${ic811("users")}<div><h3 id="us811">Cuentas y membresías</h3><p>Primero las que requieren acción.</p></div></div>
+  <div class="ks811"><span>Suspendidas <b>${c("susp")}</b></span><span>Sin membresía <b>${c("sin")}</b></span><span>Nuevas (30 días) <b>${nuevos}</b></span><span>Aceptan WhatsApp <b>${wa}</b></span></div>
+  ${us?`<div class="scroll"><table><tr><th>Cuenta</th><th>Membresía</th><th>Vence</th></tr>${us.length?us.map(u=>`<tr><td>${esc(u.email||"")}</td><td><span class="st811 ${u.g}">${EST[u.g]||u.g}</span></td><td>${u.expires_at?esc(fmtDate(String(u.expires_at).slice(0,10))):"—"}</td></tr>`).join(""):`<tr><td colspan="3">Sin cuentas.</td></tr>`}</table></div>`:`<p class="mute">Cargando…</p>`}
+  <p class="small mute" style="margin:8px 0 0">La lista completa y los pagos están en «Membresías y pagos».</p></section>
+ <section class="ac811" aria-labelledby="aud81"><div class="hd">${ic811("doc")}<div><h3 id="aud81">Auditoría reciente</h3><p>${ADM&&ADM.audit?ADM.audit.length:0} movimientos registrados.</p></div></div>
+  ${aud?`<div class="scroll"><table><tr><th>Fecha y hora</th><th>Acción</th><th>Detalle</th></tr>${aud.length?aud.map(a=>`<tr><td>${fmtDT(Date.parse(a.at))}</td><td>${esc(a.action)}</td><td>${esc(a.detail||"")}</td></tr>`).join(""):`<tr><td colspan="3">Sin movimientos.</td></tr>`}</table></div><p class="mute small" style="margin:8px 0 0">El registro completo, con la cuenta afectada, está más abajo en «Auditoría».</p>`:`<p class="mute">Cargando…</p>`}</section>
+ <section class="ac811" aria-labelledby="seg81"><div class="hd">${ic811("shield")}<div><h3 id="seg81">Seguridad y privacidad</h3><p>Cómo funciona esta versión.</p></div></div><ul class="sg811">
+  <li>${ic811("check")}<span>Cada pago o aplazamiento se confirma en el servidor; un mismo número de operación no suma días dos veces.</span></li>
+  <li>${ic811("check")}<span>Toda operación de administración queda en la auditoría con fecha y detalle.</span></li>
+  <li>${ic811("check")}<span>Esta vista no recibe datos de salud: el servidor solo entrega correo, membresía y preferencias de contacto.</span></li>
+  <li>${ic811("check")}<span>Los roles de profesional y de administración se asignan en el servidor; esta versión no los cambia desde la app.</span></li></ul></section>
+ <section class="ac811 ancho" aria-label="Membresías y pagos"><div class="hd">${ic811("card")}<div><h3>Membresías y pagos</h3><p>Registrar pagos comprobados, aplazar y revisar cuentas.</p></div></div>${admLegacy81()}</section>
+ </div></div>`}
+/* ===== fin v81.1 ===== */
 </script>
 </body>
 </html>
