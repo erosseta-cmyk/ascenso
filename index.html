@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-v++wTAFvvXtU4bvweMd761RmoNZJou0XLcut63b9j3I=' 'sha256-EdI6DPbpISzmh3pdEakWLDnR00mkB7D/lDMBvtqPwPw=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-oRjFvypn41URH2d75/GiBzkI82SYVBHXL3Qjflb4Puc=' 'sha256-zqbZiVLE1ZYW1TilPLgBDWeTbuBbT2opocoVRpBiK6o='; connect-src 'self' https://gtwqhrmobusntfsqebdc.supabase.co; object-src 'none'; base-uri 'self'">
+<meta http-equiv="Content-Security-Policy" content="script-src 'self' 'sha256-aN5RwjZjGrvB/61pmqX58C1nrC8N+i/cDPzfJo86Gy0=' 'sha256-EdI6DPbpISzmh3pdEakWLDnR00mkB7D/lDMBvtqPwPw=' 'sha256-5m2u4pl+QQ/JE5w8ukPTJ/in6Wfsb5JmjLwGXVXoulQ=' 'sha256-oRjFvypn41URH2d75/GiBzkI82SYVBHXL3Qjflb4Puc=' 'sha256-SpC+Rbds8wiyhVFPOmLqOxYQMZCFftRI5HRUVdglMk0='; connect-src 'self' https://gtwqhrmobusntfsqebdc.supabase.co; object-src 'none'; base-uri 'self'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A1422">
 <link rel="manifest" href="manifest.webmanifest">
@@ -618,7 +618,7 @@ function exImg(id,x){const st="width:100%;max-width:420px;border-radius:10px;dis
 /* Firmas anteriores al cambio de textos de la biblioteca: no se muestran hasta que el profesional vuelva a firmar */
 const REV_CUT="2026-11-04";
 /* Firma ligada al contenido: si cambia el texto, la leyenda de la secuencia o se rehacen las imágenes (IMGREV), la ficha vuelve a pendiente. */
-const IMGREV={ves_brandt_daroff:"v70",tob_banda:"v70",mmss_brazos:"v70",lum_gato_perro:"v70",fz_flexiones_prog:"v70",ab_oblicuo:"v70",tob_inv_ev:"v70",mmii_flex_rodilla_silla:"v70"};
+const IMGREV={tob_caminar_talones:"v812",ves_brandt_daroff:"v70",tob_banda:"v70",mmss_brazos:"v70",lum_gato_perro:"v70",fz_flexiones_prog:"v70",ab_oblicuo:"v70",tob_inv_ev:"v70",mmii_flex_rodilla_silla:"v70"};
 const EXH0={"silla":"2hd6b4","pared":"ytvy0k","puente":"uu9vzq","plancha_rod":"ussyf5","mesa":"l18dex","sentadilla":"2sgfal","puente1":"y7u90p","plancha":"tc8bfw","flex_rod":"x1u13o","zancada":"2bnaxt","flex":"4awor3","lateral":"g432ty","bulgara":"aec1p8"};
 function revHash(id){const e=EX[id]||LIB[id]||{},o={id};for(const k of["n","dose","how","care","contra","desc"])o[k]=e[k]??null;o.seq=(typeof LIBSEQ!=="undefined"&&LIBSEQ[id]&&LIBSEQ[id].s)||null;o.img=IMGREV[id]||null;let h=2166136261;const t=JSON.stringify(o);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return("00000"+h.toString(36)).slice(-6)}
 function revItem(id){return id.slice(0,33)+"_"+revHash(id)}
@@ -740,7 +740,7 @@ function savePend(){let p=dirty||saving||syncDiskError||syncHeld();try{p=p||loca
 function saveOff(){return savePend()&&/^sin conexión/.test(SYNC)}
 function saveTxt(){if(syncDiskError)return "No se pudo verificar el guardado en este teléfono. No cierres; solicita ayuda.";if(syncHeld())return "Tu cuenta no ha confirmado estos cambios. No borres la aplicación ni sus datos. El envío está detenido. Consulta a tu kinesiólogo.";if(session&&REV===null&&!savePend())return "Aún no hay un guardado confirmado en tu cuenta.";return saveOff()?"El guardado en tu cuenta está pendiente. No borres los datos de este dispositivo. Comprueba tu conexión.":savePend()?"Guardando en tu cuenta…":"✓ Guardado en tu cuenta."}
 function saveLine(st){return`<p class="savest small${saveOff()?" off":""}" role="status" style="${st||"margin:6px 0 0"}">${saveTxt()}</p>`}
-const APPV="v81", APP_BUILD="V81-1";
+const APPV="v81", APP_BUILD="V81-2";
 function save(){S.updatedAt=Date.now();S.appV=APPV;if(!S.pauseLogSince)S.pauseLogSince=today();if(session)dirty=true;const stored=cache();if(session){if(!stored){setSync("almacenamiento local no confirmado; no se envió");return}setSync("guardando…");clearTimeout(saveT);saveT=setTimeout(flush,1200)}}
 function mergeState(Lc,R){const o=JSON.parse(JSON.stringify(Lc));
  if(R.minor&&R.minor.state==="pending"&&R.onboard&&R.onboard.health===false&&o.onboard&&o.onboard.health){o.minor=R.minor;o.onboard.health=false;o.onboard.healthAt=null;o.train=blank().train;delete o.dayFb;delete o.rxFb}
@@ -852,7 +852,7 @@ async function rechazoServidor(code){const fence=accountFence();if(!fence)return
  S=Object.assign(blank(),o);REV=data.rev;dirty=true;cache();return true}catch(e){return false}}
 /* Reconfirmación: si el teléfono cree tener autorización y el servidor dice que no (retiro en otro dispositivo, términos nuevos, cuenta antigua). */
 async function verificarConsentimiento(){const fence=accountFence();if(!fence||!S.onboard||HV3.busy||retiroPend())return;const st=await healthStatus();if(!accountFenceOK(fence)||!st)return;
- if(S.onboard.health&&st.value===false){HV3.reconf=true;HV3.aviso="Tu autorización de datos de salud no está vigente en tu cuenta. Para seguir registrando dolor y entrenamiento, vuelve a confirmarla.";S.onboard.health=false;S.onboard.healthAt=null;save();render()}}
+ if(Number(st.rev)===0&&st.state_rev!=null&&REV!==null)return cuenta812(st);if(S.onboard.health&&st.value===false){HV3.reconf=true;HV3.aviso="Tu autorización de datos de salud no está vigente en tu cuenta. Para seguir registrando dolor y entrenamiento, vuelve a confirmarla.";S.onboard.health=false;S.onboard.healthAt=null;save();render()}}
 
 /* ---------- Paso 2 · Pauta v3: recibo del servidor (copia literal del criterio de C45) ---------- */
 function rxSaveAck(d,id,mode,base,op){if(!d||d.ok!==true||d.share!==id||d.mode!==mode||d.op!==op)return false;const at=mode==="borrador"?d.draftAt:d.rxAt;if(typeof at!=="string"||!Number.isFinite(Date.parse(at)))return false;if(mode==="borrador")return d.draft===true&&(!base||(Number.isFinite(Date.parse(base))&&Date.parse(at)>Date.parse(base)));if(d.draft===true)return false;return !base||(Number.isFinite(Date.parse(base))&&Date.parse(at)>Date.parse(base))}
@@ -882,7 +882,7 @@ function r2QuitarApartados(){const A2=(R2.apartados||[]).map(g=>String(g.clave||
 function top2A(){return (tab==="dia"||tab==="entreno"||tab==="pauta"||!!(S.ui&&S.ui.simple))?banner2A()+(tab==="dia"||!!(S.ui&&S.ui.simple)?menEstadoBox()+menBox():""):""}
 function banner2A(){let h="";
  if(retiroPend())h+=`<div class="banner" role="status">Retiro de la autorización de datos de salud <b>pendiente de confirmar con tu cuenta</b>. Este teléfono ya no registra datos de salud. <button class="link tap" data-act="r2Retiro">Reintentar ahora</button></div>`;
- if(HV3.aviso)h+=`<div class="banner" role="alert">${esc(HV3.aviso)}${HV3.reconf&&!retiroPend()?` <button class="link tap" data-act="giveHealth">Confirmar autorización</button>`:""}</div>`;
+ if(HV3.aviso&&!syncHeld()&&!(HV3.reconf&&typeof falta812==="function"&&falta812()))h+=`<div class="banner" role="alert">${esc(HV3.aviso)}${HV3.reconf&&!retiroPend()?` <button class="link tap" data-act="giveHealth">Confirmar autorización</button>`:""}</div>`;
  const L=R2.lista||[];
  if(L.length)h+=`<div class="card" id="r2Pac"><h3>Indicaciones de tu kinesiólogo</h3>${L.map(r=>`<p>${esc(r.mensaje)} <button class="link tap" data-act="r2Rev" data-id="${r.id}">Pedir revisión</button></p>`).join("")}${R2.err?`<p class="mute small">No se pudieron actualizar ahora; se siguen aplicando las últimas recibidas${R2.at?" ("+fmtDT(R2.at)+")":""}.</p>`:""}</div>`;
  else if(R2.err&&!R2.at&&session&&S.onboard)h+=`<p class="mute small">No se pudo comprobar si tu kinesiólogo dejó indicaciones de restricción. Se intentará de nuevo al tener conexión.</p>`;
@@ -1660,7 +1660,7 @@ function vSimple(){const d=today(),its=rxAll(),ms=dayMissions(d),done=S.done[d]|
  ${S.train&&S.train.plan?`<section class="scard"><h2>Tu plan Ascenso</h2>${tr==="ok"?(sessionToday()?`<p style="margin:0;font-size:18px"><b>Tu sesión de hoy ya está registrada.</b> ${esc(sesRes(sessionToday()))}. Próxima: ${nextTrainTxt()}.</p>${saveLine("margin:6px 0 0;font-size:16px")}${capLines()}${walkKeep()}<p style="margin:8px 0 0;font-size:16px">Para corregirlo, toca «Ver mi plan» y luego «Corregir el registro de hoy».</p><button class="btn sxl" data-act="sxPlan">Ver mi plan</button>`:planRelToday()?planRelCard(planRelToday(),1)+`<button class="btn sxl" data-act="sxPlan">Ver el Plan Ascenso</button>`:(tt==="caminata"&&planWalkKine()?`<p style="margin:0;font-size:18px"><b>Hoy tu kinesiólogo te indicó ${esc(rxWalkTxt(rxWalkToday()))}.</b> Márcala en «Ejercicios de tu kinesiólogo».</p><p style="margin:6px 0 0;font-size:16px"><b>Plan Ascenso</b> (para consulta): su caminata de hoy es de ${S.train.plan.walk} minutos. Hoy sigue la indicación de tu kinesiólogo.</p><button class="btn sxl" data-act="sxPlan">Ver el Plan Ascenso</button>`:tt==="caminata"?`<p style="margin:0;font-size:18px"><b>Tu plan de hoy indica caminar ${S.train.plan.walk} minutos.</b></p>${walkHab()?`<p style="margin:6px 0 0;font-size:17px">Tu meta personal de ${+walkHab().dur} minutos sigue guardada.</p>`:""}${capLines(1)}<button class="btn sxl" data-act="sxPlan">Ver mi caminata de hoy</button>`:`<p style="margin:0;font-size:18px">Hoy toca <b>fuerza · etapa ${S.train.stage}</b>.</p>${capLines()}${walkKeep()}<button class="btn sxl" data-act="sxPlan">Hacer mi plan de hoy</button>`)):`<p style="margin:0;font-size:18px"><b>${trPauseMsg(tr).t}.</b>${trPauseMsg(tr).sub?" "+trPauseMsg(tr).sub:""}</p><button class="btn sxl" data-act="sxPlan">Ver mi plan</button>`}</section>`:""}
  ${ms.length?`<section class="scard"><h2>Tus hábitos de hoy</h2><p class="mute" style="margin:0">Toca cada uno cuando lo cumplas.</p>${ms.map(m=>!done[m.id]&&mPaused(m,today())?`<div class="srow" aria-disabled="true" style="opacity:.75"><span><b>${esc(m.name)}</b><small>${mPauseWhy(m,today())}</small></span><span class="sst" aria-label="En pausa">⏸</span></div>`:`<button class="srow${done[m.id]?" ok":""}" data-act="toggle" data-id="${m.id}"><span><b>${esc(m.name)}</b>${walkNote(m)?`<small>Tu meta personal · hoy va primero tu plan</small>`:walkApart(m)?`<small>${walkApartTxt(1)}</small>`:m.time?`<small>${esc(m.time)}</small>`:""}</span><span class="sst" aria-label="${done[m.id]?"Cumplido":"Pendiente"}">${done[m.id]?"✓":""}</span></button>`).join("")}</section>`:""}
  ${kineCard()}
- <section class="scard"><h2>¿Cómo te sentiste hoy?</h2>${sScale("tired","Cansancio",fb.tired)}${sScale("pain","Dolor",fb.pain)}${fb.pain>=6?`<p class="banner bad" style="margin:12px 0 0;font-size:17px">Con dolor de ${fb.pain} de 10, no sigas con ejercicios hoy sin hablar antes con tu kinesiólogo. ${SH.mine.length?"Él verá este aviso.":""} Si el dolor es muy fuerte o aparece de golpe, llama al SAMU 131.</p>${samuBox("10px 0 0")}`:""}</section>
+ ${typeof sinSalud812==="function"&&sinSalud812()?dolorCard812():`<section class="scard"><h2>¿Cómo te sentiste hoy?</h2>${sScale("tired","Cansancio",fb.tired)}${sScale("pain","Dolor",fb.pain)}${fb.pain>=6?`<p class="banner bad" style="margin:12px 0 0;font-size:17px">Con dolor de ${fb.pain} de 10, no sigas con ejercicios hoy sin hablar antes con tu kinesiólogo. ${SH.mine.length?"Él verá este aviso.":""} Si el dolor es muy fuerte o aparece de golpe, llama al SAMU 131.</p>${samuBox("10px 0 0")}`:""}</section>`}
  ${sProg()}
  <div class="stack" style="gap:10px"><button class="btn sbtn" data-act="sxMore">⚙️ Más opciones</button><button class="btn sbtn" data-act="simpleOff">Salir del modo simple</button></div></div>`}
 function vSimpleEx(){const its=rxAll(),x=view.sx;if(x.step==="end")return`<div class="simple"><section class="scard" style="text-align:center"><p style="font-size:56px;margin:0">🎉</p><h2 style="font-size:28px">¡Terminaste tus ejercicios de hoy!</h2><p style="font-size:18px">Muy bien. Ahora cuéntanos cómo te sentiste.</p><button class="btn pri sxl" data-act="sxHome">Volver a Hoy</button></section></div>`;
@@ -1910,7 +1910,7 @@ document.addEventListener("submit",e=>{e.preventDefault();const id=e.target.id;
  else if(id==="sokForm"){toast("La autorización la registra tu kinesiólogo desde su panel.")}
   else if(id==="planForm"){S.train.plan={days:$("#pDays").value,walk:+$("#pWalk").value,since:today()};S.train.senior=$("#pSenior").checked;save();render();toast("Plan activado")}
  else if(id==="logForm"){if(sessionToday())return render();const tt=todayTrain(),res=e.target.res.value,l=view.log;if(!res)return toast("Indica si la sesión fue completa o parcial.");if(l.borg==null||l.pain==null)return toast("Marca tu esfuerzo y tu dolor de 0 a 10.");const exN=tt==="fuerza"?STAGES[S.train.stage-1][1].length:0,exL=[...document.querySelectorAll("#logForm .logEx:checked")].map(x=>x.value);if(exN&&!exL.length)return toast("Marca los ejercicios que hiciste.");if(exN&&res==="completa"&&exL.length<exN)return toast("Marcaste «Completa», pero faltan ejercicios. Márcalos o elige «Parcial».");if($("#logAlert").checked){const sx=[...document.querySelectorAll("#logForm .sxk:checked")].map(x=>x.value);if(!l.ask){logKeep();l.ask=true;render();setTimeout(()=>{const b=$("#sxBox");if(b)b.scrollIntoView({block:"center",behavior:"smooth"})},60);return}if(!sx.length)return toast("Marca qué síntoma tuviste, o toca «No tuve síntomas: me equivoqué».");l.sx=sx}const t=S.train,s={ex:exL,exN,id:uid(),at:Date.now(),date:today(),type:tt,stage:t.stage,result:res,borg:l.borg,pain:l.pain,painNew:$("#logNew").checked,alert:$("#logAlert").checked,sx:$("#logAlert").checked?(l.sx||[]).slice(0,5):undefined,note:$("#logNote").value.trim(),xp:res==="completa"?50:25};t.sessions.unshift(s);if(s.alert)t.hold={at:today(),kind:"sintomas",sid:s.id};else if(s.pain>=6)t.hold={at:today(),kind:"dolor",sid:s.id};if(t.hold&&t.hold.sid===s.id)s.paused=t.hold.kind;view.log=null;save();render();window.scrollTo(0,0);toast(t.hold?"Registro guardado. Tu plan quedó en pausa.":s.painNew&&s.pain>=3?"Registro guardado. Marcaste un dolor nuevo: tu kinesiólogo lo verá en su panel. Si aumenta, detente.":"+"+s.xp+" XP")}
- else if(id==="jForm"){const t=$("#jText").value.trim();if(!t)return;if(!canRecord())return;S.journal.unshift({id:uid(),at:Date.now(),text:t});save();render();toast("Nota guardada")}
+ else if(id==="jForm"){const t=$("#jText").value.trim();if(!t)return;if(typeof sinSalud812==="function"&&sinSalud812())return toast("Para guardar notas falta tu autorización de datos de salud.");if(!canRecord())return;S.journal.unshift({id:uid(),at:Date.now(),text:t});save();render();toast("Nota guardada")}
  else if(id==="extForm"){const em=$("#extEmail").value,dd=+$("#extDays").value,rs=$("#extReason").value;adminOp("admin_extend",{p_email:em.trim(),p_days:dd,p_reason:rs},em).then(async d=>{await loadAdmin();await refreshMember();render();toast(d.ok?"Extensión aplicada y confirmada por el servidor.":d.msg)})}
  else if(id==="grantForm"){adminOp("admin_grant",{p_email:$("#grantEmail").value.trim(),p_ref:$("#grantRef").value.trim()},$("#grantEmail").value).then(async d=>{await loadAdmin();await refreshMember();render();toast(d.ok?CFG.periodDays+" días activados y confirmados por el servidor.":d.msg)})}
  else if(id==="profForm"){S.profile.name=$("#pName").value.trim()||"Guerrero";save();render();toast("Perfil guardado")}
@@ -2052,7 +2052,7 @@ function acctStash(k){}
 function acctRestore(id){}
 function accountLocalKey(name){const f=accountFence();if(!f)throw Error("cuenta no vigente");return LSP+"."+name+"@"+f.uid}
 /* purge: al ELIMINAR la cuenta no se guarda nada bajo ella en el teléfono (antes quedaban los borradores del kinesiólogo y su nombre en clave@id). */
-function wipeLocal(k,keepPending,purge){try{if(purge){const id=String(k).replace(new RegExp("^"+LSP+"\\."),"");for(const a of ACCT_KEYS){localStorage.removeItem(a);localStorage.removeItem(a+"@"+id)}}else acctStash(k);if(!keepPending)[k,k+".rev",k+".dirty",k+".m",k+".syncHold"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(k+".sh");localStorage.removeItem(k+".r2");localStorage.removeItem(k+".dispositivo");if(purge)[k+".ev",k+".ack",k+".tpl15",k+".retiro",k+".saludoff",k+".admop"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(LSP+".inv");Object.keys(localStorage).filter(x=>x.startsWith(LSP+".ux.")).forEach(x=>localStorage.removeItem(x))}catch(e){}SH={mine:[],pro:[],open:null,msg:""};CT=null;CTB=false;MA=null;REV=null;AL={on:AL.on!==false,fired:{},snooze:{}};try{if(AL.on)localStorage.removeItem(LSP+".alarm");else alSave()}catch(e){}}
+function wipeLocal(k,keepPending,purge){try{if(purge){const id=String(k).replace(new RegExp("^"+LSP+"\\."),"");for(const a of ACCT_KEYS){localStorage.removeItem(a);localStorage.removeItem(a+"@"+id)}}else acctStash(k);if(purge){localStorage.removeItem(k+".respaldo812");localStorage.removeItem(k+".cola812")}if(purge||!keepPending)localStorage.removeItem(k+".auto812");if(purge)localStorage.removeItem(k+".hecho812");if(!keepPending)[k,k+".rev",k+".dirty",k+".m",k+".syncHold"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(k+".sh");localStorage.removeItem(k+".r2");localStorage.removeItem(k+".dispositivo");if(purge)[k+".ev",k+".ack",k+".tpl15",k+".retiro",k+".saludoff",k+".admop"].forEach(x=>localStorage.removeItem(x));localStorage.removeItem(LSP+".inv");Object.keys(localStorage).filter(x=>x.startsWith(LSP+".ux.")).forEach(x=>localStorage.removeItem(x))}catch(e){}SH={mine:[],pro:[],open:null,msg:""};CT=null;CTB=false;MA=null;REV=null;AL={on:AL.on!==false,fired:{},snooze:{}};try{if(AL.on)localStorage.removeItem(LSP+".alarm");else alSave()}catch(e){}}
 function clog(kind,val){try{sb.rpc("consent_log",{p_kind:kind,p_version:CFG.consentVersion,p_value:!!val}).then(()=>{if(kind==="health")loadShares().then(()=>{if((tab==="entreno"||tab==="pauta")&&!view.log)render()})},()=>{})}catch(e){}}
 function vDelete(){return`<div class="card"><h3>Eliminar mi cuenta</h3><p class="mute">Solicita eliminar tu cuenta. El servidor debe confirmar qué se elimina y qué documentación clínica debe conservarse protegida. No se puede deshacer. Los pagos y sus condiciones se gestionan por separado.</p>${view.del?`<form id="delForm" class="stack"><label>Para confirmar, escribe ELIMINAR<input id="delTxt" autocomplete="off" autocapitalize="characters" maxlength="10"></label><div class="row"><button class="btn danger" type="submit">Eliminar definitivamente</button><button class="btn" type="button" data-act="delCancel">Cancelar</button></div></form>`:`<div class="row"><button class="btn danger" data-act="delAsk">Eliminar mi cuenta</button></div>`}</div>`}
 /* 2A: manejador de eliminación reemplazado por el del bloque PORTADO FASE 2A (token idempotente). */
@@ -2156,7 +2156,7 @@ function applyProf(r){const P=S.profile;P.birthY=r.y;P.birthM=r.m;if(r.phoneBy)P
 function vProfGate(){const nd=profNeed();return`<form class="card" id="profGate" style="border:2px solid var(--accent)"><div class="eyebrow">Un paso más</div><h2 style="margin:2px 0 6px">Completa tus datos</h2><p style="margin:0 0 10px" id="profGateTxt">Ingresa tu año y mes de nacimiento para revisar si puedes usar Ascenso. También los usamos para elegir las imágenes de los ejercicios. Puedes cambiar esas imágenes. Tu celular es opcional.</p><div class="stack" style="gap:10px">${vProfFields("pg")}</div><button class="btn pri" type="submit" style="width:100%;min-height:54px;font-size:18px;margin-top:12px" ${CTB?"disabled":""}>${CTB?"Guardando…":"Guardar y seguir"}</button><p class="mute small" style="margin:8px 0 0">No enviamos publicidad. Los recordatorios por WhatsApp son aparte y opcionales, en Ajustes.</p><div class="row" id="profGateExit" style="margin-top:8px"><button class="btn tap" type="button" data-act="tab" data-k="ajustes">Ir a Ajustes (descargar o borrar mis datos)</button><button class="btn tap" type="button" data-act="logout">Cerrar sesión</button></div><p class="mute small" style="margin:6px 0 0">Si te equivocaste al escribir tu fecha, corrígela aquí. Una fecha de menor de 18 no se guarda.</p></form>`}
 document.addEventListener("submit",async e=>{if(!(e.target&&(e.target.id==="profGate"||e.target.id==="datosForm")))return;e.preventDefault();e.stopImmediatePropagation();const pre=e.target.id==="profGate"?"pg":"pf",r=readProf(pre);if(r.err)return profErr(pre,r);
  const toMinor=r.age<18&&!S.minor,chB=!!(S.profile&&S.profile.birthY)&&(+S.profile.birthY!==+r.y||+S.profile.birthM!==+r.m);if(chB&&S.minor)return toast("Para corregir tu fecha de nacimiento usa «Corregir mi fecha de nacimiento» en el aviso de edad.");
- CTB=true;render();let x;try{x=await sb.rpc("contact_set",{p_phone:r.phone,p_wa_ok:!!(CT&&CT.wa_ok)})}catch(_){x={error:1}}CTB=false;if(x.error||!x.data||x.data.ok===false){render();return toast((x.data&&x.data.msg)||"No se pudo guardar. Revisa tu conexión.")}CT={phone:x.data.phone,wa_ok:x.data.wa_ok};if(chB)birthLogAdd(r.y,r.m,"ajustes");applyProf(r);if(toMinor){S.minor={state:"pending"};S.onboard.health=false;S.onboard.healthAt=null;saludOffMarca(true);setTimeout(saludOffProcesar,0);setAge("18-29");if(S.ui)S.ui.simple=false}save();render();scrollTo(0,0);toast(toMinor?"Como tienes menos de 18, falta la autorización de un adulto":"Datos guardados")},true);
+ CTB=true;render();let x;try{x=await sb.rpc("contact_set",{p_phone:r.phone,p_wa_ok:!!(CT&&CT.wa_ok)})}catch(_){x={error:1}}CTB=false;if(x.error||!x.data||x.data.ok===false){render();return toast((x.data&&x.data.msg)||"No se pudo guardar. Revisa tu conexión.")}CT={phone:x.data.phone,wa_ok:x.data.wa_ok};if(chB)birthLogAdd(r.y,r.m,"ajustes");if(typeof sinSalud812==="function"&&sinSalud812()){r.w=S.profile.weight??null;r.h=S.profile.height??null}applyProf(r);if(toMinor){S.minor={state:"pending"};S.onboard.health=false;S.onboard.healthAt=null;saludOffMarca(true);setTimeout(saludOffProcesar,0);setAge("18-29");if(S.ui)S.ui.simple=false}save();render();scrollTo(0,0);toast(toMinor?"Como tienes menos de 18, falta la autorización de un adulto":"Datos guardados")},true);
 function setAge(v){S.profile.ageR=v;S.profile.age60=v==="60-74"||v==="75+"?true:v==="nd"?undefined:false;if(v==="nd")delete S.profile.age60}
 function ageKnown(){const a=myAge();return a!=null&&a>=18&&a<=110?a:null}
 function ageBanner(){if(S.minor||!S.onboard||S.profile.ageR||S.profile.age60!==undefined||ageKnown()!=null||(S.ui&&S.ui.ageNo))return"";return`<div class="banner"><b>¿Cuál es tu rango de edad?</b> Así te mostramos ejercicios con personas de tu edad.<div class="row" style="gap:6px;flex-wrap:wrap;margin-top:8px">${AGES.map(([v,l])=>`<button class="btn tap" data-act="ageSet" data-v="${v}">${l}</button>`).join("")}<button class="link tap" data-act="ageNo">Ahora no</button></div></div>`}
@@ -2169,7 +2169,7 @@ document.addEventListener("submit",async e=>{const id=e.target&&e.target.id;if(i
  const n=$("#maName").value.trim(),rel=$("#maRel").value;if(n.length<5||!/\s/.test(n))return toast("Escribe tu nombre y apellido.");if(!rel)return toast("Elige tu relación con el menor.");if(!$("#maOk").checked)return toast("Confirma que eres su madre, padre o tutor legal.");MAB=true;let r;try{r=await sb.rpc("menor_autorizacion_crear_v1",{p_nombre:n,p_relacion:rel})}catch(_){r={error:1}}MAB=false;if(r.error||!r.data||r.data.ok===false)return toast((r.data&&r.data.msg)||"No se pudo crear el código. Revisa tu conexión.");await loadShares();render();toast("Código creado. Vale 48 horas.")},true);
 function vAdultNow(kind){const ver=kind==="version",par=!ver&&S.minor&&S.minor.state==="parent",fix=!ver&&(S.profile.birthLog||[]).length&&(S.profile.birthLog.slice(-1)[0].at>Date.now()-864e5*30);return`<div class="card" id="adultNow" style="border:2px solid var(--accent)"><div class="eyebrow">${ver?"Actualizamos los términos":fix?"Fecha de nacimiento corregida":"Cumpliste 18 años"}</div><h2 style="margin:2px 0 6px">Antes de seguir, revisa los términos vigentes</h2>${par?`<p>La autorización que dio tu madre, padre o tutor termina aquí. Desde ahora decides tú.</p>`:""}<p>Mientras no los aceptes, los ejercicios de tu kinesiólogo y los datos de salud quedan en pausa. Tus registros se conservan.</p><p class="small"><button class="link tap" data-act="legal" data-k="terms">Términos de uso</button> · <button class="link tap" data-act="legal" data-k="privacy">Privacidad</button> · <button class="link tap" data-act="legal" data-k="health">Aviso de salud</button> <span class="mute">(versión ${esc(CFG.consentVersion)})</span></p><form id="adultForm" class="stack" style="gap:10px"><label class="chk"><input type="checkbox" id="adTerms"> Leí y acepto los Términos de uso y la Política de privacidad vigentes.</label><label class="chk"><input type="checkbox" id="adHealth"> Autorizo el uso de mis datos de salud (ejercicios indicados, marcas, dolor y esfuerzo) para mi seguimiento con mi kinesiólogo.</label><button class="btn pri tap" type="submit" style="min-height:52px">Continuar</button><p class="mute small" style="margin:0">Sin la segunda casilla, puedes usar los hábitos; las funciones de salud quedan apagadas y puedes activarlas después en Ajustes.</p></form><div class="row" style="margin-top:8px"><button class="btn tap" data-act="tab" data-k="ajustes">Ir a Ajustes (descargar o borrar mis datos)</button><button class="btn tap" data-act="logout">Cerrar sesión</button></div></div>`}
 document.addEventListener("submit",async e=>{if(!e.target||e.target.id!=="adultForm")return;e.preventDefault();e.stopImmediatePropagation();const a=myAge();if(a==null||a<18)return render();if(!$("#adTerms").checked)return toast("Para seguir, acepta los términos vigentes.");const h=$("#adHealth").checked,wasMinor=!!S.minor;
- if(wasMinor){try{await sb.rpc("minor_auth_revoke",{p_id:null})}catch(_){}}delete S.minor;S.onboard.version=CFG.consentVersion;S.onboard.termsAt=Date.now();if(wasMinor)S.onboard.adultAt=today();S.onboard.health=false;S.onboard.healthAt=null;setAge(ageRange(a));MA=Object.assign({},MA,{asMinor:null});save();render();const tOk=await clogW("terms",true);if(!tOk)return toast("No se pudo registrar tu aceptación de los términos en tu cuenta. Revisa tu conexión y vuelve a intentarlo.");if(h){const r=await healthSet(true);render();return toast(r.ok?(wasMinor?"Listo. Ahora la cuenta es solo tuya.":"Listo. Gracias por revisarlos."):healthMsg(r))}saludOffMarca(true);await saludOffProcesar();render();toast("Listo. Las funciones de salud quedan apagadas; puedes activarlas en Ajustes.")},true);
+ if(wasMinor){try{await sb.rpc("minor_auth_revoke",{p_id:null})}catch(_){}}delete S.minor;S.onboard.version=CFG.consentVersion;S.onboard.termsAt=Date.now();if(wasMinor)S.onboard.adultAt=today();S.onboard.health=false;S.onboard.healthAt=null;setAge(ageRange(a));MA=Object.assign({},MA,{asMinor:null});save();render();const tOk=await clogW("terms",true);if(!tOk)return toast("No se pudo registrar tu aceptación de los términos en tu cuenta. Revisa tu conexión y vuelve a intentarlo.");if(h){const r=await healthSet(true);render();return toast(r.ok?(wasMinor?"Listo. Ahora la cuenta es solo tuya.":"Listo. Gracias por revisarlos."):healthMsg(r))}if(wasMinor){saludOffMarca(true);await saludOffProcesar()}render();toast("Listo. Las funciones de salud quedan apagadas; puedes activarlas en Ajustes.")},true);
 const FAM3=fam3(0);function fam3(me){const w=me?"en Ajustes, más arriba":"en Ajustes de la cuenta del menor";return`<ul class="small" style="margin:6px 0 10px;padding-left:20px"><li><b>Dejar de compartir</b> (${w}): su kinesiólogo deja de ver el avance. Los datos siguen en la cuenta.</li><li><b>Retirar autorización</b>: se borran los datos de salud y la cuenta vuelve a pedir la autorización.</li><li><b>Eliminar la cuenta</b> (${me?"en Ajustes, al final, «Eliminar mi cuenta»":"en Ajustes de la cuenta del menor, «Eliminar mi cuenta»"}): se borra todo para siempre.</li></ul>`}
 function vExpSum(){const t=S.train||{},P=S.profile||{},nd=Object.keys(S.done||{}).length;return`<div class="banner" id="expSum"><b>Antes de descargar, esto es lo que contiene el archivo:</b><ul class="small" style="margin:6px 0;padding-left:20px"><li>Tu perfil: nombre${P.birthY?", fecha de nacimiento":""}${P.weight||P.height?", peso y estatura":""}.</li><li>${(S.missions||[]).length} misiones${nd?` y ${nd} ${nd===1?"día":"días"} con registros de cumplimiento, entre el ${fmtDate(Object.keys(S.done||{}).sort()[0])} y el ${fmtDate(Object.keys(S.done||{}).sort().slice(-1)[0])}`:""}.</li><li>${(S.journal||[]).length} ${(S.journal||[]).length===1?"nota":"notas"} de bitácora.</li><li>${S.onboard&&S.onboard.health?`Datos de salud: ${(t.sessions||[]).length} ${(t.sessions||[]).length===1?"registro":"registros"} de sesión con esfuerzo, dolor y síntomas${(t.sessions||[]).length?`, del ${fmtDate((t.sessions.map(x=>x.date).sort()[0]))} al ${fmtDate(t.sessions.map(x=>x.date).sort().slice(-1)[0])}`:""}${t.parq?", y tu cuestionario previo":""}.`:"Sin datos de salud (no diste esa autorización)."}</li></ul><p class="small" style="margin:0 0 8px">Es un archivo de texto (formato JSON) con todos los registros que tu cuenta tiene guardados hoy. Tu teléfono puede guardarlo en Descargas o donde elijas. Quien tenga el archivo podrá leer su contenido.</p><div class="row"><button class="btn pri" data-act="export">Descargar el archivo</button><button class="btn" data-act="exportNo">Cancelar</button></div></div>`}
 function vShareAj(){if((M&&M.pro)||!S.onboard)return"";const L=SH.mine||[];return`<div class="card" id="shareAj"><h3>Con quién compartes tu avance</h3>${L.length?`<p class="small" style="margin:0 0 8px"><b>Ve:</b> tu cumplimiento, sesiones, esfuerzo, dolor, alertas, cuestionario previo y los ejercicios que te indica. <b>No ve:</b> tu bitácora ni tus pagos.</p><div class="stack" style="gap:8px">${L.map(x=>{const kn=Object.values(CFG.kines).find(k=>k.email===String(x.email||"").toLowerCase());return`<div class="row sp"><span><b>${kn?esc(kn.name):esc(x.email)}</b>${kn?` <span class="small">· ${esc(x.email)}</span>`:""}${x.since?` <span class="mute small">· desde ${fmtDate(String(x.since).slice(0,10))}</span>`:""}</span><button class="btn" data-act="shareOff" data-k="${esc(x.email)}">Dejar de compartir</button></div>`}).join("")}</div><p class="mute small" style="margin:8px 0 0">Al dejar de compartir, esa persona deja de ver tu avance en Ascenso desde ese momento. Tus registros siguen en tu cuenta. Los informes que ya haya descargado quedan en su poder.</p>`:`<p class="small mute" style="margin:0">Ningún kinesiólogo tiene acceso a tu avance desde Ascenso. Puedes compartirlo desde Entreno.</p>`}<p class="small" style="margin:8px 0 0"><b>Este canal no atiende urgencias.</b> Si tienes una urgencia, llama al SAMU 131.</p></div>`}
@@ -4086,6 +4086,370 @@ function vAdmin811(){if(!(typeof M==="object"&&M&&M.is_admin))return`<div class=
  <section class="ac811 ancho" aria-label="Membresías y pagos"><div class="hd">${ic811("card")}<div><h3>Membresías y pagos</h3><p>Registrar pagos comprobados, aplazar y revisar cuentas.</p></div></div>${admLegacy81()}</section>
  </div></div>`}
 /* ===== fin v81.1 ===== */
+
+/* ===== v81.2 · conciliación con salida, salud solo con autorización, «Te falta esto» ===== */
+const FIN_TRANSICION812=Date.parse("2027-03-20T03:00:00Z"); /* = app.settings transicion_v3_hasta */
+const MOTIVO812={revision_remota_distinta:"C1",acuse_no_verificable:"C2",rechazo_seguridad:"C3",revision_local_invalida:"C4",lectura_no_verificable:"C5",revision_remota_retrocede:"C6",almacenamiento_no_verificado:"C7"};
+let REV812={ls:null,estado:null,dif:null,rev:null,busy:false},PIDE_TERMINOS812=false,MSG812="";
+function mio812(){const f=accountFence();if(!f)return null;if(REV812.ls!==f.ls)REV812={ls:f.ls,estado:null,dif:null,rev:null,busy:false};return f}
+function sinSalud812(){return!!(session&&S.onboard&&(!S.onboard.health||(typeof pausa23==="function"&&pausa23())))}
+function frenado812(){return!!(syncHeld()||syncDiskError)}
+function falta812(){return!!(session&&S.onboard&&!(M&&M.pro)&&!S.minor&&!retiroPend()&&((SH.mine||[]).some(x=>x&&x.eligible===false&&x.why==="salud")||HV3.reconf))}
+function reauth812(){const e=HV3.estado;if(!(session&&S.onboard&&!(M&&M.pro)&&!S.minor&&!retiroPend()&&e&&e.value===true&&e.version!==CFG.consentVersion))return false;
+ if(Date.now()+skew>=FIN_TRANSICION812)return false;try{return localStorage.getItem(LS+".reauth812")!==today()}catch(_){return true}}
+function wa812(codigo){return"https://wa.me/"+CFG.clinic.wa.replace(/\D/g,"")+"?text="+encodeURIComponent("Hola, necesito ayuda con Ascenso. Mis cambios no se están guardando en mi cuenta. Código "+codigo+".")}
+function ayuda812(codigo,texto){return`<a class="btn tap" href="${wa812(codigo)}" target="_blank" rel="noopener">${texto}</a>`}
+/* «member» lo administra el servidor y no viaja en app_state: nunca es una diferencia del teléfono. */
+function canon812(d){const o=JSON.parse(JSON.stringify(d||{}));delete o.updatedAt;delete o.appV;delete o.member;if(auto812()&&o.onboard){delete o.onboard.health;delete o.onboard.healthAt}return syncCanonical(o)}
+/* Sin copia en la cuenta (nunca guardó): la base es la del teléfono sin ningún dato de salud. */
+function sinDatosSalud812(d){const o=JSON.parse(JSON.stringify(d));for(const k of SALUD_SRV)delete o[k];o.journal=[];o.train=blank().train;if(o.profile){delete o.profile.weight;delete o.profile.height}if(o.onboard){o.onboard.health=false;o.onboard.healthAt=null}return o}
+/* Comparación sobre la forma que realmente viaja (JSON): un campo sin valor en memoria no es una diferencia ni un error. */
+function igual812(x){return syncCanonical(JSON.parse(JSON.stringify(x===undefined?null:x)))}
+function diferencias812(L,R){
+ const r=Object.assign(blank(),R||{}),o={habitos:0,misiones:0,notas:0,salud:0,medidas:false,ajustes:false};
+ for(const d in L.done||{})for(const k in L.done[d])if(!(r.done&&r.done[d]&&k in r.done[d]))o.habitos++;
+ const ids=new Map((r.missions||[]).map(m=>[m.id,igual812(m)]));for(const m of L.missions||[])if(m&&m.id&&ids.get(m.id)!==igual812(m))o.misiones++;
+ const nj=new Set((r.journal||[]).map(x=>x.id));o.notas=(L.journal||[]).filter(x=>x&&!nj.has(x.id)).length;
+ o.salud=cuantos812(todo812(L,r));
+ const P=L.profile||{},Q=r.profile||{};o.medidas=(P.weight??null)!==(Q.weight??null)||(P.height??null)!==(Q.height??null);
+ const sinMed=x=>{const y=Object.assign({},x);delete y.weight;delete y.height;return igual812(y)};o.ajustes=sinMed(P)!==sinMed(Q);
+ return o}
+function resumen812(o){const u=(n,a,b)=>n+" "+(n===1?a:b),seguir=[],fuera=[];
+ if(o.habitos)seguir.push(u(o.habitos,"hábito marcado","hábitos marcados"));if(o.misiones)seguir.push(u(o.misiones,"hábito creado o cambiado","hábitos creados o cambiados"));
+ if(o.notas)fuera.push(u(o.notas,"nota de bitácora","notas de bitácora"));if(o.medidas)fuera.push("cambios de peso o estatura");if(o.ajustes)fuera.push("cambios de ajustes");
+ return{seguir,fuera,salud:o.salud}}
+function copiaDescarga812(obj,nombre){try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:"application/json"}));a.download=nombre;document.body.append(a);a.click();a.remove();toast("Copia descargada")}catch(_){toast("No se pudo descargar. No borres la aplicación.")}}
+function respaldo812(){try{const v=localStorage.getItem(LS+".respaldo812");if(!v)return null;const x=JSON.parse(v);if(!retiene812()&&Date.now()-(x.acuse||x.at)>30*DAY){localStorage.removeItem(LS+".respaldo812");return null}return x}catch(_){return null}}
+
+/* ---------- Registros de ejercicio y dolor que están solo en este teléfono ----------
+ * <LS>.cola812 = {at, revC, r, acuse, bloqueo}. r tiene la forma del estado, solo con lo que la cuenta NO tiene.
+ * Reglas: se sube SOLO con autorización de salud vigente según el servidor; solo AGREGA (nunca borra ni reemplaza algo más nuevo);
+ * se da por subido solo después de releer la cuenta; un rechazo nunca traba el teléfono; un retiro explícito la bloquea. */
+const obj812=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};
+function clave812(){const f=accountFence();return f?f.ls+".cola812":null}
+function cola812(){try{const k=clave812(),x=k&&JSON.parse(localStorage.getItem(k)||"null");return x&&x.r?x:null}catch(_){return null}}
+/* Invariante: todo registro que entra a la cola queda además dentro de la copia (campo «registros»), aunque la cola se vacíe o se reemplace. */
+function junta812(lista,r){const a=(lista||[]).slice();if(r&&Object.keys(r).length){const t=JSON.stringify(r);if(!a.some(x=>JSON.stringify(x)===t))a.push(r)}return a}
+function espejo812(k,c){try{const q=k.slice(0,-".cola812".length)+".respaldo812",v=JSON.parse(localStorage.getItem(q)||"null");if(!v||!c.r||!Object.keys(c.r).length)return;v.registros=junta812(v.registros,c.r);localStorage.setItem(q,JSON.stringify(v))}catch(_){}}
+function guardaCola812(c){const k=clave812();if(!k)return false;const t=JSON.stringify(c);try{localStorage.setItem(k,t);espejo812(k,c);return localStorage.getItem(k)===t}catch(_){return false}}
+function pendiente812(){const c=cola812();return!!(c&&!c.acuse&&!c.bloqueo)}
+function cuelga812(c){return!!(c&&(c.bloqueo==="no_subir"||!c.bloqueo&&(!c.acuse||c.acuse.fuera||c.acuse.chocan)))}
+function retiene812(){let x=null;try{x=JSON.parse(localStorage.getItem(LS+".respaldo812")||"null")}catch(_){}return!!(x&&x.protegida)||cuelga812(cola812())}
+function protege812(){try{const f=accountFence();if(!f)return;const k=f.ls+".respaldo812",c=cola812(),v=JSON.parse(localStorage.getItem(k)||"null")||{at:Date.now(),motivo:"no_subir",rev:REV,data:{}};v.protegida=1;v.registros=junta812(v.registros,c&&c.r);localStorage.setItem(k,JSON.stringify(v))}catch(_){}}
+/* Vencimiento de copias de cuentas con la sesión cerrada en este teléfono: como cerrar sesión ya no las borra, se barren al abrir. */
+function barre812(){try{for(const k of Object.keys(localStorage)){if(!k.startsWith(LSP+".")||!k.endsWith(".respaldo812"))continue;const b=k.slice(0,-".respaldo812".length);let x=null,c=null;try{x=JSON.parse(localStorage.getItem(k)||"null");c=JSON.parse(localStorage.getItem(b+".cola812")||"null")}catch(_){continue}
+ if(x&&!x.protegida&&!cuelga812(c&&c.r?c:null)&&Date.now()-(x.acuse||x.at)>30*DAY){localStorage.removeItem(k);localStorage.removeItem(b+".cola812")}}}catch(_){}}
+/* Hay un «no» registrado (retiro de la persona, o el «no» que la app anterior grababa sola): no se distinguen,
+   así que después de autorizar se PREGUNTA antes de subir. Nada se sube ni se descarta por adivinanza. */
+function hayNo812(st){return!!(st&&st.value===false&&Number(st.rev)>0&&!st.clinical_blocked)}
+function porConfirmar812(){const c=cola812();return!!(c&&!c.acuse&&!c.bloqueo&&c.preguntar&&!c.confirmado)}
+/* Lo que el teléfono tiene y la cuenta no (o tiene distinto). */
+function faltan812(L,R){
+ const r={},pone=(k,d,v)=>{(r[k]||(r[k]={}))[d]=v},mapa=(k,d,e,v)=>{const a=r[k]||(r[k]={});(a[d]||(a[d]={}))[e]=v};
+ for(const d in obj812(L.rxRun))for(const e in obj812(L.rxRun[d])){const ya=new Set((((R.rxRun||{})[d]||{})[e]||[]).map(x=>x&&x.id)),del=(((R.rxRunDel||{})[d])||[]).concat(((L.rxRunDel||{})[d])||[]);
+  const n=(L.rxRun[d][e]||[]).filter(x=>x&&x.id&&!ya.has(x.id)&&!del.includes(e+"|"+x.id));if(n.length)mapa("rxRun",d,e,n)}
+ for(const d in obj812(L.rxRunDel)){const ya=new Set(((R.rxRunDel||{})[d])||[]),n=(L.rxRunDel[d]||[]).filter(x=>!ya.has(x));if(n.length)pone("rxRunDel",d,n)}
+ for(const f of["rxDone","rxFb"])for(const d in obj812(L[f]))for(const k in obj812(L[f][d])){const v=((R[f]||{})[d]||{})[k];if(v===undefined||f==="rxFb"&&igual812(v)!==igual812(L[f][d][k]))mapa(f,d,k,L[f][d][k])}
+ for(const k in obj812(L.loads)){const ya=new Set(((R.loads||{})[k]||[]).map(x=>x&&x.at)),n=(L.loads[k]||[]).filter(x=>x&&x.at&&!ya.has(x.at));if(n.length)pone("loads",k,n)}
+ for(const d in obj812(L.dayFb))if(!(R.dayFb&&d in R.dayFb)||igual812(R.dayFb[d])!==igual812(L.dayFb[d]))pone("dayFb",d,L.dayFb[d]);
+ for(const d in obj812(L.pauseDays))if(!(R.pauseDays&&d in R.pauseDays))pone("pauseDays",d,L.pauseDays[d]);
+ const T=L.train||{},U=R.train||{},ya=new Set((U.sessions||[]).map(x=>x.id)),del=new Set((U.deleted||[]).concat(T.deleted||[]));
+ const ses=(T.sessions||[]).filter(x=>x&&x.id&&!ya.has(x.id)&&!del.has(x.id)),h=T.hold&&!U.hold?T.hold:null;
+ /* Una pausa por dolor o síntomas se conserva, salvo que la cuenta muestre que esa sesión ya fue reanudada. */
+ const previa=h&&(U.sessions||[]).find(x=>x.id===h.sid),pausa=h&&(ses.some(x=>x.id===h.sid)||previa&&!previa.resumedAt)?h:null;
+ if(ses.length||pausa)r.train={sessions:ses,hold:pausa,deleted:[]};
+ return r}
+/* Agrega a una COPIA de base. Devuelve cuántos entraron, cuántos chocan con un dato distinto que la cuenta conserva y cuántos no caben. */
+function agregar812(base,r){
+ const o=JSON.parse(JSON.stringify(base||{}));let n=0,chocan=0,sinEspacio=0;const c=x=>JSON.parse(JSON.stringify(x));
+ for(const d in obj812(r.rxRunDel)){const a=(o.rxRunDel=o.rxRunDel||{})[d]||[];for(const x of r.rxRunDel[d])if(!a.includes(x)){a.push(x);n++}o.rxRunDel[d]=a}
+ const del=(d,e,id)=>(((o.rxRunDel||{})[d])||[]).includes(e+"|"+id);
+ for(const d in obj812(r.rxRun))for(const e in r.rxRun[d]){const D=(o.rxRun=o.rxRun||{})[d]||(o.rxRun[d]={}),a=D[e]||[];for(const x of r.rxRun[d][e])if(!a.some(y=>y&&y.id===x.id)&&!del(d,e,x.id)){a.push(c(x));n++}D[e]=a.sort((p,q)=>p.at-q.at)}
+ for(const d in obj812(r.rxDone))for(const k in r.rxDone[d]){if(o.rxDone&&o.rxDone[d]&&k in o.rxDone[d])continue;
+  const vivas=((((o.rxRun||{})[d])||{})[k]||[]).some(x=>!del(d,k,x.id)),corregido=(((o.rxRunDel||{})[d])||[]).some(x=>String(x).startsWith(k+"|"));
+  if(vivas||!corregido){((o.rxDone=o.rxDone||{})[d]||(o.rxDone[d]={}))[k]=r.rxDone[d][k];n++}}
+ for(const d in obj812(r.rxFb))for(const k in r.rxFb[d]){const a=(o.rxFb=o.rxFb||{})[d]||(o.rxFb[d]={});if(!(k in a)){a[k]=c(r.rxFb[d][k]);n++}else if(igual812(a[k])!==igual812(r.rxFb[d][k]))chocan++}
+ for(const k in obj812(r.loads)){const a=(o.loads=o.loads||{})[k]||[];for(const x of r.loads[k]){if(a.some(y=>y&&y.at===x.at))continue;if(a.length>=30){sinEspacio++;continue}a.push(c(x));n++}o.loads[k]=a.sort((p,q)=>q.at-p.at)}
+ for(const d in obj812(r.dayFb)){const L=r.dayFb[d],a=(o.dayFb=o.dayFb||{})[d];if(!a){o.dayFb[d]=c(L);n++;continue}
+  const nuevo=(L.at||0)>(a.at||0);let puso=false,choca=false;
+  for(const k of["pain","effort"]){if(L[k]===undefined||L[k]===a[k])continue;if(a[k]===undefined||nuevo){a[k]=L[k];puso=true;if(k==="pain"){delete a.go;delete a.goAt;if(L.go!==undefined){a.go=L.go;a.goAt=L.goAt}}}else choca=true}
+  if(puso){a.at=Math.max(a.at||0,L.at||0);n++}if(choca)chocan++}
+ for(const d in obj812(r.pauseDays))if(!(o.pauseDays&&d in o.pauseDays)){(o.pauseDays=o.pauseDays||{})[d]=r.pauseDays[d];n++}
+ if(r.train){const t=o.train=o.train||blank().train,ya=new Set((t.sessions||[]).map(x=>x.id)),borr=new Set(t.deleted||[]);
+  const nuevas=(r.train.sessions||[]).filter(x=>!ya.has(x.id)&&!borr.has(x.id));
+  if(nuevas.length){t.sessions=(t.sessions||[]).concat(c(nuevas)).sort((p,q)=>String(q.date||"").localeCompare(String(p.date||""))||(q.at||0)-(p.at||0));n+=nuevas.length}
+  const h=r.train.hold;if(h&&!t.hold&&(t.sessions||[]).some(x=>x.id===h.sid&&!x.resumedAt)){t.hold=c(h);n++}}
+ return{out:o,sumados:n,chocan,sinEspacio}}
+/* Cuántos registros ve la persona (una ejecución marcada no se cuenta dos veces). */
+function cuantos812(r){let n=0;for(const d in obj812(r.rxRun))for(const e in r.rxRun[d])n+=r.rxRun[d][e].length;
+ for(const d in obj812(r.rxDone))for(const k in r.rxDone[d])if(!(((r.rxRun||{})[d]||{})[k]))n++;
+ for(const k in obj812(r.loads))n+=r.loads[k].length;for(const d in obj812(r.rxFb))n+=Object.keys(r.rxFb[d]).length;
+ n+=Object.keys(obj812(r.dayFb)).length+((r.train&&r.train.sessions)||[]).length;for(const d in obj812(r.rxRunDel))n+=r.rxRunDel[d].length;
+ if(r.train&&r.train.hold&&!((r.train.sessions)||[]).length)n++;return n}
+/* Al perderse la autorización, 2B23 saca la salud de S y la deja en <LS>.saludAislada23, que no vuelve sola al autorizar.
+   Lo que la cuenta no tiene se ofrece para subir, siempre con una pregunta. */
+function hayAislado812(){try{const f=accountFence();return!!(f&&localStorage.getItem(f.ls+".saludAislada23"))}catch(_){return false}}
+function aislado812(){let o={};try{const f=accountFence();if(!f)return o;const A2=JSON.parse(localStorage.getItem(f.ls+".saludAislada23")||"{}");
+ const L=[];for(const c of["rxRunDel","rxRun","rxDone","loads","rxFb","dayFb","pauseDays","train"])for(const x of A2[c]||[])L.push({c,x});
+ /* de la foto más nueva a la más antigua: ante un mismo registro manda la última */
+ L.filter(y=>y.c==="rxRunDel").concat(L.filter(y=>y.c!=="rxRunDel").sort((a,b)=>(b.x.at||0)-(a.x.at||0))).forEach(y=>{o=agregar812(o,{[y.c]:y.x.v}).out})}catch(_){}return o}
+/* <LS>.hecho812 guarda solo identificadores (no valores) de lo ya subido, descartado o retirado: no se vuelve a ofrecer. */
+function hechos812(){try{const f=accountFence();return new Set(JSON.parse((f&&localStorage.getItem(f.ls+".hecho812"))||"[]"))}catch(_){return new Set()}}
+/* Recorre r; si «fuera» dice true para un identificador, ese registro no queda en la copia devuelta. */
+function cada812(r,fuera){const o=JSON.parse(JSON.stringify(r||{}));
+ const lista=(a,k,id)=>{a[k]=a[k].filter(x=>!fuera(id(x)));if(!a[k].length)delete a[k]};
+ for(const d in obj812(o.rxRun)){for(const e in o.rxRun[d])lista(o.rxRun[d],e,x=>"run:"+x.id);if(!Object.keys(o.rxRun[d]).length)delete o.rxRun[d]}
+ for(const d in obj812(o.rxRunDel))lista(o.rxRunDel,d,x=>"del:"+d+":"+x);
+ for(const [f,t] of[["rxDone","done"],["rxFb","fb"]])for(const d in obj812(o[f])){for(const k in o[f][d])if(fuera(t+":"+d+":"+k))delete o[f][d][k];if(!Object.keys(o[f][d]).length)delete o[f][d]}
+ for(const k in obj812(o.loads))lista(o.loads,k,x=>"load:"+k+":"+x.at);
+ for(const d in obj812(o.dayFb))if(fuera("day:"+d+":"+(o.dayFb[d].at||0)))delete o.dayFb[d];
+ for(const d in obj812(o.pauseDays))if(fuera("pause:"+d))delete o.pauseDays[d];
+ if(o.train){o.train.sessions=(o.train.sessions||[]).filter(x=>!fuera("ses:"+x.id));if(o.train.hold&&fuera("hold:"+o.train.hold.sid))o.train.hold=null;if(!o.train.sessions.length&&!o.train.hold)delete o.train}
+ return o}
+const sin812=r=>{const h=hechos812();return cada812(r,id=>h.has(id))};
+function hecho812(r){try{const f=accountFence();if(!f)return;const h=hechos812();cada812(r,id=>{h.add(id);return false});localStorage.setItem(f.ls+".hecho812",JSON.stringify([...h].slice(-4000)))}catch(_){}}
+/* Todo lo que está solo en el teléfono: la vista actual más el almacén aislado. */
+function todo812(L,R){return sin812(agregar812(faltan812(L,R),faltan812(aislado812(),R)).out)}
+const reg812=n=>n+(n===1?" registro de ejercicios o dolor":" registros de ejercicios o dolor");
+const SALUD812=["rxRun","rxRunDel","rxDone","loads","rxFb","dayFb","pauseDays","train"];
+const LIBRE812=["dayFb","rxFb","pauseDays"];
+async function escribe812(f,data,rev){const owner={fence:f};syncOwner=owner;saving=true;
+ try{return await sb.rpc("save_state_v2",{p_data:data,p_rev:rev})}catch(_){return{error:{message:"red"}}}finally{if(syncOwner===owner){syncOwner=null;saving=false}}}
+let SUB812=false,AVISO812="";
+async function subir812(){
+ const f=accountFence();
+ if(!f||SUB812||saving||syncReviewOwner||frenado812()||!S.onboard||S.minor||(M&&M.pro)||retiroPend()||saludOffPend()||navigator.onLine===false)return false;
+ /* Con cambios pendientes primero se guardan por la vía normal; el guardado vuelve a llamar aquí. */
+ if(dirty){if(pendiente812()||hayAislado812()){clearTimeout(saveT);saveT=setTimeout(flush,400)}return false}
+ let c=cola812();const aisl=sin812(aislado812()),enCola=()=>!!(c&&!c.acuse&&!c.bloqueo);
+ if(!enCola()&&!cuantos812(aisl))return false;
+ SUB812=true;
+ const sigue=()=>accountFenceOK(f)&&!retiroPend()&&!saludOffPend()&&!frenado812();
+ const leer=async()=>{const x=await sb.rpc("get_state_v2");return!x.error&&x.data&&x.data.data&&x.data.data.v===1&&Number.isSafeInteger(x.data.rev)?x.data:null};
+ /* El teléfono suma lo mismo sobre su propia copia: no pierde lo que la persona haya marcado mientras tanto. */
+ const adoptar=(rev,fin)=>{REV=rev;
+  if(!dirty&&fin&&fin.rev===rev){if(typeof srv21==="function")srv21(fin.data);const mem=S.member;S=Object.assign(blank(),fin.data);if(mem)S.member=mem}
+  else{const m=agregar812(S,c.r).out;for(const k of SALUD812)if(m[k]!==undefined)S[k]=m[k]}
+  cache()};
+ try{
+  const st=await healthStatus();if(!sigue()||!st)return false;
+  let srv=await leer();if(!srv||!sigue())return false;
+  if(cuantos812(aisl)){const nuevos=sin812(faltan812(aisl,srv.data));
+   /* Lo aislado que la cuenta ya tiene se anota: así no se vuelve a releer la cuenta en cada guardado. */
+   const N=new Set();cada812(nuevos,id=>{N.add(id);return false});hecho812(cada812(aisl,id=>N.has(id)));
+   if(cuantos812(nuevos)){const b=enCola()?c:{at:Date.now(),revC:Number(st.rev)||0,r:{},acuse:null,bloqueo:null},m=agregar812(b.r,nuevos);
+    if(m.sumados){b.r=m.out;b.preguntar=true;b.confirmado=false;c=b;if(!guardaCola812(c))return false;if(tab==="dia")render()}}}
+  if(!enCola())return false;
+  if(!c.preguntar&&(hayNo812(st)||Number(st.rev)>Number(c.revC)+1)){c.preguntar=true;guardaCola812(c);render()}
+  if(st.value!==true||st.clinical_blocked||!S.onboard.health||pausa23())return false;
+  if(c.preguntar&&!c.confirmado){if(tab==="dia"&&!document.getElementById("confirma812"))render();return false}
+  if(srv.rev!==REV){await pull(false);if(!sigue())return false;srv=await leer();if(!srv||srv.rev!==REV||!sigue())return false}
+  if(saving||dirty||syncReviewOwner)return false;
+  if(!srv.data.onboard||srv.data.onboard.health!==true)return false;
+  const a=agregar812(srv.data,c.r);let fin=srv;
+  if(a.sumados){
+   const x=await escribe812(f,a.out,srv.rev);
+   if(!accountFenceOK(f))return false;
+   fin=await leer();if(!accountFenceOK(f))return false;
+   const acusado=x&&!x.error&&x.data&&x.data.ok===true&&Number.isSafeInteger(x.data.rev);
+   if(acusado)adoptar(x.data.rev,fin);
+   /* Respuesta perdida: si la cuenta muestra exactamente la escritura siguiente con todo dentro, se adopta esa revisión. */
+   else if(fin&&fin.rev===srv.rev+1&&!agregar812(fin.data,c.r).sumados)adoptar(fin.rev,fin);
+   else{c.error=String((x&&x.error&&x.error.message)||"sin acuse").slice(0,80);
+    /* Plan vencido: el servidor no acepta registros de ejercicio, pero sí el dolor y las pausas. Eso no espera. */
+    if(/MEMBRESIA_INACTIVA/.test(c.error)){const libre={};for(const k of LIBRE812)if(c.r[k])libre[k]=c.r[k];const b=agregar812(srv.data,libre);
+     if(b.sumados){const y=await escribe812(f,b.out,srv.rev);if(!accountFenceOK(f))return false;const fy=await leer();if(!accountFenceOK(f))return false;
+      if(y&&!y.error&&y.data&&y.data.ok===true&&fy){adoptar(y.data.rev,fy);if(!b.chocan&&!agregar812(fy.data,libre).sumados)for(const k of LIBRE812)delete c.r[k];render()}}}
+    guardaCola812(c);return false}
+   if(dirty){clearTimeout(saveT);saveT=setTimeout(flush,1200)}
+   if(!fin)return false; /* con acuse pero sin poder releer: se comprueba en el próximo intento */
+  }else adoptar(srv.rev,srv);
+  const fuera=agregar812(fin.data,c.r).sumados+a.sinEspacio,n=cuantos812(c.r);
+  c.acuse={at:Date.now(),rev:fin.rev,n,chocan:a.chocan,fuera};delete c.error;hecho812(c.r);c.r={};guardaCola812(c);
+  try{const v=JSON.parse(localStorage.getItem(f.ls+".respaldo812")||"null");if(v){v.acuse=c.acuse.at;if(c.acuse.chocan||c.acuse.fuera)v.protegida=1;localStorage.setItem(f.ls+".respaldo812",JSON.stringify(v))}}catch(_){}
+  AVISO812=a.chocan||fuera?"Algunos registros no quedaron en tu cuenta. Siguen en la copia de este teléfono (Ajustes): cuéntaselo a tu kinesiólogo.":"Tus registros de ejercicios y dolor quedaron en tu cuenta.";
+  setSync("guardado en tu cuenta");render();toast(AVISO812);return true
+ }catch(e){console.error("v81.2 subida",e);return false}
+ finally{SUB812=false}
+}
+function pronto812(ms){if(pendiente812()||hayAislado812())setTimeout(subir812,ms||800)}
+
+function tarjetaFreno812(){
+ const f=mio812();if(!f)return"";let motivo=null;try{motivo=(syncHoldMemory&&syncHoldMemory.ls===f.ls&&syncHoldMemory.reason)||localStorage.getItem(f.ls+".syncHold")}catch(_){}
+ const cod=syncDiskError?"C8":MOTIVO812[motivo]||"C0",caja=(cuerpo)=>`<div class="banner warn" id="freno812" role="alert">${cuerpo}</div>`,fila=x=>`<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">${x}</div>`;
+ const pie=`<p class="small" style="margin:8px 0 0">Si tienes dolor o dudas con un ejercicio, consulta a tu kinesiólogo antes de hacerlo.</p>`;
+ if(syncDiskError)return caja(`<b>No se pudo comprobar el guardado en este teléfono.</b> No cierres ni borres la aplicación. Código ${cod}.${pie}${fila(ayuda812(cod,"Pedir ayuda"))}`);
+ const e=REV812.estado;
+ if(e==="revisando")return caja(`<b>Revisando tus cambios…</b> No cierres la aplicación.`);
+ if(e==="red")return caja(`<b>No pude revisar. Nada cambió.</b> Comprueba tu internet.${pie}${fila(`<button class="btn pri tap" data-act="rev812">Reintentar</button>`)}`);
+ if(e==="dif"){const r=resumen812(REV812.dif);return caja(`<b>Esto está solo en este teléfono.</b>
+  ${r.seguir.length?`<p style="margin:8px 0 0"><b>Se guardan:</b> ${r.seguir.join(", ")}.</p>`:""}${r.salud?`<p style="margin:8px 0 0" id="sube812"><b>${reg812(r.salud)}:</b> ${REV812.no?"cuando autorices tus datos de salud te preguntaremos si quieres subirlos. Mientras tanto esperan en este teléfono.":"se suben a tu cuenta solo con tu autorización de datos de salud vigente. Si no la tienes, esperan en este teléfono hasta que autorices."}</p>`:""}<p style="margin:8px 0 0">${r.fuera.length?`<b>No se suben a tu cuenta:</b> ${r.fuera.join(", ")}. Quedan en una copia en este teléfono; cuéntaselos a tu kinesiólogo.`:r.salud?"":"No se pierde ningún registro."}</p>${pie}
+  ${fila(`<button class="btn pri tap" data-act="usar812">Guardar hábitos y usar mi cuenta</button><button class="btn tap" data-act="bajar812">Descargar copia</button>${ayuda812(cod,"Escribir a mi kinesiólogo")}`)}`)}
+ if(e==="otro")return caja(`<b>No puedo resolverlo solo. No borres la aplicación.</b> Código ${cod}.${pie}${fila(`${ayuda812(cod,"Pedir ayuda")}<button class="btn tap" data-act="bajar812">Descargar copia</button>`)}`);
+ return caja(`<b>Tus últimos cambios están solo en este teléfono.</b> No los borres.${pie}${fila(`<button class="btn pri tap" data-act="rev812">Revisar</button>`)}`)}
+
+async function revisar812(){
+ const f=mio812();if(!f||REV812.busy||!frenado812())return;const ls=f.ls;REV812.busy=true;REV812.estado="revisando";render();
+ const fin=(estado)=>{if(REV812.ls===ls){REV812.busy=false;REV812.estado=estado}if(accountFenceOK(f))render()};
+ try{
+  if(syncDiskError||retiroPend()||saludOffPend())return fin("otro");
+  if(await syncReviewEqual()){if(!accountFenceOK(f))return;return fin("ok")}
+  const {data,error}=await sb.rpc("get_state_v2");if(!accountFenceOK(f))return;
+  if(error)return fin(esRed(error)?"red":"otro");
+  if(data!==null&&(!data||!data.data||data.data.v!==1||!Number.isSafeInteger(data.rev)||data.rev<1))return fin("otro");
+  const motivo=(syncHoldMemory&&syncHoldMemory.ls===ls&&syncHoldMemory.reason)||localStorage.getItem(ls+".syncHold");
+  /* La cuenta más antigua que el teléfono: usarla borraría registros ya confirmados. No se ofrece. */
+  if(motivo==="revision_remota_retrocede"||motivo==="almacenamiento_no_verificado")return fin("otro");
+  if(data&&canon812(data.data)===canon812(S)){return await aplicar812(f,S,data.rev,false)?fin("ok"):fin("otro")}
+  const st=await healthStatus();if(!accountFenceOK(f))return;if(!st)return fin("red");
+  REV812.no=hayNo812(st)||cuantos812(sin812(faltan812(aislado812(),data?data.data:sinDatosSalud812(S))))>0;REV812.rev=data?data.rev:null;REV812.dif=diferencias812(S,data?data.data:sinDatosSalud812(S));return fin("dif")
+ }catch(e){console.error("v81.2",e);return fin(navigator.onLine===false?"red":"otro")}
+}
+/* Cambia la copia local y quita la marca SOLO si todo quedó verificado en el almacenamiento. */
+async function aplicar812(f,nuevo,rev,enviar){
+ const ls=f.ls,motivo=localStorage.getItem(ls+".syncHold")||"revision_remota_distinta";
+ clearTimeout(saveT);const antes=S,revAntes=REV;S=Object.assign(blank(),nuevo,{member:antes.member});REV=rev;dirty=enviar||rev===null;
+ if(!cache()){S=antes;REV=revAntes;syncHold("almacenamiento_no_verificado");return false}
+ syncHoldMemory=null;localStorage.removeItem(ls+".syncHold");
+ if(!dirty){localStorage.removeItem(ls+".dirty");setSync("guardado en tu cuenta");return true}
+ await flush();for(let i=0;i<60&&saving&&accountFenceOK(f);i++)await new Promise(r=>setTimeout(r,100));
+ if(!accountFenceOK(f))return false;return!syncHeld()}
+async function usar812(){
+ const f=mio812();if(!f||REV812.busy||REV812.estado!=="dif")return;const ls=f.ls;REV812.busy=true;
+ const fin=(estado)=>{if(REV812.ls===ls){REV812.busy=false;REV812.estado=estado}if(accountFenceOK(f))render()};
+ try{
+  if(saving||syncReviewOwner||retiroPend()||saludOffPend()){REV812.busy=false;return toast("Espera un momento y vuelve a tocar.")}
+  const {data,error}=await sb.rpc("get_state_v2");if(!accountFenceOK(f))return;
+  if(error)return fin(esRed(error)?"red":"otro");
+  /* Si la cuenta cambió desde la revisión, se muestra de nuevo antes de decidir. */
+  if((data?data.rev:null)!==REV812.rev){REV812.busy=false;REV812.estado=null;return revisar812()}
+  const st=await healthStatus();if(!accountFenceOK(f))return;if(!st)return fin("red");
+  const base=data?data.data:sinDatosSalud812(S);
+  /* Una copia anterior no se pisa a ciegas: sus notas pasan a la nueva. */
+  const antes=respaldo812(),todo=JSON.parse(JSON.stringify(S));
+  if(antes&&antes.data){const ya=new Set((todo.journal||[]).map(x=>x.id));todo.journal=(todo.journal||[]).concat((antes.data.journal||[]).filter(x=>x&&!ya.has(x.id)))}
+  const guarda=!!(antes&&antes.data);
+  const copia=JSON.stringify({at:Date.now(),motivo:localStorage.getItem(ls+".syncHold"),rev:REV,data:todo,protegida:antes&&antes.protegida?1:void 0,registros:junta812(antes&&antes.registros,(cola812()||{}).r),anteriores:guarda?(antes.anteriores||[]).concat([{at:antes.at,registros:faltan812(antes.data,todo)}]):void 0});
+  try{localStorage.setItem(ls+".respaldo812",copia);if(localStorage.getItem(ls+".respaldo812")!==copia)throw 1}catch(_){toast("No hay espacio para guardar la copia. No se cambió nada.");return fin("otro")}
+  const falta=todo812(S,base),aparte=cuantos812(sin812(faltan812(aislado812(),base))),previa=pendiente812()?cola812():null;
+  if(cuantos812(falta)){const cola={at:Date.now(),revC:previa?previa.revC:Number(st.rev)||0,r:previa?agregar812(previa.r,falta).out:falta,acuse:null,bloqueo:null,preguntar:hayNo812(st)||!!aparte||!!(previa&&previa.preguntar),confirmado:false};
+   if(!guardaCola812(cola)){toast("No hay espacio para guardar la copia. No se cambió nada.");return fin("otro")}}
+  const m=mergeState(S,Object.assign(blank(),base)),n=JSON.parse(JSON.stringify(base));
+  n.done=m.done;n.missions=m.missions;
+  if(await aplicar812(f,n,data?data.rev:null,true)){pronto812(300);return fin("ok")}
+  if(accountFenceOK(f)&&!syncHeld())toast("Quedó listo en este teléfono. Se guardará en tu cuenta cuando vuelva la conexión.");
+  return fin(null)
+ }catch(e){console.error("v81.2",e);return fin(navigator.onLine===false?"red":"otro")}
+}
+
+/* ---------- Tarjetas: una sola a la vez (1. conciliación, 2. autorización, 3. aviso previo) ---------- */
+{const _mv=minVerBanner;minVerBanner=function(){const h=_mv.apply(this,arguments),f=mio812();let t="";
+ if(frenado812())t=tarjetaFreno812();
+ else if(f&&REV812.estado&&REV812.estado!=="ok"&&!REV812.busy){REV812.estado=null}
+ else if(f&&REV812.estado==="ok")t=`<div class="banner ok" id="listo812" role="status"><b>${pendiente812()?"Listo. Tus hábitos ya están en tu cuenta.":"Listo, tu cuenta está al día."}</b>${pendiente812()?` Falta subir ${reg812(cuantos812(cola812().r))}; no borres la aplicación.`:""}${respaldo812()?" La copia anterior queda 30 días en este teléfono (Ajustes).":""} <button class="link tap" data-act="ok812">Continuar</button></div>`;
+ /* minVerBanner original = [aviso de conciliación] + [aviso de versión]; se reemplaza solo el primero. */
+ const i=h.indexOf('<div class="banner warn" id="minVer"');return t+(i>=0?h.slice(i):"")}}
+{const _eb=eligBanner;eligBanner=function(){if(frenado812())return"";
+ if(falta812())return`<div class="banner warn" id="eligNote" role="status"><b>Te falta esto:</b> autorizar el uso de tus datos de salud. Sin eso no se muestran los ejercicios que te indicó tu kinesiólogo. Tus registros se conservan.${pendiente812()?(cola812().preguntar?` Después te preguntaremos si quieres subir ${reg812(cuantos812(cola812().r))} que están en este teléfono.`:` Al autorizar se suben ${reg812(cuantos812(cola812().r))} que están en este teléfono.`):""}<div class="row" style="margin-top:10px"><button class="btn pri tap" data-act="giveHealth">Autorizar datos de salud</button></div></div>`;
+ if(porConfirmar812()&&HV3.estado&&HV3.estado.value===true)return`<div class="banner warn" id="confirma812" role="status"><b>Hay ${reg812(cuantos812(cola812().r))} en este teléfono que no están en tu cuenta.</b> Como tu autorización cambió, no se suben solos.<div class="row" style="margin-top:10px"><button class="btn pri tap" data-act="sube812">Subir a mi cuenta</button><button class="btn tap" data-act="nosube812">No subirlos</button></div></div>`+_eb.apply(this,arguments);
+ const h=_eb.apply(this,arguments);if(h)return h;
+ if(pendiente812()&&HV3.estado&&HV3.estado.value===false)return`<div class="banner warn" id="pend812" role="status"><b>Tienes ${reg812(cuantos812(cola812().r))} sin subir.</b> Están en este teléfono. ${cola812().preguntar?"Cuando autorices tus datos de salud te preguntaremos si quieres subirlos.":"Se suben cuando autorices tus datos de salud."}<div class="row" style="margin-top:10px"><button class="btn pri tap" data-act="giveHealth">Autorizar datos de salud</button></div></div>`;
+ if(reauth812())return`<div class="banner" id="reauth812" role="status"><b>Antes del 20 de marzo de 2027, confirma tu autorización de datos de salud.</b> Desde esa fecha, sin confirmarla no podrás ver los ejercicios que te indique tu kinesiólogo.<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap"><button class="btn pri tap" data-act="giveHealth">Confirmar ahora</button><button class="link tap" data-act="luego812">Recordar mañana</button></div></div>`;
+ return""}}
+{const _pb=p13PatientBox;p13PatientBox=function(){const todas=SH.mine;try{if(Array.isArray(todas))SH.mine=todas.filter(x=>!(x&&x.eligible===false&&(x.why==="salud"||frenado812())));return _pb.apply(this,arguments)}finally{SH.mine=todas}}}
+
+/* ---------- Sin autorización no se escribe ningún dato de salud ---------- */
+{const _ss=setSync;setSync=function(m){return _ss.call(this,typeof m==="string"&&m.startsWith("conciliación pendiente")?"cambios pendientes: solo en este teléfono":m)}}
+function falta812Btn(){return`<div class="row" style="margin-top:10px"><button class="btn pri tap" data-act="giveHealth">Ver lo que falta</button></div>`}
+function dolorCard812(){return`<section class="scard" id="sinDolor812"><h2>¿Cómo te sentiste hoy?</h2><p>Para anotar dolor o cansancio falta tu autorización de datos de salud.</p><p>Si el dolor es fuerte o aparece de golpe, llama al SAMU 131 o avisa a tu kinesiólogo.</p>${falta812Btn()}</section>`}
+{const _vb=vBitacora;vBitacora=function(){const h=_vb.apply(this,arguments);if(!sinSalud812())return h;
+ return h.replace(/<form class="card" id="jForm">[\s\S]*?<\/form>/,`<div class="card" id="sinNota812"><h3>Falta tu autorización para escribir notas</h3><p class="mute">Una nota puede decir cosas sobre tu salud, así que solo se guarda con tu autorización. Las notas que ya tenías siguen aquí.</p>${falta812Btn()}</div>`)}}
+{const _pt=pauseLogTick;pauseLogTick=function(){if(!S.onboard||!S.onboard.health)return;return _pt.apply(this,arguments)}}
+{const _mp=markPauseDay;markPauseDay=function(){if(!S.onboard||!S.onboard.health)return;return _mp.apply(this,arguments)}}
+{const _pf=vProfFields;vProfFields=function(pre){let h=_pf.apply(this,arguments);if(pre==="ob"||!sinSalud812())return h;
+ return h.replace(`id="${pre}W"`,`disabled id="${pre}W"`).replace(`id="${pre}H"`,`disabled id="${pre}H"`)+`<p class="mute small" style="margin:0">Peso y estatura se guardan solo con tu autorización de datos de salud.</p>`}}
+
+/* ---------- «Te falta esto» ---------- */
+function vFalta812(){
+ const terminos=PIDE_TERMINOS812||S.onboard.version!==CFG.consentVersion,sinFecha=myAge()==null;
+ const msg=MSG812?`<p class="banner warn" role="alert" id="msg812">${esc(MSG812)}</p>`:"",volver=`<button class="btn tap" type="button" data-act="volver812">Ahora no</button>`;
+ if(frenado812())return minVerBanner()+`<div class="card" id="falta812"><h2>Te falta esto</h2><p>Primero revisa los cambios que están solo en este teléfono. Después podrás autorizar.</p><div class="row">${volver}</div></div>`;
+ if(sinFecha)return`<div class="card" id="falta812"><h2>Te falta esto</h2><p>Tu fecha de nacimiento. Complétala en Ajustes y vuelve.</p><div class="row" style="gap:8px"><button class="btn pri tap" data-act="tab" data-k="ajustes">Ir a Ajustes</button>${volver}</div></div>`;
+ return`<div class="card" id="falta812" style="border:2px solid var(--accent)"><h2 style="margin-top:0">Te falta esto</h2>
+ <p class="small"><button class="link tap" data-act="legal" data-k="terms">Términos de uso</button> · <button class="link tap" data-act="legal" data-k="privacy">Privacidad</button> · <button class="link tap" data-act="legal" data-k="health">Aviso de salud</button></p>${msg}
+ <form id="form812" class="stack" style="gap:12px">${terminos?`<label class="chk"><input type="checkbox" id="t812"> Leí y acepto los Términos de uso y la Política de privacidad vigentes.</label>`:""}
+ ${pendiente812()?`<p class="banner" id="alSubir812">${cola812().preguntar?`Después de autorizar te preguntaremos si quieres subir ${reg812(cuantos812(cola812().r))} que quedaron en este teléfono.`:`Al autorizar también se suben ${reg812(cuantos812(cola812().r))} que quedaron en este teléfono.`}</p>`:""}
+ <label class="chk"><input type="checkbox" id="s812"> Autorizo el uso de mis datos de salud (ejercicios indicados, marcas, dolor y esfuerzo) para mi seguimiento con mi kinesiólogo.</label>
+ <button class="btn pri tap" type="submit" style="min-height:56px" ${HV3.busy?"disabled":""}>${HV3.busy?"Autorizando…":"Autorizar datos de salud"}</button></form>
+ <div class="row" style="margin-top:8px">${volver}</div><p class="mute small" style="margin:8px 0 0">Si no autorizas, puedes seguir usando los hábitos.</p></div>`}
+function porque812(w){
+ if(w==="sinred")return"Sin conexión. Nada cambió. Vuelve a intentarlo con internet.";
+ if(w==="red"||w==="sesion")return"No pudimos confirmar. Revisa tu internet y vuelve a tocar el botón.";
+ if(w==="pendiente")return frenado812()?"Primero hay que revisar los cambios que están solo en este teléfono.":"No alcanzamos a guardar tus últimos cambios. Revisa tu internet y vuelve a tocar el botón.";
+ if((w==="terminos"||w==="edad_o_terminos")&&myAge()==null)return"Falta tu fecha de nacimiento. Complétala en Ajustes.";
+ if(w==="conflicto"||w==="ocupado")return"Tu cuenta cambió al mismo tiempo. Vuelve a tocar el botón.";
+ if(w==="verificar")return"No pudimos confirmar el cambio. Revisa tu internet y vuelve a intentarlo.";
+ return"Tu cuenta no dio la autorización. Escríbele a tu kinesiólogo para revisarlo."}
+{const _hm=healthMsg;healthMsg=function(r){const w=r&&r.why;return w==="terminos"||w==="edad_o_terminos"||(w==="pendiente"&&frenado812())?porque812(w):_hm.apply(this,arguments)}}
+{const _va=vAdultNow;vAdultNow=function(){return(frenado812()?tarjetaFreno812():"")+_va.apply(this,arguments)}}
+async function enviar812(){
+ const f=accountFence();if(!f||HV3.busy)return;const conT=!!$("#t812");
+ if((conT&&!$("#t812").checked)||!$("#s812").checked){MSG812=conT?"Marca las dos casillas para autorizar.":"Marca la casilla para autorizar.";return render()}
+ MSG812="";if(navigator.onLine===false){MSG812=porque812("sinred");return render()}
+ if(conT&&!await clogW("terms",true)){if(!accountFenceOK(f))return;MSG812=porque812("red");return render()}
+ if(!accountFenceOK(f))return;const p=healthSet(true);render();const r=await p;if(!accountFenceOK(f))return;
+ if(r.ok){PIDE_TERMINOS812=false;view.falta812=false;HV3.reconf=false;HV3.aviso=null;await loadShares();if(!accountFenceOK(f))return;render();return toast("Listo. Autorización confirmada.")}
+ if((r.why==="edad_o_terminos"||r.why==="terminos")&&!conT){PIDE_TERMINOS812=true;MSG812="Falta aceptar los términos vigentes. Márcalos y vuelve a tocar el botón."}else MSG812=porque812(r.why);
+ render()}
+document.addEventListener("submit",e=>{if(!e.target||e.target.id!=="form812")return;e.preventDefault();e.stopImmediatePropagation();enviar812()},true);
+let CASILLAS812={t:false,s:false};
+document.addEventListener("change",e=>{const i=e.target&&e.target.id;if(i==="t812")CASILLAS812.t=e.target.checked;if(i==="s812")CASILLAS812.s=e.target.checked},true);
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{if(!session){view.falta812=false;CASILLAS812={t:false,s:false}}else if(view.falta812&&S.onboard&&!recovering&&!view.legal){$("#tabs").hidden=true;$("#main").innerHTML=vFalta812();if($("#t812"))$("#t812").checked=CASILLAS812.t;if($("#s812"))$("#s812").checked=CASILLAS812.s}}catch(_){}return x}}
+/* Abrir la app NUNCA retira una autorización. Si la cuenta responde «no vigente», el teléfono deja de pedir datos de salud pero NO
+ * escribe el cambio: se marca <LS>.auto812 y lo que viaja al servidor conserva el valor que la cuenta ya tenía. Antes, abrir la app
+ * guardaba health=false y la cuenta pasaba a «revocado» sin que la persona hubiera retirado nada. */
+function auto812(){const f=accountFence();if(!f)return null;try{const v=JSON.parse(localStorage.getItem(f.ls+".auto812")||"null");return v&&typeof v==="object"?v:null}catch(_){return null}}
+function sinAuto812(){const f=accountFence();if(!f)return;try{localStorage.removeItem(f.ls+".auto812")}catch(_){}}
+/* Solo cuentas SIN fila de autorización propia (rev 0: continuidad y cuentas antiguas). Con rev>0 hubo una decisión de la persona y
+ * sigue exactamente el mecanismo aprobado (incluida la pausa 2B23). */
+function cuenta812(st){const fence=accountFence();if(!fence||!S.onboard)return;const m=auto812();
+ if(S.onboard.health&&st.value===false){try{localStorage.setItem(fence.ls+".auto812",JSON.stringify({healthAt:S.onboard.healthAt??null}))}catch(_){return}
+  HV3.reconf=true;HV3.aviso="Tu autorización de datos de salud no está vigente en tu cuenta. Para seguir registrando dolor y entrenamiento, vuelve a confirmarla.";S.onboard.health=false;S.onboard.healthAt=null;cache();render()}
+ else if(st.value===true&&m&&!S.onboard.health){sinAuto812();S.onboard.health=true;S.onboard.healthAt=m.healthAt;HV3.reconf=false;HV3.aviso=null;cache();render()}
+ else if(st.value===false&&m&&!S.onboard.health&&!HV3.reconf){HV3.reconf=true;render()}}
+{const _vc=verificarConsentimiento;verificarConsentimiento=async function(){const antes=reauth812(),r=await _vc.apply(this,arguments);try{if(reauth812()!==antes&&!view.falta812)render();pronto812(1500)}catch(_){}return r}}
+window.addEventListener("online",()=>pronto812(3000));
+{const _q=quitar23;quitar23=function(){const r=_q.apply(this,arguments);pronto812(1500);return r}}
+{const _fl=flush;flush=async function(){const r=await _fl.apply(this,arguments);try{if(!dirty&&!saving)pronto812(500)}catch(_){}return r}}
+{const _sn=sanear21;sanear21=function(d){const x=_sn.apply(this,arguments),m=auto812();
+ if(m&&x&&x.onboard&&x.onboard.health===false&&!x.minor&&!retiroPend()&&!saludOffPend()){x.onboard.health=true;x.onboard.healthAt=m.healthAt}return x}}
+{const _sr=srv21;srv21=function(R){const x=_sr.apply(this,arguments);try{if(auto812()){if(R&&R.onboard&&R.onboard.health!==true)sinAuto812();else setTimeout(()=>{if(auto812())verificarConsentimiento()},0)}}catch(_){}return x}}
+/* Al autorizar de nuevo, la pausa de salud (2B23) se levanta en el momento y no recién al reabrir la aplicación. */
+{const _hs=healthSet;healthSet=async function(v){const r=await _hs.apply(this,arguments);if(r&&r.ok){sinAuto812();if(v===true){try{if(typeof pausa23==="function"&&pausa23())await evaluar23()}catch(_){}pronto812(1200)}}return r}}
+function estadoCola812(){const c=cola812();if(!c)return"";if(c.bloqueo)return"Elegiste no subir tus registros de ejercicios y dolor.";
+ if(c.acuse)return`Tus registros de ejercicios y dolor llegaron a tu cuenta el ${fmtDT(c.acuse.at)}.${c.acuse.chocan||c.acuse.fuera?" Algunos no se cambiaron porque tu cuenta ya tenía otro dato.":""}`;
+ return porConfirmar812()?`Hay ${reg812(cuantos812(c.r))} esperando que decidas si se suben.`:`Falta subir ${reg812(cuantos812(c.r))}. Se reintenta al abrir la aplicación con internet.`}
+{const _aj=vAjustes;vAjustes=function(){const h=_aj.apply(this,arguments),c=respaldo812();return c?h+`<div class="card" id="copia812"><h3>Copia guardada en este teléfono</h3><p class="mute">Se hizo el ${fmtDT(c.at)}. ${pendiente812()?"No se borra mientras falte subir registros.":retiene812()?"No se borra sola porque hay registros que no quedaron en tu cuenta.":"Se borra sola 30 días después."}</p><p class="small" id="cola812">${estadoCola812()}</p><div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn tap" data-act="bajarCopia812">Descargar</button><button class="btn tap" data-act="borrarCopia812">Borrar copia</button></div></div>`:h}}
+setTimeout(()=>{
+ const _gh=A.giveHealth;A.giveHealth=async function(){if(S.minor)return _gh.apply(this,arguments);if(retiroPend())return toast("Primero debe confirmarse el retiro anterior con tu cuenta. Revisa tu conexión.");view.falta812=true;MSG812="";CASILLAS812={t:false,s:false};render();scrollTo(0,0)};
+ const _tab=A.tab;A.tab=function(){view.falta812=false;return _tab.apply(this,arguments)};
+ A.volver812=()=>{view.falta812=false;MSG812="";render()};
+ barre812();
+ A.rev812=()=>revisar812();A.usar812=()=>usar812();A.syncReview=()=>revisar812();
+ A.ok812=()=>{REV812.estado=null;render()};
+ A.luego812=()=>{try{localStorage.setItem(LS+".reauth812",today())}catch(_){}render()};
+ A.bajar812=()=>copiaDescarga812(S,"ascenso-copia-telefono.json");
+ A.bajarCopia812=()=>{const c=respaldo812();if(c)copiaDescarga812(c,"ascenso-copia-respaldo.json")};
+ A.sube812=()=>{const c=cola812();if(!c)return;c.confirmado=true;guardaCola812(c);render();subir812()};
+A.nosube812=()=>{const c=cola812();if(!c)return;hecho812(c.r);c.bloqueo="no_subir";guardaCola812(c);protege812();render();toast("No se suben. La copia queda en este teléfono.")};
+A.borrarCopia812=()=>{if(retiene812()&&!view.borra812){view.borra812=true;return toast("Hay registros que no están en tu cuenta. Toca de nuevo para borrarlos igual.")}view.borra812=false;try{const c=cola812();if(c)hecho812(c.r);hecho812(aislado812());localStorage.removeItem(LS+".respaldo812");localStorage.removeItem(LS+".cola812")}catch(_){}render();toast("Copia borrada")};
+ /* Retirar la autorización borra también la copia local con datos de salud. */
+ const borra812=()=>{try{const f=accountFence();if(!f)return;for(const x of [".respaldo812",".cola812"])localStorage.removeItem(f.ls+x)}catch(_){}};
+ if(typeof retiroMarca==="function"){const _rm=retiroMarca;retiroMarca=function(v){if(v===true)borra812();return _rm.apply(this,arguments)}}
+ const _da=A.deleteAll;A.deleteAll=async function(){try{const c=cola812();if(c)hecho812(c.r);hecho812(aislado812());borra812()}catch(_){}return _da.apply(this,arguments)};
+ const _wh=A.withdrawHealth;A.withdrawHealth=async function(){try{const c=cola812();hecho812(agregar812(agregar812(faltan812(S,{}),aislado812()).out,(c&&c.r)||{}).out);localStorage.removeItem(LS+".respaldo812");localStorage.removeItem(LS+".cola812")}catch(_){}return _wh.apply(this,arguments)};
+ const _sc=A.sxScale;A.sxScale=function(e){if(e&&e.dataset.k!=="ex"&&sinSalud812())return toast("Para anotar dolor o cansancio falta tu autorización de datos de salud.");return _sc.apply(this,arguments)};
+},0);
 </script>
 </body>
 </html>

@@ -1,11 +1,13 @@
 /* ASCENSO 2B local: shell versionado, instalación fail-closed, actualización sin toma forzada.
  * No se eliminan caches legacy ni de otros scopes; la limpieza será una operación separada. */
-const BUILD="V81-1", VERSION="v81";
+const BUILD="V81-2", VERSION="v81";
 const SCOPE=new URL(self.registration.scope);
 const VP='ascenso-2b:'+SCOPE.href+':', V=VP+BUILD;
 const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','supabase.js','591.supabase.js'];
-const HASHES={"index.html":"9fa9734bc63083c614488d6e6a39d42b20a02d1b2279c29d320d66a3f0ab892e","manifest.webmanifest":"e191dc424bc47ee21748eeb3a8dfcf29849b10ad115dacccc462d4ed15952ec7","supabase.js":"8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7","591.supabase.js":"9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406","icon-192.png":"e4658efa1441b970b5ecb7369f20c839496e4fe307c1f055ebb15e5b2e9524a6","icon-512.png":"efc4c2eb13c84b2d6ddcb1b2de4e17d8ea48945eb9263aa78e9fa75bbf4f7e74"};
+const HASHES={"index.html":"3b415aae15eeb698daece9d1268767a4cf02ae71293eb7b7a73c7e31b3229708","manifest.webmanifest":"e191dc424bc47ee21748eeb3a8dfcf29849b10ad115dacccc462d4ed15952ec7","supabase.js":"8596965fe918e656600a1b568d3a168f5c0d3d22a600886bb6f44a6555db01e7","591.supabase.js":"9c305b77dab63dd79eb96efab9069366fb2255bd8731d6b862287558d2560406","icon-192.png":"e4658efa1441b970b5ecb7369f20c839496e4fe307c1f055ebb15e5b2e9524a6","icon-512.png":"efc4c2eb13c84b2d6ddcb1b2de4e17d8ea48945eb9263aa78e9fa75bbf4f7e74"};
 const url=f=>new URL(f,SCOPE).href;
+// v81.2: láminas reemplazadas con el mismo nombre de archivo.
+const OBSOLETAS=['ex/lib_tob_caminar_talones_f.jpg','ex/lib_tob_caminar_talones_m.jpg'];
 async function digest(res){const a=await crypto.subtle.digest('SHA-256',await res.clone().arrayBuffer());return [...new Uint8Array(a)].map(x=>x.toString(16).padStart(2,'0')).join('')}
 async function fetchShell(f){
   const res=await fetch(url(f),{cache:'no-store',redirect:'error'});
@@ -32,6 +34,8 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
 self.addEventListener('activate',event=>event.waitUntil((async()=>{
   const cache=await caches.open(V);
   for(const f of SHELL)if(!await cache.match(url(f)))throw Error('shell incompleto al activar');
+  // v81.2: descarta las láminas antiguas guardadas por compilaciones anteriores de ESTE scope (el resto no se toca).
+  try{for(const k of await caches.keys()){if(k===V||!k.startsWith(VP))continue;const c=await caches.open(k);for(const f of OBSOLETAS)await c.delete(url(f))}}catch(_){}
   // NO clients.claim: un documento antiguo no debe quedar controlado por un shell nuevo.
 })()));
 self.addEventListener('fetch',event=>{
@@ -49,7 +53,7 @@ self.addEventListener('fetch',event=>{
   // Imágenes públicas de la biblioteca de ejercicios/personajes: caché propia de esta compilación.
   if(/^(ex|evo)\/[a-zA-Z0-9_.-]+\.(jpg|png|webp)$/.test(rel)&&!u.search){
     event.respondWith((async()=>{let c=null;try{c=await caches.open(V);const hit=await c.match(r);if(hit)return hit}catch(_){}
-      const res=await fetch(r);if(c&&res.ok&&res.url===r.url&&/^image\//.test(res.headers.get('content-type')||'')){try{await c.put(r,res.clone())}catch(_){/* optional public asset: no impact on validated shell */}}return res})());
+      const res=OBSOLETAS.includes(rel)?await fetch(r,{cache:'no-cache'}):await fetch(r);if(c&&res.ok&&res.url===r.url&&/^image\//.test(res.headers.get('content-type')||'')){try{await c.put(r,res.clone())}catch(_){/* optional public asset: no impact on validated shell */}}return res})());
   }
 });
 
